@@ -129,7 +129,19 @@ check production gates; the current candidate correctly fails that check.
 - `var/`: ignored local databases and verification artifacts.
 - [Implementation progress](docs/IMPLEMENTATION_PROGRESS.md): completed work and remaining gates.
 
-No deployment or scientific publication is implied by a successful local run.
+## Vercel web client
+
+Import this repository with Root Directory set to the repository root and
+Framework Preset set to Other. The checked-in `vercel.json` installs Flutter
+3.47.5, builds the client and serves `apps/flutter/build/web`.
+
+Set Vercel's `API_BASE_URL` environment variable to your separately hosted HTTPS
+FastAPI service and redeploy to connect screening and saved runs. The backend
+must allow the frontend origin through its CORS configuration. Without this
+variable, the client retains its local-development API default; deploying the
+frontend alone does not host the API, database or retrieval model.
+
+No scientific publication is implied by a successful local run or web build.
 
 Total-sugar and chlorella-energy estimates are now available for vanilla and
 cocoa-spice recipes. Chlorella uses the explicitly named Algomed powder label,
