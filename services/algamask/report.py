@@ -86,7 +86,7 @@ def render_report(result: RunResult) -> str:
         from json import dumps
         screening_html = f"<h2>Screening assumptions and checks</h2><pre>{escape(dumps(screening, indent=2))}</pre>"
     heading = "Demonstration formulations" if result.mode == "mock" else "Experimental formulations — not production eligible"
-    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>AlgaMask concept report</title>
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AlgaMask concept report</title>
 <style>body{{font:16px system-ui;max-width:900px;margin:48px auto;padding:24px;color:#183c32}}td,th{{padding:12px;text-align:left;border-bottom:1px solid #ddd}}table{{border-collapse:collapse;width:100%}}li{{margin-bottom:12px}}details{{border-top:1px solid #ddd;padding:14px 0}}summary{{cursor:pointer;font-weight:700}}@media print{{button{{display:none}}details{{display:block}}details>*{{display:block!important}}}}</style>
 <style>.recipe-options{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}}.recipe-option{{padding:16px;border:1px solid #ddd;border-radius:16px;overflow-wrap:anywhere;break-inside:avoid}}@media print{{.recipe-options{{display:block}}.recipe-option{{margin-bottom:16px}}}}</style>
 <h1>{escape(interpretation['outcome'])}</h1><p>AlgaMask screening result</p>

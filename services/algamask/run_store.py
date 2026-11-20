@@ -111,15 +111,27 @@ class RunStore:
         values['exclusions'] = sorted(set(values['exclusions']))
         payload = json.dumps(values, sort_keys=True, separators=(',', ':'))
         digest = hashlib.sha256(payload.encode()).hexdigest()
-        with self.connection() as db:
+        def existing(db):
             self._expire(db)
             row = db.execute("SELECT job_id, request_hash FROM jobs WHERE submission_key=?", (key,)).fetchone()
-            if row:
-                if row[1] != digest:
-                    raise SubmissionConflict('Submission key already belongs to different inputs.')
-                return self._job(db, row[0]), None
-            if validate_new is not None:
-                validate_new()
+            if row is None:
+                return None
+            if row[1] != digest:
+                raise SubmissionConflict('Submission key already belongs to different inputs.')
+            return self._job(db, row[0])
+
+        if validate_new is not None:
+            with self.connection() as db:
+                job = existing(db)
+                if job:
+                    return job, None
+            validate_new()
+
+        with self.connection() as db:
+            # Another submission may have reserved this key during preflight.
+            job = existing(db)
+            if job:
+                return job, None
             job_id, token, stamp = str(uuid4()), str(uuid4()), now_iso()
             encoded_context = json.dumps(context, sort_keys=True)
             db.execute("INSERT INTO jobs VALUES (?,?,?,?,?,?,'queued',1,?,?,NULL,?)",
@@ -128,6 +140,15 @@ class RunStore:
             return self._job(db, job_id), token
 
     def retry(self, job_id: str, expected_attempt: int, context: dict, validate_retry=None):
+        def eligible(job):
+            return job and job['attempt'] == expected_attempt and job['state'] in ('failed', 'interrupted')
+
+        if validate_retry is not None:
+            job = self.job(job_id)
+            if not eligible(job):
+                return job, None
+            validate_retry(RunRequest.model_validate(job['request']))
+
         with self.connection() as db:
             self._expire(db)
             job = self._job(db, job_id)
@@ -135,10 +156,8 @@ class RunStore:
                 return None, None
             # Retrying the retry request cannot start another attempt, even if it
             # already failed: caller must explicitly name the newer attempt.
-            if job['attempt'] != expected_attempt or job['state'] not in ('failed', 'interrupted'):
+            if not eligible(job):
                 return job, None
-            if validate_retry is not None:
-                validate_retry(RunRequest.model_validate(job['request']))
             attempt, token, stamp = job['attempt'] + 1, str(uuid4()), now_iso()
             encoded_context = json.dumps(context, sort_keys=True)
             db.execute("UPDATE jobs SET state='queued', attempt=?, token=?, lease_until=?, updated_at=?, error_code=NULL, context_json=? WHERE job_id=?",

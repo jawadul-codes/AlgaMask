@@ -21,11 +21,12 @@ const apiBase = String.fromEnvironment(
 class ApiClient {
   ApiClient({
     http.Client? client,
-    this.baseUrl = apiBase,
+    String baseUrl = apiBase,
     SubmissionKeys? keys,
     this.readTimeout = const Duration(seconds: 15),
     this.writeTimeout = const Duration(seconds: 120),
-  }) : _client = client ?? http.Client(),
+  }) : baseUrl = baseUrl.trim().replaceFirst(RegExp(r'/+$'), ''),
+       _client = client ?? http.Client(),
        _keys = keys ?? SubmissionKeys();
   final http.Client _client;
   final SubmissionKeys _keys;

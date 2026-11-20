@@ -260,8 +260,9 @@ def run_grid(request, snapshot, *, version=None, candidate_budget=None, developm
     for code, dates, flavour, protein, form in specs[:budget]:
         formula = candidate(request, code, dates, flavour, protein, form)
         generated.append(formula)
-        audit["verdicts"][formula.id] = check_formula(formula, request, snapshot, version=version)
-        if not check_formula(formula, structural, snapshot, version=version):
+        errors = check_formula(formula, structural, snapshot, version=version, check_targets=False)
+        audit["verdicts"][formula.id] = errors or check_formula(formula, request, snapshot, version=version)
+        if not errors:
             eligible.append(formula)
         if not audit["verdicts"][formula.id]:
             passing.append(formula)

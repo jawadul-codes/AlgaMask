@@ -14,7 +14,7 @@ void main() {
     () async {
       final client = ApiClient(
         keys: FakeKeys(),
-        baseUrl: 'http://localhost:8123',
+        baseUrl: 'http://localhost:8123/',
         client: MockClient((request) async {
           expect(request.url.path, '/runs');
           expect(request.method, 'POST');

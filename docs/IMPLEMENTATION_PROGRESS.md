@@ -1,6 +1,24 @@
 # AlgaMask implementation progress
 
-Updated: 2026-11-07
+Updated: 2026-11-20
+
+## Local debugging pass (2026-11-20)
+
+- Preflight now releases SQLite's write lock during recipe checks and evidence
+  retrieval. Reservation and retry recheck the key or attempt atomically.
+- Fixed misleading nutrition errors for structurally blocked recipes, exclusion
+  messages for an empty search budget, and failed jobs created by fixed
+  experiment submissions in mock mode.
+- Normalized trailing slashes on Flutter API URLs and added the mobile viewport
+  declaration to HTML reports.
+- Local release gate passed with 334 backend and 37 Flutter tests, Flutter
+  analysis, web build, real retrieval, and database backup/restore. Three further
+  regression cases passed in the 59-test protein suite. All 30 opt-in RAG
+  integration checks and 11 evidence safety cases passed.
+- Checked mass and independently summed protein, energy and total sugar across
+  7,290 generated recipes, including missing composition. Dataset validation
+  passed for 301 rows in 21 tables. Hosted deployment and physical device
+  behavior were outside this local verification.
 
 ## Always-visible recipe options (2026-11-07)
 

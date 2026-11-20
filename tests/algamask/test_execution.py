@@ -114,3 +114,27 @@ def test_filters_and_readiness():
     assert api.get('/storage/ready').json()['status'] == 'ready'
     cors = api.options('/runs', headers={'Origin': 'http://localhost:3000', 'Access-Control-Request-Method':'POST', 'Access-Control-Request-Headers':'idempotency-key,content-type'})
     assert cors.status_code == 200
+
+
+def test_preflight_allows_history_and_rechecks_concurrent_reservation(tmp_path):
+    store = RunStore(tmp_path / 'runs.db')
+    request = RunRequest()
+    def concurrent_submission():
+        assert store.history() == []
+        store.reserve('same-key', request, {})
+    job, token = store.reserve('same-key', request, {}, concurrent_submission)
+    assert token is None
+    assert [r['run_id'] for r in store.history()] == [job['job_id']]
+
+
+def test_retry_preflight_rechecks_after_another_retry(tmp_path):
+    store = RunStore(tmp_path / 'runs.db')
+    job, token = store.reserve('key', RunRequest(), {})
+    job_id = job['job_id']
+    store.start(job_id, token)
+    store.finish(job_id, token, error_code='run_failed')
+    def concurrent_retry(request):
+        store.retry(job_id, 1, {})
+    retried, token = store.retry(job_id, 1, {}, concurrent_retry)
+    assert token is None and retried['attempt'] == 2
+    assert len(retried['attempts']) == 2

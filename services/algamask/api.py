@@ -181,6 +181,8 @@ def require_feasible(payload, request, runtime=None, version=None):
     runtime = runtime or request.app.state.retrieval_runtime
     # Legacy mock API remains available for fixture tests; the UI preflight blocks it.
     if runtime.settings.mode == 'mock':
+        if payload.experiment == 'spirulina-proof-v1':
+            raise HTTPException(422, detail={'code': 'configuration_blocked', 'message': 'Fixed experiments require development retrieval.'})
         if payload.protein_source != 'auto':
             raise HTTPException(422, detail={'code': 'configuration_blocked', 'message': 'Protein source selection requires development retrieval.'})
         return

@@ -45,6 +45,9 @@ def check_inputs(request, snapshot, *, version=None, candidate_budget=None):
     messages = []
     if not eligible:
         messages = sorted({error for errors in audit["verdicts"].values() for error in errors})
+        if audit["truncated"]:
+            messages.append(audit["reason"])
+            return _result(False, messages, {}, 0, reference_notes, audit)
         messages.append('No recipes remain after applying your exclusions and protein source choice. Nutrition targets have not been evaluated.')
         return _result(False, messages, {}, 0, reference_notes + [
             'Review the exclusion requirements. Keep a verified-free-from requirement if you need allergy assurance.'], audit, passing_ids=[])

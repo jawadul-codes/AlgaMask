@@ -210,3 +210,26 @@ def test_api_validation_and_mock_source_rejection():
     assert client.post('/runs', json={'protein_source': 'plant'}).status_code == 422
     assert client.post('/runs', json={'experiment': 'spirulina-proof-v1', 'algae': 'spirulina',
                                     'inclusion_pct': 2, 'protein_source': 'milk'}).status_code == 422
+
+
+def test_zero_budget_reports_search_limit(snapshot):
+    preview = check_inputs(RunRequest(), snapshot, candidate_budget=0)
+    assert preview['truncated'] and not preview['can_run']
+    assert 'budget' in ' '.join(preview['messages'])
+    assert 'exclusions' not in ' '.join(preview['messages'])
+
+
+def test_structural_block_does_not_suggest_changing_nutrition(snapshot):
+    request = RunRequest(exclusions=['oats'], min_protein_g=50)
+    preview = check_inputs(request, snapshot)
+    assert not preview['can_run']
+    assert 'Target not met' not in ' '.join(preview['messages'])
+
+
+def test_mock_fixed_experiment_rejected_before_job_creation():
+    from algamask.api import app
+    response = TestClient(app).post('/runs', json={
+        'experiment': 'spirulina-proof-v1', 'algae': 'spirulina', 'inclusion_pct': 2,
+    })
+    assert response.status_code == 422
+    assert app.state.run_store.history() == []
