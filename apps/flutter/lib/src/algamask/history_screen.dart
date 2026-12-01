@@ -4,6 +4,13 @@ import 'api_client.dart';
 import 'design.dart';
 import 'report_view.dart';
 
+String _historyDate(BuildContext context, dynamic value) {
+  final date = DateTime.tryParse('$value')?.toLocal();
+  if (date == null) return value?.toString() ?? '';
+  final locale = MaterialLocalizations.of(context);
+  return '${locale.formatMediumDate(date)} / ${locale.formatTimeOfDay(TimeOfDay.fromDateTime(date))}';
+}
+
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key, required this.client});
   final ApiClient client;
@@ -281,7 +288,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       title: Text(
                         '${row['algae']} · ${row['status'].toString().replaceAll('_', ' ')}',
                       ),
-                      subtitle: Text('${row['created_at']}\n${row['run_id']}'),
+                      subtitle: Text(_historyDate(context, row['created_at'])),
                       onTap: loading ? null : () => open(row),
                       trailing: const Icon(Icons.chevron_right),
                     ),

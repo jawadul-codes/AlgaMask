@@ -183,7 +183,7 @@ class AlgaNotice extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Icon(
-          Icons.warning_amber_rounded,
+          Icons.info_outline_rounded,
           size: 20,
           color: AlgaColors.amber,
         ),

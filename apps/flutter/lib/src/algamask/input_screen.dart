@@ -20,6 +20,7 @@ class _InputScreenState extends State<InputScreen> {
   final protein = TextEditingController();
   final energy = TextEditingController();
   final sugar = TextEditingController();
+  String proteinSource = 'auto';
   String algae = 'spirulina', flavour = 'cocoa-spice';
   double inclusion = 5, serving = 45;
   final exclusions = <String>{};
@@ -38,6 +39,7 @@ class _InputScreenState extends State<InputScreen> {
     'algae': fixedProof ? 'spirulina' : algae,
     'inclusion_pct': fixedProof ? 2.0 : inclusion,
     'serving_g': fixedProof ? 45.0 : serving,
+    if (!fixedProof && proteinSource != 'auto') 'protein_source': proteinSource,
     'flavour': fixedProof ? 'cocoa-spice' : flavour,
     'exclusions': exclusions.toList(),
     if (exclusions.isNotEmpty) 'exclusion_mode': exclusionMode,
@@ -218,15 +220,19 @@ class _InputScreenState extends State<InputScreen> {
         LayoutBuilder(
           builder: (context, constraints) {
             final left = _setupCard(), right = _briefCard();
+            final details = AlgaCard(child: _feasibilityNotice());
             if (constraints.maxWidth < 880) {
               return Column(
-                children: [left, const SizedBox(height: 18), right],
+                children: [left, const SizedBox(height: 18), right, const SizedBox(height: 18), details],
               );
             }
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(flex: 7, child: left),
+                Expanded(flex: 7, child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [left, const SizedBox(height: 18), details],
+                )),
                 const SizedBox(width: 18),
                 Expanded(flex: 4, child: right),
               ],
@@ -346,6 +352,17 @@ class _InputScreenState extends State<InputScreen> {
             style: TextStyle(fontSize: 16),
           ),
         const SizedBox(height: 40),
+        if (!fixedProof) DropdownButtonFormField<String>(
+          isExpanded: true, initialValue: proteinSource,
+          decoration: const InputDecoration(labelText: 'Protein source'),
+          items: const [
+            DropdownMenuItem(value: 'auto', child: Text('Compare all sources')),
+            DropdownMenuItem(value: 'milk', child: Text('Milk protein')),
+            DropdownMenuItem(value: 'plant', child: Text('Plant protein')),
+          ],
+          onChanged: loading ? null : (v) { if (v != null) change(() => proteinSource = v); },
+        ),
+        const SizedBox(height: 24),
         _step('Flavour direction', 'Select the intended flavour direction.'),
         const SizedBox(height: 18),
         if (!fixedProof)
@@ -457,7 +474,7 @@ class _InputScreenState extends State<InputScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 40),
+        const SizedBox(height: 32),
         Text(
           'Nutrition targets',
           style: algaType(22, weight: 600, height: 1.15),
@@ -472,7 +489,7 @@ class _InputScreenState extends State<InputScreen> {
         _target('Maximum energy', 'kcal', energy, 1000, positive: true),
         _target('Maximum sugar', 'g', sugar, 50),
         const Text(
-          'Maximum sugar is a cap on total sugar per serving, not sugar to add. Total sugar includes sugar naturally present in ingredients. Targets use reference composition, not lab measurements. Use the suggested limits below; displayed recipe ranges are rounded and do not guarantee a joint match.',
+          'Maximum sugar is a cap on total sugar per serving, not sugar to add. Total sugar includes sugar naturally present in ingredients. Targets use reference composition, not lab measurements. See Screening details for estimated ranges; displayed recipe ranges are rounded and do not guarantee a joint match.',
           style: TextStyle(fontSize: 13, color: AlgaColors.muted, height: 1.5),
         ),
         const SizedBox(height: 40),
@@ -555,8 +572,7 @@ class _InputScreenState extends State<InputScreen> {
           ),
         ),
         const SizedBox(height: 18),
-        _feasibilityNotice(),
-        const SizedBox(height: 12),
+
         SizedBox(
           width: double.infinity,
           child: FilledButton.icon(
@@ -578,17 +594,27 @@ class _InputScreenState extends State<InputScreen> {
   );
 
   Widget _feasibilityNotice() {
-    final messages = <String>[
-      if (checking) 'Checking available data and targets…',
-      ?checkError,
-      if (feasibility != null)
-        feasibility!['can_run'] == true
-            ? 'Configuration can be screened with current data.'
-            : 'Adjust your configuration before running.',
-      if (feasibility?['search_version'] != null)
-        'Search policy: ${feasibility!['search_version']}.',
-      ...?((feasibility?['messages'] as List?)?.map((e) => '$e')),
-    ];
+    if (checking) return const LinearProgressIndicator();
+    if (checkError != null) {
+      return Column(children: [
+        Text(checkError!),
+        TextButton(onPressed: scheduleCheck, child: const Text('Check again')),
+      ]);
+    }
+    if (feasibility == null) return const SizedBox.shrink();
+    final ready = feasibility!['can_run'] == true;
+    final reasons = (feasibility!['messages'] as List? ?? []).cast<String>();
+    final messages = <InlineSpan>[];
+    void addDetail(String body, {String? label}) {
+      if (messages.isNotEmpty) messages.add(const TextSpan(text: '\n\n'));
+      if (label != null) {
+        messages.add(TextSpan(text: '$label: ', style: const TextStyle(fontWeight: FontWeight.bold)));
+      }
+      messages.add(TextSpan(text: body));
+    }
+    for (final reason in reasons.skip(ready ? 0 : 1)) {
+      addDetail(reason);
+    }
     final ranges = feasibility?['margins'] as Map? ?? {};
     for (final entry in ranges.entries) {
       final value = entry.value as Map;
@@ -597,20 +623,35 @@ class _InputScreenState extends State<InputScreen> {
         'max_energy_kcal' => 'Energy (kcal)',
         _ => 'Sugar (g)',
       };
-      messages.add(
+      addDetail(
         value['min'] == null
-            ? '$label: unknown for this configuration.'
-            : '$label: approximately ${(value['min'] as num).toStringAsFixed(4)}–${(value['max'] as num).toStringAsFixed(4)} per serving across recipes, before combining nutrition targets.',
+            ? 'Unknown for this configuration.'
+            : 'Approximately ${(value['min'] as num).toStringAsFixed(2)}–${(value['max'] as num).toStringAsFixed(2)} per serving across recipes, before combining nutrition targets.',
+        label: label,
       );
       if (value['guidance'] != null) {
-        messages.add('$label: ${value['guidance']}');
+        addDetail('${value['guidance']}', label: label);
       }
     }
-    messages.addAll((feasibility?['notes'] as List? ?? []).map((e) => '$e'));
+    for (final note in feasibility?['notes'] as List? ?? []) {
+      addDetail('$note');
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AlgaNotice(text: messages.join('\n\n')),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(ready ? Icons.check_circle_outline : Icons.tune),
+          title: Text(ready ? 'Ready to screen' : 'Adjust your choices'),
+          subtitle: !ready && reasons.isNotEmpty ? Text(reasons.first) : null,
+        ),
+        ExpansionTile(
+          title: const Text('Screening details'),
+          children: [Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text.rich(TextSpan(children: messages)),
+          )],
+        ),
         if (checkError != null)
           TextButton(
             onPressed: scheduleCheck,

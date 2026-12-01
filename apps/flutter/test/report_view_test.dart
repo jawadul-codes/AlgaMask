@@ -1,3 +1,4 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:algamask/src/algamask/report_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -57,6 +58,29 @@ Map<String, dynamic> result(String status) => {
 };
 
 void main() {
+  testWidgets('tasting outcome keeps previous notes and reopens the saved rating', (tester) async {
+    SharedPreferences.setMockInitialValues({'bench/test/S25-1': 'Earthy aroma'});
+    final data = result('report_ready');
+    data['formulations'] = [{'id': 'S25-1', 'ingredients': [], 'total_g': 45}];
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(
+      child: ReportView(result: data, reportUri: Uri.parse('http://localhost/report')),
+    ))));
+    final edit = find.text('Tasting outcome & notes');
+    await tester.ensureVisible(edit);
+    await tester.tap(edit);
+    await tester.pumpAndSettle();
+    expect(find.text('Earthy aroma'), findsOneWidget);
+    await tester.tap(find.text('Unrated'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mild').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save outcome'));
+    await tester.pumpAndSettle();
+    await tester.tap(edit);
+    await tester.pumpAndSettle();
+    expect(find.text('Mild'), findsOneWidget);
+    expect(find.text('Earthy aroma'), findsOneWidget);
+  });
   for (final width in [390.0, 1200.0]) {
     testWidgets('all recipe cards are expanded at width $width', (tester) async {
       tester.view.physicalSize = Size(width, 1000);

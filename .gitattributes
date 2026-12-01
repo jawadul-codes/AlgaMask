@@ -1,0 +1,4 @@
+# Preserve the exact bytes recorded in artifact manifests.
+data/candidates/** -text
+indexes/reviewed_evidence/** -text
+data/extractions/** -text

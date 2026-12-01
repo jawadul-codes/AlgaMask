@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'design.dart';
 
@@ -175,7 +176,7 @@ class ReportView extends StatelessWidget {
     ),
   );
 
-  Widget _selectedCard(Map selected) {
+  Widget _selectedCard(BuildContext context, Map selected) {
     final id = '${selected['id']}';
     final values = (nutrition[id] as Map?)?['per_serving'] as Map? ?? {};
     final ingredients = selected['ingredients'] as List? ?? [];
@@ -188,6 +189,12 @@ class ReportView extends StatelessWidget {
             displayName(id),
             style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w800),
           ),
+          if (result['run_id'] != null)
+            Align(alignment: Alignment.centerLeft, child: TextButton.icon(
+              onPressed: () => _editTrial(context, id),
+              icon: const Icon(Icons.edit_note),
+              label: const Text('Tasting outcome & notes'),
+            )),
           const SizedBox(height: 5),
           Text(
             'Estimated for $mass g of ingredients before processing',
@@ -239,6 +246,62 @@ class ReportView extends StatelessWidget {
     ),
   );
 
+  Future<void> _editTrial(BuildContext context, String optionId) async {
+    final key = 'bench/${result['run_id']}/$optionId';
+    try {
+      final storage = await SharedPreferences.getInstance();
+      final record = storage.getString('$key/tasting');
+      final saved = record == null ? <String, dynamic>{} : jsonDecode(record) as Map;
+      var notes = saved['notes'] as String? ?? storage.getString(key) ?? '';
+      var intensity = saved['intensity'] as String?;
+      final flavour = result['request']?['flavour'];
+      if (!context.mounted) return;
+      final edited = await showDialog<String>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          scrollable: true,
+          title: Text('Tasting · ${displayName(optionId)}'),
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('Screening expectation', style: TextStyle(fontWeight: FontWeight.bold)),
+              Text('${flavour == null ? '' : 'Flavour direction: ${label(flavour)}. '}Sensory change is unknown until tasted.'),
+              const SizedBox(height: 20),
+              DropdownButtonFormField<String>(
+                isExpanded: true,
+                initialValue: intensity ?? 'Unrated',
+                decoration: const InputDecoration(labelText: 'Observed algae flavour'),
+                items: [for (final level in const ['Unrated', 'Undetectable', 'Mild', 'Moderate', 'Strong'])
+                  DropdownMenuItem(value: level, child: Text(level))],
+                onChanged: (value) => intensity = value == 'Unrated' ? null : value,
+              ),
+              const SizedBox(height: 14),
+              TextFormField(
+                initialValue: notes,
+                minLines: 2,
+                maxLines: 6,
+                decoration: const InputDecoration(labelText: 'Tasting notes', hintText: 'Describe the aftertaste, texture or aroma.'),
+                onChanged: (value) => notes = value,
+              ),
+              const SizedBox(height: 10),
+              const Text('Saved in this browser for this run and recipe.', style: TextStyle(color: AlgaColors.muted)),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialog), child: const Text('Cancel')),
+            FilledButton(onPressed: () => Navigator.pop(dialog, jsonEncode({'intensity': intensity, 'notes': notes})), child: const Text('Save outcome')),
+          ],
+        ),
+      );
+      if (edited == null) return;
+      if (!await storage.setString('$key/tasting', edited)) throw StateError('Save failed');
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Tasting outcome saved')));
+    } catch (_) {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not access bench notes on this device.')));
+    }
+  }
+
   Widget _recipeOptions(List candidates) => LayoutBuilder(
     builder: (context, constraints) {
       final options = candidates.whereType<Map>().toList();
@@ -249,7 +312,7 @@ class ReportView extends StatelessWidget {
         runSpacing: 16,
         children: [
           for (final option in options)
-            SizedBox(width: width, child: _selectedCard(option)),
+            SizedBox(width: width, child: _selectedCard(context, option)),
         ],
       );
     },
@@ -298,6 +361,18 @@ class ReportView extends StatelessWidget {
           text: 'Experimental screening only. This does not establish flavour performance, food safety, or approval to make or eat this recipe.',
         ),
         const SizedBox(height: 16),
+        if (candidates.length > 1)
+          _detailGroup('Compare options', [
+            Table(children: [
+              const TableRow(children: [Text('Option'), Text('Protein (g)'), Text('Energy (kcal)'), Text('Sugar (g)')]),
+              for (final option in candidates)
+                TableRow(children: [
+                  Text(displayName('${option['id']}')),
+                  for (final nutrient in ['protein_g', 'energy_kcal', 'sugar_g'])
+                    Text(number(nutrition[option['id']]?['per_serving']?[nutrient], decimals: 2)),
+                ]),
+            ]),
+          ]),
         if (selected != null) _recipeOptions(candidates),
         if (selected == null)
           AlgaCard(
@@ -783,7 +858,7 @@ class ReportView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(
-          reasons.isEmpty ? Icons.check_circle : Icons.warning_amber_rounded,
+          reasons.isEmpty ? Icons.check_circle : Icons.info_outline_rounded,
           size: 18,
           color: reasons.isEmpty ? AlgaColors.green : AlgaColors.amber,
         ),
@@ -816,3 +891,4 @@ class ReportView extends StatelessWidget {
     ),
   );
 }
+

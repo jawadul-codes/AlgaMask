@@ -230,8 +230,8 @@ class _Hero extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Screen spirulina and chlorella bars that hide '
-                      'fishy, grassy off-notes, with every claim cited.',
+                      'Explore ways to soften fishy and grassy notes in '
+                      'algae bars. Compare recipes and review the evidence.',
                       style: _type(narrow ? 16 : 19, color: _ink, height: 1.35),
                     ),
                     const SizedBox(height: 16),
