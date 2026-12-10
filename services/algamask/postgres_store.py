@@ -17,6 +17,7 @@ class PostgresConnection:
 class PostgresRunStore(RunStore):
     request_algae_sql = "CAST(j.request_json AS jsonb) ->> 'algae'"
     result_algae_sql = "CAST(r.payload AS jsonb) #>> '{request,algae}'"
+    browser_owner_sql = "CAST(j.context_json AS jsonb) ->> 'browser_owner'"
 
     def __init__(self, dsn):
         self.dsn = dsn
@@ -40,7 +41,9 @@ class PostgresRunStore(RunStore):
                     raise ValueError("Unsupported hosted run store schema version")
                 yield PostgresConnection(conn)
         except psycopg.Error as exc:
-            raise OSError("Hosted run database operation failed") from exc
+            # Driver errors can echo malformed credentials as part of a host name.
+            state = exc.sqlstate or "unavailable"
+            raise OSError(f"Hosted run database operation failed ({state})") from None
 
     def ready(self):
         with self.connection() as db:

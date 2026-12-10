@@ -152,6 +152,12 @@ instance may take about a minute to answer the first request. Supabase can
 pause an inactive free project. Verify by joining the beta, running an
 experiment, and reopening it from history after a Render restart.
 
+Set `ALGAMASK_PUBLIC_SCREENING=1` on Render to allow screening without an
+invite. New reports and retries are tied to an anonymous browser cookie.
+Reopen them from History on the same browser within 90 days of the cookie
+being issued. Clearing site data or switching browsers starts a new history.
+Existing invite-only records stay in PostgreSQL and are hidden in public mode.
+
 For an independently configured backend without the beta invite flow, set
 Vercel's `API_BASE_URL` environment variable to the separately hosted HTTPS
 FastAPI service and redeploy to connect screening and saved runs. The backend

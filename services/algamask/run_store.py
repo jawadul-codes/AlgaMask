@@ -200,7 +200,7 @@ class RunStore:
             db.execute("UPDATE jobs SET state=?, error_code=?, updated_at=? WHERE job_id=?", (state, error_code, stamp, job_id))
             db.execute("UPDATE attempts SET state=?, error_code=?, ended_at=? WHERE job_id=? AND attempt=?", (state, error_code, stamp, job_id, row[0]))
 
-    def history(self, limit: int = 20, offset: int = 0, status=None, algae=None, since=None, until=None):
+    def history(self, limit: int = 20, offset: int = 0, status=None, algae=None, since=None, until=None, browser_owner=None):
         if not 1 <= limit <= 100 or offset < 0:
             raise ValueError('Invalid history page')
         clauses, params = [], []
@@ -209,16 +209,21 @@ class RunStore:
                 clauses.append(f'{column} {operator} ?')
                 params.append(value)
         where = ' WHERE ' + ' AND '.join(clauses) if clauses else ''
+        job_filter = f"WHERE {self.browser_owner_sql} = ?" if browser_owner is not None else ""
+        legacy_rows = "" if browser_owner is not None else f"""
+            UNION ALL
+            SELECT r.run_id, r.created_at, r.status, 'completed',
+                {self.result_algae_sql}, 1, NULL
+            FROM runs r WHERE NOT EXISTS (SELECT 1 FROM jobs j WHERE j.job_id=r.run_id)"""
         query = f"""WITH history AS (
             SELECT j.job_id AS run_id, j.created_at,
                 CASE WHEN j.state='completed' THEN r.status ELSE j.state END AS status,
                 j.state, {self.request_algae_sql} AS algae, j.attempt, j.error_code
             FROM jobs j LEFT JOIN runs r ON r.run_id=j.job_id
-            UNION ALL
-            SELECT r.run_id, r.created_at, r.status, 'completed',
-                {self.result_algae_sql}, 1, NULL
-            FROM runs r WHERE NOT EXISTS (SELECT 1 FROM jobs j WHERE j.job_id=r.run_id)
+            {job_filter}{legacy_rows}
         ) SELECT * FROM history""" + where + ' ORDER BY created_at DESC, run_id DESC LIMIT ? OFFSET ?'
+        if browser_owner is not None:
+            params.insert(0, browser_owner)
         with self.connection() as db:
             self._expire(db)
             rows = db.execute(query, (*params, limit, offset)).fetchall()
@@ -226,6 +231,7 @@ class RunStore:
 
     request_algae_sql = "json_extract(j.request_json, '$.algae')"
     result_algae_sql = "json_extract(r.payload, '$.request.algae')"
+    browser_owner_sql = "json_extract(j.context_json, '$.browser_owner')"
 
     def ready(self):
         with self.connection() as db:

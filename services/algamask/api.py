@@ -2,8 +2,10 @@ import sys
 import os
 import sqlite3
 import logging
+import re
 from hashlib import sha256
 from hmac import compare_digest
+from secrets import token_hex
 from datetime import date, datetime, timedelta, timezone
 from threading import Event, Thread
 from uuid import uuid4
@@ -35,9 +37,10 @@ app = FastAPI(title="AlgaMask API", version="0.2.0")
 app.state.retrieval_runtime = RetrievalRuntime(Settings.from_env())
 app.add_middleware(CORSMiddleware, allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?", allow_methods=["GET", "POST"], allow_headers=["Content-Type", "Idempotency-Key"])
 app.state.beta_code = os.getenv("ALGAMASK_BETA_CODE", "")
+app.state.public_screening = os.getenv("ALGAMASK_PUBLIC_SCREENING") == "1"
 database_url = os.getenv("ALGAMASK_DATABASE_URL")
-if os.getenv("RENDER") and (not database_url or len(app.state.beta_code) < 32):
-    raise RuntimeError("Hosted beta requires PostgreSQL and a beta code at least 32 characters long")
+if os.getenv("RENDER") and (not database_url or (not app.state.public_screening and len(app.state.beta_code) < 32)):
+    raise RuntimeError("Hosted screening requires PostgreSQL and either public screening or a strong beta code")
 if database_url:
     from .postgres_store import PostgresRunStore
     app.state.run_store = PostgresRunStore(database_url)
@@ -50,7 +53,20 @@ def beta_session(code: str) -> str:
 
 
 @app.middleware("http")
-async def beta_access(request: Request, call_next):
+async def screening_access(request: Request, call_next):
+    if request.app.state.public_screening:
+        cookie_name = "__Host-algamask-browser"
+        token = request.cookies.get(cookie_name, "")
+        new_browser = not re.fullmatch(r"[0-9a-f]{64}", token)
+        if new_browser:
+            token = token_hex(32)
+        request.state.browser_owner = sha256(token.encode()).hexdigest()
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        if new_browser and request.url.path.startswith("/runs"):
+            response.set_cookie(cookie_name, token, secure=True, httponly=True,
+                                samesite="strict", path="/", max_age=90 * 24 * 60 * 60)
+        return response
     code = request.app.state.beta_code
     if code and request.url.path not in {"/health", "/beta/session"}:
         session = request.cookies.get("__Host-algamask-beta", "")
@@ -69,6 +85,8 @@ class BetaLogin(BaseModel):
 
 @app.post("/beta/session")
 def beta_login(payload: BetaLogin, request: Request):
+    if request.app.state.public_screening:
+        raise HTTPException(404, "No invite code required.")
     code = request.app.state.beta_code
     if not code or not compare_digest(beta_session(code), beta_session(payload.code)):
         raise HTTPException(401, "Invalid beta invite code.")
@@ -130,6 +148,9 @@ def day1_preview(request: Day1Request):
 def execution_context(request):
     context = request.app.state.retrieval_runtime.settings.model_dump(mode="json")
     context["search_version"] = formulation_engine.ACTIVE_SEARCH_VERSION
+    owner = getattr(request.state, "browser_owner", None)
+    if owner is not None:
+        context["browser_owner"] = owner
     return context
 
 
@@ -237,8 +258,12 @@ def require_feasible(payload, request, runtime=None, version=None):
 @app.post("/runs", response_model=RunResult)
 def create_run(payload: RunRequest, request: Request,
                idempotency_key: Annotated[str | None, Header(pattern=r'^[A-Za-z0-9_-]{16,128}$')] = None):
+    key = idempotency_key or str(uuid4())
+    context = execution_context(request)
+    if "browser_owner" in context:
+        key = sha256(f"{context['browser_owner']}:{key}".encode()).hexdigest()
     try:
-        job, token = storage(request.app.state.run_store.reserve, idempotency_key or str(uuid4()), payload, execution_context(request),
+        job, token = storage(request.app.state.run_store.reserve, key, payload, context,
                              lambda: require_feasible(payload, request))
     except SubmissionConflict as exc:
         raise HTTPException(409, detail={'code': 'submission_conflict', 'message': str(exc)}) from exc
@@ -248,7 +273,8 @@ def create_run(payload: RunRequest, request: Request,
 @app.get('/jobs/{job_id}')
 def get_job(job_id: str, request: Request):
     job = storage(request.app.state.run_store.job, job_id)
-    if job is None:
+    owner = getattr(request.state, "browser_owner", None)
+    if job is None or (owner is not None and job['context'].get('browser_owner') != owner):
         raise HTTPException(404, 'Execution not found.')
     return job
 
@@ -259,9 +285,7 @@ class RetryRequest(BaseModel):
 
 @app.post('/jobs/{job_id}/retry', response_model=RunResult)
 def retry_job(job_id: str, payload: RetryRequest, request: Request):
-    saved = storage(request.app.state.run_store.job, job_id)
-    if saved is None:
-        raise HTTPException(404, 'Execution not found.')
+    saved = get_job(job_id, request)
     context = saved['context']
     runtime = job_runtime(context, request)
     version = formulation_engine.bound_search_version(context)
@@ -287,11 +311,14 @@ def history(request: Request, limit: int = Query(20, ge=1, le=100), offset: int 
         raise HTTPException(422, 'End date is outside supported range.')
     lower = datetime.combine(since, datetime.min.time(), timezone.utc).isoformat() if since else None
     upper = datetime.combine(until + timedelta(days=1), datetime.min.time(), timezone.utc).isoformat() if until else None
-    return {"runs": storage(request.app.state.run_store.history, limit, offset, status, algae, lower, upper), "limit": limit, "offset": offset}
+    owner = getattr(request.state, "browser_owner", None)
+    return {"runs": storage(request.app.state.run_store.history, limit, offset, status, algae, lower, upper, owner), "limit": limit, "offset": offset}
 
 
 @app.get("/runs/{run_id}", response_model=RunResult)
 def get_run(run_id: str, request: Request):
+    if request.app.state.public_screening:
+        get_job(run_id, request)
     result = storage(request.app.state.run_store.get, run_id)
     if result is None:
         raise HTTPException(404, "Run not found.")
