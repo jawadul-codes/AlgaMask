@@ -35,6 +35,49 @@ class LocalSentenceEmbeddings:
                                  show_progress_bar=False, convert_to_numpy=True).tolist()
 
 
+class CompactSentenceEmbeddings:
+    """Quantized MiniLM for a CPU host without the PyTorch runtime."""
+
+    model_file = "onnx/model_quint8_avx2.onnx"
+    identity = {**LocalSentenceEmbeddings.identity, "artifact": model_file,
+                "pooling": "attention-mask-mean-v1"}
+
+    def __init__(self, *, allow_download=False):
+        from huggingface_hub import hf_hub_download
+        import onnxruntime as ort
+        from tokenizers import Tokenizer
+
+        def artifact(name):
+            return hf_hub_download(MODEL_ID, name, revision=MODEL_REVISION,
+                                   local_files_only=not allow_download)
+
+        self.tokenizer = Tokenizer.from_file(artifact("tokenizer.json"))
+        self.tokenizer.enable_truncation(max_length=256)
+        self.tokenizer.enable_padding()
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 1
+        options.inter_op_num_threads = 1
+        self.session = ort.InferenceSession(artifact(self.model_file), options,
+                                            providers=["CPUExecutionProvider"])
+
+    def embed(self, texts):
+        import numpy as np
+
+        output = []
+        for start in range(0, len(texts), 8):
+            encoded = self.tokenizer.encode_batch(texts[start:start + 8])
+            inputs = {
+                "input_ids": np.asarray([x.ids for x in encoded], dtype=np.int64),
+                "attention_mask": np.asarray([x.attention_mask for x in encoded], dtype=np.int64),
+                "token_type_ids": np.asarray([x.type_ids for x in encoded], dtype=np.int64),
+            }
+            hidden, = self.session.run(["last_hidden_state"], inputs)
+            mask = inputs["attention_mask"][..., None]
+            pooled = (hidden * mask).sum(axis=1) / mask.sum(axis=1)
+            output.extend((pooled / np.linalg.norm(pooled, axis=1, keepdims=True)).tolist())
+        return output
+
+
 class LocalReranker:
     identity = {"model": "cross-encoder/ms-marco-MiniLM-L6-v2",
                 "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a", "precision": "float64"}

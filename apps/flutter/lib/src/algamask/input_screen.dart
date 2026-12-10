@@ -30,6 +30,7 @@ class _InputScreenState extends State<InputScreen> {
   Map<String, dynamic>? result;
   Map<String, dynamic>? feasibility;
   String? checkError;
+  bool needsInvite = false;
   bool checking = true;
   Timer? debounce;
   int revision = 0;
@@ -72,6 +73,7 @@ class _InputScreenState extends State<InputScreen> {
       checking = true;
       feasibility = null;
       checkError = null;
+      needsInvite = false;
     });
     debounce = Timer(const Duration(milliseconds: 350), () async {
       if (!mounted) return;
@@ -94,6 +96,7 @@ class _InputScreenState extends State<InputScreen> {
         if (mounted && current == revision) {
           setState(() {
             checking = false;
+            needsInvite = e is ApiFailure && e.needsInvite;
             checkError = e is ApiFailure ? e.message : 'Could not check the configuration. Check your backend connection and try again.';
           });
         }
@@ -152,6 +155,46 @@ class _InputScreenState extends State<InputScreen> {
     );
     if (mounted && requestedNewExperiment == true) {
       newExperiment();
+    }
+  }
+
+  Future<void> joinBeta() async {
+    var code = '';
+    final submitted = await showDialog<String>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Join the AlgaMask beta'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('Experiment history is shared with other invited testers.'),
+            TextField(
+              autofocus: true,
+              obscureText: true,
+              decoration: const InputDecoration(labelText: 'Invite code'),
+              onChanged: (value) => code = value,
+              onSubmitted: (value) => Navigator.pop(dialog, value.trim()),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(dialog, code.trim()), child: const Text('Join')),
+        ],
+      ),
+    );
+    if (!mounted || submitted == null || submitted.isEmpty) return;
+    setState(() => checking = true);
+    try {
+      await client.joinBeta(submitted);
+      if (mounted) scheduleCheck();
+    } on ApiFailure catch (failure) {
+      if (mounted) {
+        setState(() {
+          checking = false;
+          checkError = failure.message;
+        });
+      }
     }
   }
 
@@ -598,7 +641,10 @@ class _InputScreenState extends State<InputScreen> {
     if (checkError != null) {
       return Column(children: [
         Text(checkError!),
-        TextButton(onPressed: scheduleCheck, child: const Text('Check again')),
+        TextButton(
+          onPressed: needsInvite ? joinBeta : scheduleCheck,
+          child: Text(needsInvite ? 'Enter invite code' : 'Check again'),
+        ),
       ]);
     }
     if (feasibility == null) return const SizedBox.shrink();

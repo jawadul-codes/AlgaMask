@@ -16,6 +16,7 @@ class Settings(BaseModel):
     mode: Literal["mock", "development", "production"] = "mock"
     dataset_path: Path = ROOT / "data/candidates/0.1.0-rc.6"
     index_path: Path = ROOT / "indexes/reviewed_evidence/0.1.0-dev.5"
+    embedding_provider: Literal["sentence_transformers", "compact_onnx"] = "sentence_transformers"
     generation_provider: Literal["extractive", "ollama"] = "extractive"
     generation_model: str = "llama3.2:latest"
     ollama_url: str = "http://127.0.0.1:11434"
@@ -24,7 +25,8 @@ class Settings(BaseModel):
     def from_env(cls):
         values = {field: os.environ[key] for field, key in (
             ("mode", "ALGAMASK_MODE"), ("dataset_path", "ALGAMASK_DATASET_PATH"),
-            ("index_path", "ALGAMASK_INDEX_PATH"), ("generation_provider", "ALGAMASK_GENERATION_PROVIDER"),
+            ("index_path", "ALGAMASK_INDEX_PATH"), ("embedding_provider", "ALGAMASK_EMBEDDING_PROVIDER"),
+            ("generation_provider", "ALGAMASK_GENERATION_PROVIDER"),
             ("generation_model", "ALGAMASK_GENERATION_MODEL"), ("ollama_url", "ALGAMASK_OLLAMA_URL")) if key in os.environ}
         return cls(**values)
 
@@ -52,10 +54,12 @@ class RetrievalRuntime:
         with self._lock:
             if self._search is None:
                 try:
-                    from .embeddings import LocalSentenceEmbeddings
+                    from .embeddings import CompactSentenceEmbeddings, LocalSentenceEmbeddings
                     from .rag import EvidenceSearch
+                    provider = (CompactSentenceEmbeddings if self.settings.embedding_provider == "compact_onnx"
+                                else LocalSentenceEmbeddings)
                     self._search = EvidenceSearch(self.settings.dataset_path, self.settings.index_path,
-                                                  LocalSentenceEmbeddings(),
+                                                  provider(),
                                                   development=self.settings.mode == "development")
                 except Exception as exc:
                     self.status = "unavailable"

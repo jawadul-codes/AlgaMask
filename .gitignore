@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .env
+.vercel/
 tmp/
 .DS_Store
 *.egg-info/

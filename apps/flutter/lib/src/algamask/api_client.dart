@@ -6,9 +6,10 @@ import 'package:http/http.dart' as http;
 import 'submission_keys.dart';
 
 class ApiFailure implements Exception {
-  ApiFailure(this.message, {this.job});
+  ApiFailure(this.message, {this.job, this.needsInvite = false});
   final String message;
   final Map<String, dynamic>? job;
+  final bool needsInvite;
   @override
   String toString() => message;
 }
@@ -39,7 +40,12 @@ class ApiClient {
     bool write = false,
   }) async {
     try {
-      return await request().timeout(write ? writeTimeout : readTimeout);
+      final timeout = write
+          ? writeTimeout
+          : baseUrl.startsWith('/')
+          ? const Duration(seconds: 90)
+          : readTimeout;
+      return await request().timeout(timeout);
     } on TimeoutException {
       throw ApiFailure(
         write
@@ -66,6 +72,9 @@ class ApiClient {
       // Proxy error pages are often HTML, not API JSON.
     }
     if (response.statusCode != 200 && response.statusCode != 202) {
+      if (response.statusCode == 401) {
+        throw ApiFailure('Enter your beta invite code to continue.', needsInvite: true);
+      }
       final detail = data?['detail'];
       if (response.statusCode == 422 &&
           detail is Map &&
@@ -98,7 +107,16 @@ class ApiClient {
   }
 
   Uri reportUrl(String id) =>
-      Uri.parse('$baseUrl/runs/${Uri.encodeComponent(id)}/report');
+      Uri.base.resolve('$baseUrl/runs/${Uri.encodeComponent(id)}/report');
+  Future<void> joinBeta(String code) async {
+    final response = await _send(() => _client.post(
+      Uri.parse('$baseUrl/beta/session'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'code': code}),
+    ));
+    if (response.statusCode == 401) throw ApiFailure('That invite code did not match.');
+    _decode(response);
+  }
   void close() => _client.close();
   Future<Map<String, dynamic>> preflight(Map<String, dynamic> input) async {
     final response = await _send(

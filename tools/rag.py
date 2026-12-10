@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "services"))
 from algamask.dataset import load_dataset
-from algamask.embeddings import LocalSentenceEmbeddings, LocalReranker
+from algamask.embeddings import CompactSentenceEmbeddings, LocalSentenceEmbeddings, LocalReranker
 from algamask.publication import canonical
 from algamask.rag import EvidenceSearch, SearchRequest, build_index
 
@@ -46,6 +46,7 @@ def main():
     parser.add_argument("--version", default="0.1.0-dev.2")
     parser.add_argument("--development", action="store_true")
     parser.add_argument("--download-model", action="store_true", help="Explicitly allow initial model download")
+    parser.add_argument("--compact", action="store_true", help="Use the quantized ONNX model for hosted CPU retrieval")
     parser.add_argument("--query")
     parser.add_argument("--tag", choices=["diagnosis", "intervention"])
     parser.add_argument("--species", choices=["spirulina", "chlorella"])
@@ -56,7 +57,8 @@ def main():
     parser.add_argument("--rerank", action="store_true", help="Experimental optional cross-encoder ranking")
     args = parser.parse_args()
     try:
-        provider = LocalSentenceEmbeddings(allow_download=args.download_model)
+        model = CompactSentenceEmbeddings if args.compact else LocalSentenceEmbeddings
+        provider = model(allow_download=args.download_model)
         if args.command == "build":
             path = build_index(args.dataset, args.output, args.version, provider, development=args.development)
             print(path)

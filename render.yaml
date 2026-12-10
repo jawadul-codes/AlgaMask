@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: algamask-api
+    runtime: python
+    plan: free
+    buildCommand: bash tools/render_build.sh
+    startCommand: .venv/bin/uvicorn algamask.api:app --host 0.0.0.0 --port "$PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: ALGAMASK_MODE
+        value: development
+      - key: ALGAMASK_GENERATION_PROVIDER
+        value: extractive
+      - key: ALGAMASK_EMBEDDING_PROVIDER
+        value: compact_onnx
+      - key: ALGAMASK_INDEX_PATH
+        value: var/hosted-index/0.1.0-hosted.1
+      - key: HF_HOME
+        value: /opt/render/project/src/var/hosted-model
+      - key: ALGAMASK_DATABASE_URL
+        sync: false
+      - key: ALGAMASK_BETA_CODE
+        sync: false

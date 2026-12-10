@@ -2,6 +2,8 @@ import sys
 import os
 import sqlite3
 import logging
+from hashlib import sha256
+from hmac import compare_digest
 from datetime import date, datetime, timedelta, timezone
 from threading import Event, Thread
 from uuid import uuid4
@@ -32,7 +34,48 @@ from .preflight import check_inputs
 app = FastAPI(title="AlgaMask API", version="0.2.0")
 app.state.retrieval_runtime = RetrievalRuntime(Settings.from_env())
 app.add_middleware(CORSMiddleware, allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?", allow_methods=["GET", "POST"], allow_headers=["Content-Type", "Idempotency-Key"])
-app.state.run_store = RunStore(Path(os.environ.get("ALGAMASK_RUN_DB", ROOT / "var/runs.sqlite3")))
+app.state.beta_code = os.getenv("ALGAMASK_BETA_CODE", "")
+database_url = os.getenv("ALGAMASK_DATABASE_URL")
+if os.getenv("RENDER") and (not database_url or len(app.state.beta_code) < 32):
+    raise RuntimeError("Hosted beta requires PostgreSQL and a beta code at least 32 characters long")
+if database_url:
+    from .postgres_store import PostgresRunStore
+    app.state.run_store = PostgresRunStore(database_url)
+else:
+    app.state.run_store = RunStore(Path(os.environ.get("ALGAMASK_RUN_DB", ROOT / "var/runs.sqlite3")))
+
+
+def beta_session(code: str) -> str:
+    return sha256(f"algamask-beta-session-v1:{code}".encode()).hexdigest()
+
+
+@app.middleware("http")
+async def beta_access(request: Request, call_next):
+    code = request.app.state.beta_code
+    if code and request.url.path not in {"/health", "/beta/session"}:
+        session = request.cookies.get("__Host-algamask-beta", "")
+        if not compare_digest(sha256(session.encode()).digest(), sha256(beta_session(code).encode()).digest()):
+            return JSONResponse({"detail": "Enter the beta invite code."}, status_code=401,
+                                headers={"Cache-Control": "no-store"})
+    response = await call_next(request)
+    if code:
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+class BetaLogin(BaseModel):
+    code: str = Field(min_length=1, max_length=256)
+
+
+@app.post("/beta/session")
+def beta_login(payload: BetaLogin, request: Request):
+    code = request.app.state.beta_code
+    if not code or not compare_digest(beta_session(code), beta_session(payload.code)):
+        raise HTTPException(401, "Invalid beta invite code.")
+    response = JSONResponse({"status": "ready"})
+    response.set_cookie("__Host-algamask-beta", beta_session(code), secure=True,
+                        httponly=True, samesite="strict", path="/")
+    return response
 
 
 def storage(operation, *args):

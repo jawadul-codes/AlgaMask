@@ -133,9 +133,27 @@ check production gates; the current candidate correctly fails that check.
 
 Import this repository with Root Directory set to the repository root and
 Framework Preset set to Other. The checked-in `vercel.json` installs Flutter
-3.47.5, builds the client and serves `apps/flutter/build/web`.
+3.47.5 and builds the client into Vercel's `.vercel/output` directory.
 
-Set Vercel's `API_BASE_URL` environment variable to your separately hosted HTTPS
+For the invite-only web beta, deploy `render.yaml` to a **Free** Render web
+service. Use a dedicated **Free** Supabase project and enter its PostgreSQL
+**session pooler** connection string with `sslmode=require` as Render's
+`ALGAMASK_DATABASE_URL`. Set `ALGAMASK_BETA_CODE` in Render to a random invite
+code of at least 32 characters. Keep both secrets out of Git and Vercel.
+The backend initializes its own private PostgreSQL schema on first use. It
+starts with fresh history. All invited testers can see that shared history.
+
+On Vercel, set `ALGAMASK_RENDER_ORIGIN` to `https://<service>.onrender.com`
+with no trailing slash and deploy. This serves `/api` through the same domain
+as the site, so the invite session and printable reports work in the browser.
+Render builds a separate quantized MiniLM index from the same evidence and
+runs the retrieval evaluation during the build. A sleeping free Render
+instance may take about a minute to answer the first request. Supabase can
+pause an inactive free project. Verify by joining the beta, running an
+experiment, and reopening it from history after a Render restart.
+
+For an independently configured backend without the beta invite flow, set
+Vercel's `API_BASE_URL` environment variable to the separately hosted HTTPS
 FastAPI service and redeploy to connect screening and saved runs. The backend
 must allow the frontend origin through its CORS configuration. Without this
 variable, the client retains its local-development API default; deploying the

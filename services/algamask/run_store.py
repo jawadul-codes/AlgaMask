@@ -10,6 +10,24 @@ from pathlib import Path
 
 from .schemas import RunRequest, RunResult
 
+RUNS_TABLE = "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, created_at TEXT NOT NULL, status TEXT NOT NULL, payload TEXT NOT NULL)"
+JOB_SCHEMA = (
+    """CREATE TABLE jobs (
+        job_id TEXT PRIMARY KEY, submission_key TEXT UNIQUE NOT NULL,
+        request_hash TEXT NOT NULL, request_json TEXT NOT NULL,
+        created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+        state TEXT NOT NULL CHECK(state IN ('queued','running','completed','failed','interrupted')),
+        attempt INTEGER NOT NULL, token TEXT NOT NULL,
+        lease_until DOUBLE PRECISION NOT NULL, error_code TEXT, context_json TEXT NOT NULL)""",
+    """CREATE TABLE attempts (
+        job_id TEXT NOT NULL REFERENCES jobs(job_id), attempt INTEGER NOT NULL,
+        started_at TEXT NOT NULL, ended_at TEXT, state TEXT NOT NULL,
+        error_code TEXT, context_json TEXT NOT NULL, PRIMARY KEY(job_id, attempt))""",
+    "CREATE INDEX jobs_created ON jobs(created_at DESC, job_id DESC)",
+    "CREATE INDEX runs_created ON runs(created_at DESC, run_id DESC)",
+    "CREATE TABLE store_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+)
+
 
 class SubmissionConflict(Exception):
     pass
@@ -38,22 +56,10 @@ class RunStore:
                 version = connection.execute("PRAGMA user_version").fetchone()[0]
                 if version not in (0, 1, 2):
                     raise ValueError("Unsupported run store schema version")
-                connection.execute("CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, created_at TEXT NOT NULL, status TEXT NOT NULL, payload TEXT NOT NULL)")
+                connection.execute(RUNS_TABLE)
                 if version < 2:
-                    connection.execute("""CREATE TABLE jobs (
-                        job_id TEXT PRIMARY KEY, submission_key TEXT UNIQUE NOT NULL,
-                        request_hash TEXT NOT NULL, request_json TEXT NOT NULL,
-                        created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
-                        state TEXT NOT NULL CHECK(state IN ('queued','running','completed','failed','interrupted')),
-                        attempt INTEGER NOT NULL, token TEXT NOT NULL,
-                        lease_until REAL NOT NULL, error_code TEXT, context_json TEXT NOT NULL)""")
-                    connection.execute("""CREATE TABLE attempts (
-                        job_id TEXT NOT NULL REFERENCES jobs(job_id), attempt INTEGER NOT NULL,
-                        started_at TEXT NOT NULL, ended_at TEXT, state TEXT NOT NULL,
-                        error_code TEXT, context_json TEXT NOT NULL, PRIMARY KEY(job_id, attempt))""")
-                    connection.execute("CREATE INDEX jobs_created ON jobs(created_at DESC, job_id DESC)")
-                    connection.execute("CREATE INDEX runs_created ON runs(created_at DESC, run_id DESC)")
-                    connection.execute("CREATE TABLE store_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+                    for statement in JOB_SCHEMA:
+                        connection.execute(statement)
                     connection.execute("PRAGMA user_version=2")
                 yield connection
         finally:
@@ -203,20 +209,23 @@ class RunStore:
                 clauses.append(f'{column} {operator} ?')
                 params.append(value)
         where = ' WHERE ' + ' AND '.join(clauses) if clauses else ''
-        query = """WITH history AS (
+        query = f"""WITH history AS (
             SELECT j.job_id AS run_id, j.created_at,
                 CASE WHEN j.state='completed' THEN r.status ELSE j.state END AS status,
-                j.state, json_extract(j.request_json, '$.algae') AS algae, j.attempt, j.error_code
+                j.state, {self.request_algae_sql} AS algae, j.attempt, j.error_code
             FROM jobs j LEFT JOIN runs r ON r.run_id=j.job_id
             UNION ALL
             SELECT r.run_id, r.created_at, r.status, 'completed',
-                json_extract(r.payload, '$.request.algae'), 1, NULL
+                {self.result_algae_sql}, 1, NULL
             FROM runs r WHERE NOT EXISTS (SELECT 1 FROM jobs j WHERE j.job_id=r.run_id)
         ) SELECT * FROM history""" + where + ' ORDER BY created_at DESC, run_id DESC LIMIT ? OFFSET ?'
         with self.connection() as db:
             self._expire(db)
             rows = db.execute(query, (*params, limit, offset)).fetchall()
         return [dict(zip(('run_id','created_at','status','state','algae','attempt','error_code'), row)) for row in rows]
+
+    request_algae_sql = "json_extract(j.request_json, '$.algae')"
+    result_algae_sql = "json_extract(r.payload, '$.request.algae')"
 
     def ready(self):
         with self.connection() as db:
