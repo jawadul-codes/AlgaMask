@@ -7,3 +7,4 @@ tmp/
 .DS_Store
 *.egg-info/
 var/
+/pre-rag research/

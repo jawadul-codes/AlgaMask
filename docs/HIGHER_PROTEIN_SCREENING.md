@@ -1,8 +1,8 @@
 # Higher-protein screening
 
-New development runs use `protein-source-grid-v3`, dataset `0.1.0-rc.6` and
-index `0.1.0-dev.5`. These are reference-product calculations, not validated
-bar recipes, approved doses or confirmed local supplier lots.
+Development runs use `protein-source-grid-v3`. The current research corpus is
+dataset `0.1.0-rc.8` with index `0.1.0-dev.7`. The protein estimates use
+reference-product composition and require verification against the purchased lot.
 
 ## Inputs and selection
 

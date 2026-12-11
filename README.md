@@ -123,8 +123,8 @@ check production gates; the current candidate correctly fails that check.
 
 - `apps/flutter/`: local web client and tests.
 - `services/algamask/`: API, six-agent workflow, retrieval, generation, screening and storage.
-- `data/candidates/`: immutable data snapshots; current candidate is `0.1.0-rc.6`.
-- `indexes/reviewed_evidence/`: local embedding index, currently `0.1.0-dev.5`.
+- `data/candidates/`: immutable data snapshots; current candidate is `0.1.0-rc.8`.
+- `indexes/reviewed_evidence/`: local embedding index, currently `0.1.0-dev.7`. The [algae food research brief](docs/ALGAE_FOOD_RESEARCH.md) records evidence decisions and retrieval results.
 - `tools/`: dataset/index operations, database recovery and release verification.
 - `var/`: ignored local databases and verification artifacts.
 - [Implementation progress](docs/IMPLEMENTATION_PROGRESS.md): completed work and remaining gates.
