@@ -86,6 +86,22 @@ def test_missing_evidence_blocks_downstream(client, missing):
     assert not app.state.run_store.history()
 
 
+def test_nutrition_comparisons_are_optional_and_cannot_replace_masking(client, monkeypatch):
+    api, runtime = client
+    search = runtime._search
+    original = search.search
+
+    def only_one_family(query):
+        search.empty_tag = "intervention" if query.nutrition_comparison is missing else None
+        return original(query)
+
+    monkeypatch.setattr(search, "search", only_one_family)
+    missing = True
+    assert api.post("/runs", json={}).json()["status"] == "report_ready"
+    missing = False
+    assert api.post("/runs", json={}).status_code == 422
+
+
 def test_api_readiness_search_validation_and_failures(client):
     api, runtime = client
     assert api.get("/rag/ready").json()["development_only"]

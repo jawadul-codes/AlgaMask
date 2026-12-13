@@ -125,6 +125,8 @@ class EvidenceSearch:
     def search(self, request: SearchRequest) -> SearchResult:
         eligible = [i for i, d in enumerate(self.documents)
                     if (request.chunk_tag is None or d["chunk_tag"] == request.chunk_tag)
+                    and (request.nutrition_comparison is None
+                         or d["chunk_id"].startswith("CHK-NUTR-") == request.nutrition_comparison)
                     and (request.species is None or request.species in d["species"])
                     and (request.matrix is None or d["matrix"].casefold() == request.matrix.casefold())
                     and (not request.source_ids or d["source_id"] in request.source_ids)]

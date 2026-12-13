@@ -12,6 +12,7 @@ class SearchRequest(BaseModel):
     species: Literal["spirulina", "chlorella"] | None = None
     matrix: str | None = None
     source_ids: list[str] = Field(default_factory=list)
+    nutrition_comparison: bool | None = None
     min_score: float = Field(default=0.2, ge=-1, le=1)
 
 

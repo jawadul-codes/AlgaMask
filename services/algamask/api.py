@@ -166,12 +166,12 @@ def preflight_with_runtime(payload, runtime, version=None):
     result = check_inputs(payload, search.snapshot, version=version)
     result['dataset_hash'] = search.manifest['dataset_hash']
     if result['can_run']:
-        from .agents.retrieve import run as retrieve
+        from .agents.retrieve import has_required_evidence, run as retrieve
         try:
             _, searches = retrieve(payload, search)
         except (ValueError, RuntimeError, OSError) as exc:
             raise HTTPException(503, detail={'code': 'retrieval_failed'}) from exc
-        if not all(item['result']['hits'] for item in searches):
+        if not has_required_evidence(searches):
             result['can_run'] = False
             result['messages'].append('Required evidence context is missing for this configuration. Change the configuration or add the missing evidence.')
     return result

@@ -1,8 +1,66 @@
 # Algae foods research for AlgaMask
 
+## Where to resume research
+
+As of 14 December 2026, the development RAG has **19 peer-reviewed papers and 37 evidence passages**. This is a reasonable starting point for helping researchers compare preliminary recipe estimates and choose trials. Actual taste, texture and finished nutrition still need experimental verification.
+
+**Prioritize experimental records.** Researchers should be able to save each attempt, compare estimated and measured outcomes, and mark successful trials while retaining failed attempts and recipe changes.
+
+For the next literature search, focus on **chlorella in bars, spirulina–chlorella blends, and processing effects** on finished weight, moisture, texture and nutrition. Check the [source register](../data/reviewed/sources.csv) before reading papers, skip existing studies and follow promising new papers through their reference lists. Record which ingredient the algae replaced, the percentage basis and the finished yield when reported.
+
 Prepared 11 December 2026. This targeted literature search prioritizes primary experiments on spirulina or chlorella in foods, author-deposited datasets, and papers that distinguish a measured sensory response from a proposed mechanism. For bar studies, preference went to identifiable recipes, comparators, algae levels and panel methods. Powder and other-food studies can inform ingredient selection and explain processing effects. The project's closest comparison is a 2% spirulina oat–date bar with fixed cocoa and added cinnamon. [AlgaMask first experiment](FIRST_RELEASE_SCOPE.md)
 
-The study inventory below describes coverage before extraction, in rc.6. The integration decisions and checks for rc.8 appear after the inventory.
+## How much algae can the bar carry? · 14 December 2026
+
+**Use 2% spirulina as the first comparison for the oat–date recipe.** That represents 0.90 g in 45 g of ingredients. Compare it with the control, then consider a 4% variant (1.80 g) if texture and acceptance hold. Treat 6% (2.70 g) as an experimental comparison. In one cereal bar it increased cutting force by about half and reduced overall liking. In a peanut and soy recipe, raising the level from 4% to 6% added only 1.05 percentage points of fresh protein. These are prototype choices. The studies establish neither a universal maximum nor a verified dose for this recipe. [Damasceno et al., Tables 1, 3 and 6](https://doi.org/10.30612/agrarian.v10i37.7026) · [Doiphode and Mane, Tables 4–6](https://ijaers.com/uploads/issue_files/31IJAERS-0820214-Effectof.pdf)
+
+### What AlgaMask calculates for a 45 g input
+
+I ran the [nutrition calculator](../services/algamask/nutrition.py) on the [fixed experiment](../services/algamask/experiments.py) and selected [recipe grid](../services/algamask/formulation_engine.py) combinations using the [candidate composition records](../data/candidates/0.1.0-rc.9/reviewed/ingredient_nutrition.csv). Values refer to the ingredients before preparation. All nutrients except energy are in grams. A dash means that at least one ingredient lacks a value.
+
+| Recipe | Algae, g | kcal | Protein | Carbohydrate | Sugars | Fat | Fibre |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B0 · oats, dates, cocoa | 0 | 156.1 | 4.53 | 31.37 | 8.87 | 2.17 | 4.50 |
+| A0 · 2% spirulina | 0.90 | 155.3 | 4.93 | 30.97 | 8.89 | 2.18 | 4.45 |
+| A1 · 2% spirulina plus cinnamon | 0.90 | 154.7 | 4.89 | 31.03 | 8.90 | 2.16 | 4.64 |
+| Grid · 2% spirulina | 0.90 | 155.4 | 4.86 | 31.07 | 8.89 | 2.13 | 4.52 |
+| Grid · 4% spirulina | 1.80 | 154.6 | 5.26 | 30.68 | 8.91 | 2.14 | 4.46 |
+| Grid · 6% spirulina | 2.70 | 153.8 | 5.66 | 30.29 | 8.93 | 2.15 | 4.40 |
+| Grid · 2.5% chlorella | 1.125 | 156.2 | 4.90 | 30.81 | 8.87 | 2.15 | — |
+| Grid · 5% chlorella | 2.25 | 156.1 | 5.33 | 30.15 | 8.86 | 2.18 | — |
+| Grid · 2% spirulina and 20% reference pea–fava powder | 0.90 | 151.9 | 10.97 | 25.14 | 8.80 | 1.62 | 3.74 |
+| Grid · 2% spirulina and 20% reference whey powder | 0.90 | 154.5 | 11.42 | 25.23 | 8.96 | 1.62 | — |
+
+The grid examples hold dried dates at 13.50 g, cocoa at 0.45 g and cinnamon at 0.45 g. Algae and any added protein powder displace oats. The protein powders each replace 9 g of oats in their respective rows. The fixed recipes use 0.90 g cocoa, and only A1 adds 0.45 g cinnamon. Reference products are examples with unverified lot composition. Chlorella rows are arithmetic scenarios. No new study establishes acceptance for these concentrations in an oat–date bar or for a 50:50 blend.
+
+**The displaced ingredient matters.** In A0, 0.90 g spirulina supplies about 0.52 g protein and replaces about 0.12 g from oats. Net gain over B0 is 0.90 × (57.47 − 13.15) ÷ 100 = **0.40 g**. In the grid, increasing spirulina from 2% to 6% adds about 0.80 g. Using 20% pea–fava powder at 2% spirulina adds about 6.11 g compared with the same grid base without powder.
+
+**Finished mass remains unknown.** Record total input, cooled batch weight, usable yield and actual piece weight. For a homogeneous batch with only water loss, estimate a nutrient per piece as batch nutrient total × piece weight ÷ finished batch weight. For example, if 450 g of A0 input produces 420 g, ten equal 42 g pieces retain about 4.93 g protein each. A 45 g portion of that batch would contain about 5.28 g. This is a hypothetical yield. Discarded solids, nutrient loss or uneven portions require separate accounting. Dry-basis results require matching moisture before conversion. Keep missing nutrients unknown.
+
+### Four new sources selected for retrieval
+
+| Source and recipe | What the researchers tested | Why retain it and where it stops |
+|---|---|---|
+| [Doiphode and Mane, 2021](https://doi.org/10.22161/ijaers.88.31) · peanut, Bengal gram, soy isolate, oats, honey and syrup | At nominal 0/2/4/6% spirulina, fresh protein was 12.72/13.75/14.78/15.83%, fat 9.15/9.17/9.19/9.21% and crude fibre 3.06/2.94/2.80/2.67%. | Direct example of a protein gain accompanied by a fibre trade-off. At 4%, ingredient substitution predicts +2.07 points against +2.06 reported. The fixed 86% and stated oat range cannot accommodate the 6% arm at 100%. Crude fibre differs from dietary fibre. No shelf-life inference. |
+| [Damasceno et al., 2017](https://ojs.ufgd.edu.br/agrarian/article/download/7026/4299/24256) · chilled oat, rice, raisin and flax bars | The [related thesis, Table 2](https://repositorio.uft.edu.br/handle/11612/291) adds 0/1/3/6 g per unchanged 100 g base. Reported protein rose from 10.8 to 15.3%. Cutting force rose from 12.58 to 19.06 N. Overall liking among 60 people was 6.8/6.4/6.0/5.8 out of 9. | The 1 g arm overlapped the control in liking and protein. The 3 g and 6 g arms gained protein and lost liking. Six grams in 106 g is 5.66% before processing. Count both reports once. Fibre differs between them, so withhold fibre, carbohydrate and energy. Avoid scaling the mixed-basis table to a wet serving. |
+| [Kumar et al., 2018, Tables 1–2](https://doi.org/10.12944/CRNFSJ.6.3.26) · peanut, Bengal gram and corn flake bars | V1–V4 used 6 g spirulina in 80 g (7.5%). Jaggery and liquid glucose varied. Triplicate analyses reported 12.44–12.57 g protein and 10.23–18.96 g moisture per 100 g. V1 gave 12.57 g protein, 9.07 g fat and 62.59 g carbohydrate by difference per 100 g. | Useful at a fixed algae dose for separating binder and moisture effects. The control also changed peanuts and jaggery. Do not attribute the entire protein difference to spirulina. The earlier exclusion for isolated taste masking still stands. |
+| [Oliveira et al., 2023, Tables 1–2](https://doi.org/10.3389/frfst.2023.1265828) · printed, baked oat and corn starch snacks | Chlorella displaced equal parts flour and starch at 0/2/6/12/18% of dough. Triplicate dry-matter protein was 9.48/12.52/14.53/19.48/24.39 g per 100 g. The nitrogen factors were 6.25 for snacks and 4.78 for biomass. | The indexed comparison uses control, 2% and 6% to illustrate the measurement basis. The dough included 46% water. Neither a high dry-weight concentration nor successful printing establishes a viable bar dose. |
+
+### Reference checks and limits
+
+Screening used the [rc.8 source register](../data/candidates/0.1.0-rc.8/reviewed/sources.csv), paper titles, DOI matches and known study overlaps. Existing RAG studies and the article accompanying the existing energy-bar dataset were excluded from new evidence. The local, Git-ignored `pre-rag research/nutrition/reference-screen.csv` records **311 citation entries** across eight bibliographies. These include repeated citations, metadata and abbreviated keys. This was a relevance screen with selected full-text follow-up. It does not represent 311 full-text reviews.
+
+- [Câmara, 2020](https://doi.org/10.34117/bjdv6n6-164) (23 references) led to Damasceno (33), then [Morais, 2006](https://repositorio.furg.br/bitstreams/b9106777-147b-4d16-b570-27257db222b2/download) (19). Morais used a flour denominator in cookies. Câmara's abstract reports grams without a verified batch denominator. Both remain outside the index. The [Vala thesis](https://repositorio.ulisboa.pt/entities/publication/1c5467ff-63f8-4a15-9e4b-5dd128009498) describes 4% and 8% chlorella and favours 4% in a sesame and rice recipe. Its restricted full text prevents a complete check.
+- Doiphode (20 references) led to Kumar (25 after removing link-only CrossRef entries). Other bar references concern ingredients and storage without a comparable algae treatment.
+- Oliveira (71 references) led to [Oliveira, 2022](https://doi.org/10.1016/j.algal.2022.102879) (41) and [Batista, 2019](https://doi.org/10.3390/foods8120611) (79). The former concerns dough printability and the latter wheat crackers. Neither sets bar limits. The cracker paper also distinguishes percentage of energy from protein from grams of protein per 100 g. These are distinct from the earlier cookie study.
+
+### Development verification
+
+The [rc.9 candidate](../data/candidates/0.1.0-rc.9/REVIEW.md) and dev.8 index contain 37 passages from a register of 26 sources. The four new comparisons are indirect, extracted and pending human review. [All 16 retrieval questions](../data/reviewed/retrieval_evaluations.csv) ranked their intended passage first in the offline index. These checks measure retrieval accuracy only. [Recipe retrieval](../services/algamask/agents/retrieve.py) reserves space for species-specific comparisons and keeps them separate from required masking evidence. Blends retrieve separate studies for each species. The comparisons do not change ingredient composition, search limits, dose approvals or production eligibility.
+
+In the integration checks, the development API cited comparisons for each requested species and retained separate masking evidence. Older indexes can still run without the optional comparison passages. All 388 backend tests passed in an isolated copy with the historical files restored to Git's line endings. In this Windows checkout, several older files have CRLF line endings that fail their original checksums. The current candidate and index passed in both locations.
+
+The remaining inventory describes earlier work in rc.6 and rc.8.
 
 ## Bar formulations and sensory panels
 

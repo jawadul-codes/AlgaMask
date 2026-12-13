@@ -19,7 +19,7 @@ pytestmark = pytest.mark.skipif(
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.fixture(scope="module", params=[('0.1.0-rc.4', '0.1.0-dev.3'), ('0.1.0-rc.5', '0.1.0-dev.4'), ('0.1.0-rc.6', '0.1.0-dev.5'), ('0.1.0-rc.8', '0.1.0-dev.7')])
+@pytest.fixture(scope="module", params=[('0.1.0-rc.4', '0.1.0-dev.3'), ('0.1.0-rc.5', '0.1.0-dev.4'), ('0.1.0-rc.6', '0.1.0-dev.5'), ('0.1.0-rc.8', '0.1.0-dev.7'), ('0.1.0-rc.9', '0.1.0-dev.8')])
 def reviewed_runtime(request):
     runtime = RetrievalRuntime(Settings(
         mode="development",
@@ -65,6 +65,12 @@ def test_real_api_generation_reports_and_persistence(reviewed_runtime, monkeypat
     assert run["generation"]["method"] == "extractive"
     assert run["generation"]["claims"]
     evidence = {row["chunk_id"]: row for row in run["evidence"]}
+    if reviewed_runtime.settings.dataset_path.name == "0.1.0-rc.9":
+        cited = [evidence[c["citation"]["chunk_id"]] for c in run["generation"]["claims"]]
+        comparisons = [row for row in cited if row["chunk_id"].startswith("CHK-NUTR-")]
+        assert {s for row in comparisons for s in row["species"]} == (
+            {"spirulina", "chlorella"} if algae == "blend" else {algae})
+        assert any(row["chunk_tag"] == "intervention" and row not in comparisons for row in cited)
     for claim in run["generation"]["claims"]:
         row = evidence[claim["citation"]["chunk_id"]]
         assert claim["text"] == row["claim_summary"]
