@@ -1,7 +1,7 @@
 # Higher-protein screening
 
 Development runs use `protein-source-grid-v3`. The current research corpus is
-dataset `0.1.0-rc.9` with index `0.1.0-dev.8`. The protein estimates use
+dataset `0.1.0-rc.11` with index `0.1.0-dev.10`. The protein estimates use
 reference-product composition and require verification against the purchased lot.
 
 ## Inputs and selection

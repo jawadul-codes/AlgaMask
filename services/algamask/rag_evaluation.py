@@ -1,5 +1,6 @@
 """Engineering regression measurements; not a scientific approval mechanism."""
 from .generation import generate_explanation, critique_explanation
+from .evidence_scope import TOPICS, matches_species
 from .search_schemas import SearchRequest
 
 
@@ -17,8 +18,9 @@ def evaluate_cases(search, suite):
         response = search.search(request)
         rows = [hit.model_dump() for hit in response.hits]
         errors = []
-        for hit in response.hits:
-            if ((request.species and request.species not in hit.species)
+        for hit in response.hits + response.related_hits:
+            if (not matches_species(request.species, hit.chunk_id, hit.species)
+                or (request.topic and hit.chunk_id not in TOPICS[request.topic])
                 or (request.matrix and request.matrix.casefold() != hit.matrix.casefold())
                 or (request.chunk_tag and request.chunk_tag != hit.chunk_tag)
                 or (request.source_ids and hit.source_id not in request.source_ids)):

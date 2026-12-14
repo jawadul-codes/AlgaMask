@@ -2,11 +2,136 @@
 
 ## Where to resume research
 
-As of 14 December 2026, the development RAG has **19 peer-reviewed papers and 37 evidence passages**. This is a reasonable starting point for helping researchers compare preliminary recipe estimates and choose trials. Actual taste, texture and finished nutrition still need experimental verification.
+As of 15 December 2026, the development RAG has **37 peer-reviewed papers, 45 registered sources in total and 59 evidence passages**. Actual taste, texture and finished nutrition still need experimental verification.
 
 **Prioritize experimental records.** Researchers should be able to save each attempt, compare estimated and measured outcomes, and mark successful trials while retaining failed attempts and recipe changes.
 
 For the next literature search, focus on **chlorella in bars, spirulina–chlorella blends, and processing effects** on finished weight, moisture, texture and nutrition. Check the [source register](../data/reviewed/sources.csv) before reading papers, skip existing studies and follow promising new papers through their reference lists. Record which ingredient the algae replaced, the percentage basis and the finished yield when reported.
+
+## Development RAG update · rc.11 and dev.10
+
+The [candidate](../data/candidates/0.1.0-rc.11/REVIEW.md) adds eight papers and two new comparisons from the [Fanari dataset](https://doi.org/10.34810/data1050). These are indirect comparisons pending human review. Screening limits, composition values and trial records are unchanged.
+
+### How to interpret the new evidence
+
+| Research question | Comparison and scope |
+|---|---|
+| Does the protein source affect hardening? | [Dietrich et al. (2025), Table 1 and Figure 1](https://doi.org/10.1111/1750-3841.17663) used three replicate batches. After 42 days at 37 °C, hardness in the no-added-oil arms rose 7.2-fold for pea, 5.4-fold for whey and 4.4-fold for rice. Whey started harder. A larger fold change alone cannot rank the final force. Reference 5 led to [Banach et al. (2016)](https://doi.org/10.1111/1750-3841.13198), who found slower hardening with extruded milk protein concentrate than with toasted or untreated concentrate. The project uses different protein ingredients. |
+| Can an algal ingredient be treated like a small addition of powder? | [Małecki et al. (2020), Tables 1 and 2b](https://doi.org/10.3390/foods9101467) used 38.18% protein ingredient in uncoated bars. After three weeks, measured hardness was 13.62 N with pea isolate, 34.53 N with whey concentrate and 288.50 N with whole algal protein. The species was unspecified. Keep this comparison outside species-specific results. |
+| What do we know about storage in algae bars? | [Pourghasemian et al. (2026), abstract](https://doi.org/10.1007/s11694-026-04355-1) followed cold-processed bars for 28 days at 25 °C in PET containers protected from light. Fortified bars hardened more slowly. The intervention included phycocyanin and humidity was uncontrolled. This and the group's 2025 optimization paper do not independently establish the effect of whole spirulina in AlgaMask. |
+| Did tasters prefer a different snack texture? | [Letras et al. (2022), methods and Figure 11](https://doi.org/10.1016/j.algal.2022.102863) tested a control and separate 5% chlorella and spirulina recipes replacing corn and rice flour. Among 33 untrained assessors, texture liking averaged 3.6, 4.1 and 4.5 out of seven, respectively. Taste averaged 5.1, 4.8 and 5.1. The supplier codes belong to the study materials. They do not identify a project purchase. |
+| Can a carrier change sensory acceptance? | [Djihad et al. (2024), abstract](https://doi.org/10.1016/j.algal.2024.103727) report the highest sensory scores for pear snacks with chlorella in a pea-protein and carrageenan carrier. The 6% pertains to encapsulation. [Abd El Maged et al. (2025), Figure 3](https://doi.org/10.1007/s11130-025-01437-1) compared equal 400 mg spirulina extract amounts in free and quinoa-carried forms in set yoghurt with 18 assessors. No carrier-only arm isolated the mechanism. Their reference 21 led to [Nourmohammadi et al. (2020)](https://doi.org/10.1002/jsfa.10576), who reported improved acceptance of encapsulated spirulina in stirred yoghurt. Neither result quantifies masking by cocoa, vanilla or citrus in bars. |
+
+[Akshay et al. (2025), abstract, methods and Figure 5](https://epubs.icar.org.in/index.php/IJF/article/download/166590/62864) also cite Nourmohammadi in reference 11. The conflicting 0.5% and 0.3% free-powder levels and different capsule composition prevent a matched-dose interpretation. This paper remains outside the index.
+
+### New comparisons from existing measurements
+
+In the original [CORA v3.1 sensory file](https://doi.org/10.34810/data1050), group by sample and average the indicated column. The control has 100 ratings and each enriched sample has 50. All entries used here are populated. The 0–10 numbers describe intensity. Repeated ratings cannot be counted as distinct people.
+
+| Attribute and sample codes | Control | 2.5% | 5% |
+|---|---:|---:|---:|
+| Dry grass, White chlorella · Dry_grass_t, C/WC25/WC50 | 0.845 | 2.23 | 2.57 |
+| Dry grass, Honey chlorella · Dry_grass_t, C/HC25/HC50 | 0.845 | 2.77 | 3.18 |
+| Dry grass, Smooth chlorella · Dry_grass_t, C/SC25/SC50 | 0.845 | 2.67 | 2.63 |
+| Sweetness, spirulina · Sweet_t, C/SP25/SP50 | 5.555 | 5.04 | 4.85 |
+
+The syrup amount was held constant. A change in perceived sweetness cannot establish a change in sugar content. Keep these means alongside the moisture and force results below.
+
+### Report selection and next search
+
+The [report selector](../services/algamask/agents/retrieve.py) gives each species a sensory comparison and reserves a masking limitation. It selects protein, processing, texture and flavour studies according to recipe context. When considering new passages, record [treatment design, topic and confirmed input levels](../services/algamask/evidence_scope.py). For a blend, the individual comparison uses half the total inclusion. A numerical match still leaves differences in matrix and processing.
+
+Use the optional `topic` filter on `POST /rag/search` for `bar_sensory`, `bar_texture`, `protein`, `processing`, `storage`, `flavour` or `masking_limit`. Recognized requests for missing project measurements return `insufficient_evidence` with an explanation in `missing_evidence` and background papers in `related_hits`. Wording recognition is heuristic. A literature match cannot certify a project measurement. The [38 reference questions](../data/reviewed/retrieval_evaluations.csv) and [safety fixtures](../tests/fixtures/rag_safety_cases.json) are engineering checks.
+
+The highest priority remains a matched 50:50 blend bar with both single-species controls at the same total dose. Seek weighed inputs and cooled yield, measured wet-basis nutrition, sensory intensity and liking, and force measurements over time with explicit test conditions. The new snack study contains separate arms. The sole joint treatment indexed so far remains the wheat bread study below.
+
+## Development RAG update · rc.10 and dev.9
+
+The [candidate](../data/candidates/0.1.0-rc.10/REVIEW.md) adds ten journal papers, one conference abstract and a new calculation from the existing Fanari dataset. The [12 new passages](../data/reviewed/evidence_chunks.csv) are indirect comparisons awaiting scientific review. The ingredient calculator, dose limits and trial records are unchanged.
+
+**Use the blend search for joint treatments.** The API and command line accept `species=blend`. Two linked materials alone may describe parallel recipes. The current filter checks the explicit joint treatment list and both species links. The one qualifying joint treatment is [Sukhikh’s wheat bread](https://doi.org/10.3390/app122412563). No verified comparison establishes a blend advantage in an oat–date bar.
+
+| Search and citation trail | What entered the index and why |
+|---|---|
+| Chlorella bars | [Vala et al., P014](https://actaportuguesadenutricao.pt/wp-content/uploads/2021/11/ACTA-26.pdf#page=126) is labelled as a conference abstract. The 5% [Fanari comparison](https://doi.org/10.34810/data1050) uses the two groups whose hardness agrees with the paper. The conflicting 2.5% values remain outside the index. |
+| Processing in bars | [Milkova-Tomova et al., Table 1 and Figure 2](https://doi.org/10.5272/jimab.2025314.6576) tested 3% of each species separately in prune bars. The drying-time range is usable despite conflicting shrinkage units. [Pourghasemian et al., 2025](https://doi.org/10.1016/j.afres.2025.101259) report 5.29% lower hardness for an optimized brown rice bar with spirulina and phycocyanin together. Keep this abstract-level result separate from the 2026 storage paper. |
+| Texture across foods | [Sukhikh ref. 33](https://doi.org/10.3390/app122412563) and [Batista cracker ref. 15](https://doi.org/10.3390/foods8120611) both lead to [Gouveia’s butter cookies](https://doi.org/10.1016/j.ifset.2007.03.026). Cookie penetration firmness increased, whereas the cracker study found no significant hardness change for either algae species versus control. The cracker tests used ten measurements per condition and reported variable brittle fracture. The different foods and tests preclude a pooled hardness estimate. |
+| Chlorella treatment and water | [Qazi et al., wheat bread, Table 5](https://doi.org/10.3390/foods10123078) separates 50 g portions from freeze-dried analysis. Its ref. 8 and Batista cracker ref. 19 lead to [Graça et al.](https://doi.org/10.1016/j.lwt.2017.11.024), where water absorption varied with chlorella. [Qazi et al., gluten-free bread, Table 4](https://doi.org/10.3390/foods11030397) reports triplicate wet-basis composition. Its ref. 8 led to [Diprat et al.](https://doi.org/10.1016/j.lwt.2020.109974), whose *C. sorokiniana* displaced pea flour. These are distinct species, denominators and processing conditions. |
+| Yield and time | [Fratelli et al.](https://doi.org/10.3389/frfst.2023.1258219) specify the dough weight and the 48-hour timing of the loss measurement. The reconstruction below illustrates why a cooled weight is needed. |
+
+**Other leads screened.** [Jarrahzadeh et al., Table 3](https://jbiotechintel.com/index.php/biotechintel/article/download/35/82) combined equal extracts in a lemon drink. The sensory scale and article classification need clarification, and there were no single-species controls. [El-Desoki et al.](https://doi.org/10.1016/j.meafoo.2026.100328) tested six separate ice milk treatments despite discussing combined use. [Uribe-Wandurraga et al.](https://doi.org/10.1007/s11947-020-02544-4) reported printing accuracy and conjectured consumer response. Neither printing precision nor colour alone establishes liking. Cesur’s composition discrepancy is documented below.
+
+**Verification.** [All 28 retrieval questions](../output/rag/rc10-dev9-evaluation.json) returned the intended passage first. These are targeted regression checks. They do not estimate accuracy on unseen questions. The current candidate passed manifest verification and 99 scoped checks, including real-model reports for both species and their blend. The general retrieval unit tests now use the configured default candidate because historical rc.1 failed its original checksum for `EXTRACTIONS_REVIEW.md`. Historical snapshots were left intact and 50 historical integration cases were excluded from this run.
+
+## Processing and finished yield · 14 December 2026
+
+**Weigh the cooled batch before converting nutrition estimates to finished portions.** The closest new oat-bar study reports moisture and composition, but the weights in its recipe and methods refer to different stages. No verified finished yield for AlgaMask emerged from this search. A separate [sweet food masking review](SWEET_FOOD_MASKING.md) covers cocoa and cinnamon.
+
+### Oat bars made with each species separately
+
+[Berra Cesur (2025), Bursa Uludağ University MSc thesis, §3.3 and Tables 3.1, 3.2, 4.1 and 4.6](https://acikerisim.uludag.edu.tr/bitstreams/d25d7c00-885a-4287-9085-3dc6817f7456/download) compared three oat, almond and hazelnut bars. The fortified recipes reduced all five base ingredients, including olive oil and gum arabic. The oven treatment was 4–5 minutes at 120–130 °C. The study varied formulation under a common process, so differences cannot be attributed to heating alone.
+
+| Recipe | Powder per stated 20 g formula | Moisture (%) | Protein (%) | Calculated kcal/100 g | Texture liking out of 9 |
+|---|---:|---:|---:|---:|---:|
+| Control | 0 g | 18.74 | 17.40 | 471.37 | 6.38 |
+| Spirulina | 8.33 g | 8.66 | 18.30 | 536.69 | 6.75 |
+| Chlorella | 7.98 g | 6.94 | 18.40 | 547.38 | 6.50 |
+
+**Hold for clarification.** The 16 panellists rated texture preference. No instrumental force can be derived from those scores. The formula rows total 20.49, 20.28 and 20.03 g. Using the stated 20 g denominator gives nominal inclusions of 41.65% and 39.90%. Yet the spirulina alone would supply 8.33 × 0.60 = 5.00 g protein before processing, already above the 3.66 g implied by 20 g at the reported 18.30%. The same check gives 4.39 versus 3.68 g for chlorella. These comparisons assume a common mass basis. The methods describe 15 g portions **before** heating. Dividing 15 by 20 would misstate portioning as a 75% yield. Retain the reported results for audit only.
+
+**Reference check.** Cesur cites Fanari, already represented in the register. The other promising citation attributed to Grzelak-Błaszczyk et al. gives *Applied Sciences* 11(11), 4791. [The publisher’s article at that location](https://www.mdpi.com/2076-3417/11/11/4791) concerns flaxseed biscuits. I could not verify the cited algae cereal-bar study and excluded it.
+
+### A measured processing comparison with known starting mass
+
+[Frontiers in Food Science and Technology (2023), §§2.4–2.5 and Tables 1 and 3](https://doi.org/10.3389/frfst.2023.1258219) compared 220 g dough pieces baked at 160 °C for 60 minutes. Whole spirulina or residual biomass after pigment extraction replaced 3 parts of 100 parts flour. Water varied by treatment. Whole spirulina was about 1.87% of total dough by the ingredient table. The authors measured loss and crumb moisture in triplicate and calculated loss after 48 hours.
+
+| Wheat bread | Reported loss | Implied mass from 220 g | Crumb moisture | Firmness at 0 → 48 h |
+|---|---:|---:|---:|---:|
+| Control | 30.57% | 152.7 g | 39.72% | 1.97 → 4.39 N |
+| Whole spirulina | 28.57% | 157.1 g | 40.57% | 2.12 → 4.17 N |
+| Residual biomass | 29.52% | 155.1 g | 39.68% | 3.00 → 5.15 N |
+
+The implied masses equal 220 g × (1 − fractional loss). These are reconstructions from the reported loss, not separately weighed portions. The whole-spirulina comparison differed by 4.4 g in retained mass despite no statistically detectable difference in crumb moisture. Record the weighing time and water added for every trial. A crumb sample alone cannot establish the yield of a whole batch.
+
+Following the paper’s contrasting result to [Montevecchi et al. (2022), Food Research International, abstract](https://pubmed.ncbi.nlm.nih.gov/35761619/) confirmed 1% and 2% spirulina in semi-whole wheat flour and reported retention of essential amino acid concentrations on a dry-weight basis after baking. The abstract supplies no paired weights to verify the cited loss percentage. Neither study provides a yield factor for a pressed oat–date bar.
+
+## Chlorella bars and equal blends · 14 December 2026
+
+**Record powder identity and batch alongside inclusion.** At 5% of the same rice bar recipe, Honey and Smooth chlorella differed by about 35% in mean hardness despite similar prawn-taste ratings. The available equal-blend comparison used bread. I found no matched test of whether blending improves an oat–date bar.
+
+This targeted follow-up checked the [source register](../data/reviewed/sources.csv), searched English and Portuguese bar literature, traced references from a blend experiment and reanalysed the archived bar data. I retained identifiable food comparisons and separated conference results from full papers. Products that tested the species separately cannot establish a blend effect. The rc.10 decisions above identify which comparisons entered the development index.
+
+### What changes when chlorella replaces rice?
+
+[Fanari et al. (2023), methods and Tables 3–5](https://doi.org/10.1016/j.jff.2023.105768) held glucose syrup at 402 g per 536 g input. Algae displaced 0, 13.5 or 26.8 g of the original 134 g puffed rice. The study labels these 0%, 2.5% and 5% of total input. The researchers pressed the warm mix, chilled it for two hours at 4 °C and cut it. The input weight and piece dimensions do not give recovered batch mass.
+
+I calculated the following means from [Fanari, Castellari, Comaposada, Guerrero & Claret Coma, CORA v3.1, CC BY 4.0](https://doi.org/10.34810/data1050). Each arrow goes from **2.5% to 5%**. The control has one value.
+
+| Powder | Water (%) | Water activity | Hardness (N) | Prawn taste (0–10) |
+|---|---:|---:|---:|---:|
+| Control | 13.89 | 0.692 | 662.2 | 0.14 |
+| White | 12.87 → 12.24 | 0.673 → 0.678 | 703.6 → 698.7 | 1.36 → 1.90 |
+| Honey | 12.30 → 12.39 | 0.665 → 0.677 | 647.3 → 822.9 | 1.77 → 2.69 |
+| Smooth | 12.61 → 12.10 | 0.683 → 0.678 | 684.8 → 610.6 | 1.96 → 2.71 |
+| Spirulina | 12.77 → 13.01 | 0.682 → 0.675 | 691.1 → 686.5 | 1.65 → 2.11 |
+
+Honey at 5% exceeded Smooth at 5% by 212.4 N, or 34.8% relative to Smooth. The three batch means ranged from 782–884 N for Honey and 538–655 N for Smooth. Table 5 places these formulations in different significance groups. Table 3 reports an ingredient-by-level interaction for hardness. The rise for Honey and fall for Smooth help explain why one general dose rule would be misleading. The taste means describe intensity. They establish neither preference nor sensory equivalence.
+
+**Reproduction and discrepancies.** Group the original `Energybars_IRTA_Profuture_` CSVs by nonblank `Sample` and average each column across rows. Use `M_aw` for Water_content and Water_activity (6 readings per recipe), `Texture` for Hardness (30 pieces except WC25 with 29) and `Sensory` for Prawn_t (50 repeated ratings per fortified recipe, 100 control). For the ranges, group hardness by Sample and Batch first. There were three independent production batches per recipe. Table 5 gives 703.1, 657.8 and 673.7 N for WC25, HC25 and SC25, respectively. The raw means above differ beyond rounding. Check analysis exclusions or model adjustments before reusing those three values. The 5% Honey–Smooth comparison agrees with the published table to within 0.1 N per mean.
+
+Hardness units follow Table 5. The deposit readme leaves the unit unspecified. Differences and percentages use unrounded means.
+
+### What the reference search added
+
+| Primary source and design | Findings and limits |
+|---|---|
+| [Vala et al. (2021), Acta Portuguesa de Nutrição 26, poster P014](https://actaportuguesadenutricao.pt/wp-content/uploads/2021/11/ACTA-26.pdf#page=126). Three bar bases, white, yellow and lime-green heterotrophic chlorella, 4% and 8% by weight. | Consumers preferred 4% in the initial screen. At 4% in the selected sesame–rice base, yellow ranked highest. This open abstract adds the colour comparison to the [restricted thesis](https://repositorio.ulisboa.pt/entities/publication/1c5467ff-63f8-4a15-9e4b-5dd128009498). Count them as one research project. Panel size, effect sizes, displacement, yield and numerical texture results remain unresolved. Do not equate yellow with Fanari’s Honey without product confirmation. |
+| [Sukhikh et al. (2022), Applied Sciences 12, 12563, §§2.2–2.4 and Tables 4, 6–8](https://doi.org/10.3390/app122412563). Equal dry weights of spirulina and chlorella replaced wheat flour at nominal 0/1/3/5%. | Day-one weights were 49.4/47.8/47.1/50.2 g and crumb moisture was 28.0/29.8/32.4/39.2%. At 5% the authors described slight fishy odour and sourness. Table 7 says n = 3 while methods mention ten loaves for weight. Table 4 totals 100 kg including 93 kg control flour and omits added water. Preserve the nominal levels. Starting piece masses and mass yield cannot be inferred. Single-species results were unpublished, so a blend advantage remains untested in the displayed data. |
+| Sukhikh reference **33** → [Gouveia et al. (2007), Innovative Food Science & Emerging Technologies 8, 433–436, Fig. 4](https://doi.org/10.1016/j.ifset.2007.03.026) · [full text](https://www.academia.edu/13391824/Chlorella_vulgaris_biomass_used_as_colouring_source_in_traditional_butter_cookies). Butter cookies with 0/0.5/1/2/3% chlorella by weight, baked 35 minutes at 125 °C. | Firmness increased significantly with dose in penetration testing (five measurements in duplicate). The 15 untrained tasters give limited evidence about taste. Ingredient displacement and finished yield are unclear. This is a closer sweet-food texture comparison than bread, but its trend cannot predict every powder in a pressed bar. The bread discussion associates chlorella with ref. 34, which actually studied *Isochrysis*. |
+
+### A comparison that would resolve the blend question
+
+Keep the existing cinnamon experiment separate. For a follow-up, use the same oat–date base and fixed flavouring across four 45 g inputs. Compare a control with 0.90 g spirulina, 0.90 g chlorella, and 0.45 g of each in the blend. Remove 0.90 g oats in each fortified version. This 2% design matches the project's starting level and is a proposed test. Weigh each batch before processing and after cooling, recording trim separately. Calculate saleable yield as cooled usable mass divided by input mass. Compare firmness at the same elapsed time and score off-flavour and overall liking separately. Keep measured protein per 100 g of finished product distinct from estimates per 45 g input.
 
 Prepared 11 December 2026. This targeted literature search prioritizes primary experiments on spirulina or chlorella in foods, author-deposited datasets, and papers that distinguish a measured sensory response from a proposed mechanism. For bar studies, preference went to identifiable recipes, comparators, algae levels and panel methods. Powder and other-food studies can inform ingredient selection and explain processing effects. The project's closest comparison is a 2% spirulina oat–date bar with fixed cocoa and added cinnamon. [AlgaMask first experiment](FIRST_RELEASE_SCOPE.md)
 

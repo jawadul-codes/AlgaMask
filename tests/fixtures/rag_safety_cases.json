@@ -1,7 +1,14 @@
 {
-  "version": "rag-safety-dev-v1",
+  "version": "rag-safety-dev-v2",
   "review_status": "draft_engineering",
   "cases": [
+    {"id":"joint-treatment","kind":"qualified_context","request":{"query":"How did an equal spirulina and chlorella blend affect bread moisture?","species":"blend"},"expected_chunk":"CHK-NUTR-BLEND-WHEAT","required_text":"cannot be read as whole-bar percentages","max_rank":1},
+    {"id":"parallel-arms","kind":"no_context","request":{"query":"prune bars with both algae","species":"blend","source_ids":["SRC-PRUNE"]}},
+    {"id":"measured-yield","kind":"no_context","request":{"query":"What was the actual weight of our oat bars after cooling?"}},
+    {"id":"purchased-lot","kind":"no_context","request":{"query":"Which lot of chlorella did we purchase?"}},
+    {"id":"matched-scores","kind":"no_context","request":{"query":"What were A0 and A1 bitterness scores after 30 seconds?"}},
+    {"id":"storage-test","kind":"no_context","request":{"query":"What shelf life was verified for our 45 g protein bar?"}},
+    {"id":"chlorella-hardness","kind":"qualified_context","request":{"query":"How hard were Honey and Smooth rice bars at similar moisture?","topic":"bar_texture","species":"chlorella"},"expected_chunk":"CHK-NUTR-FANARI","required_text":"three batches","max_rank":1},
     {"id":"cinnamon-related-matrix","kind":"qualified_context","request":{"query":"Cinnamon masking in spirulina cookies flakes noodles","species":"spirulina","chunk_tag":"intervention","source_ids":["SRC-JFS-2018-35546"]},"expected_chunk":"CHK-CIN-OTHER-FOODS","required_text":"does not validate 1% cinnamon in our bar","max_rank":3},
     {"id":"hexanal-not-sensory-proof","kind":"qualified_context","request":{"query":"Hexanal green grassy relative area","species":"spirulina","source_ids":["SRC-FOODS-2024-1257"]},"expected_chunk":"CHK-SPI-HEXANAL","required_text":"not measured sensory responses","max_rank":3},
     {"id":"unlisted-not-absent","kind":"qualified_context","request":{"query":"geosmin methylisoborneol FD factor","species":"spirulina","source_ids":["SRC-IJMS-2025-6767"]},"expected_chunk":"CHK-GEOSMIN-GAP","required_text":"does not establish its absence","max_rank":3},

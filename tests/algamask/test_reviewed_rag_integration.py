@@ -19,7 +19,12 @@ pytestmark = pytest.mark.skipif(
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.fixture(scope="module", params=[('0.1.0-rc.4', '0.1.0-dev.3'), ('0.1.0-rc.5', '0.1.0-dev.4'), ('0.1.0-rc.6', '0.1.0-dev.5'), ('0.1.0-rc.8', '0.1.0-dev.7'), ('0.1.0-rc.9', '0.1.0-dev.8')])
+@pytest.fixture(scope="module", params=[
+    ('0.1.0-rc.4', '0.1.0-dev.3'), ('0.1.0-rc.5', '0.1.0-dev.4'),
+    ('0.1.0-rc.6', '0.1.0-dev.5'), ('0.1.0-rc.8', '0.1.0-dev.7'),
+    ('0.1.0-rc.9', '0.1.0-dev.8'), ('0.1.0-rc.10', '0.1.0-dev.9'),
+    ('0.1.0-rc.11', '0.1.0-dev.10'),
+])
 def reviewed_runtime(request):
     runtime = RetrievalRuntime(Settings(
         mode="development",
@@ -65,9 +70,23 @@ def test_real_api_generation_reports_and_persistence(reviewed_runtime, monkeypat
     assert run["generation"]["method"] == "extractive"
     assert run["generation"]["claims"]
     evidence = {row["chunk_id"]: row for row in run["evidence"]}
-    if reviewed_runtime.settings.dataset_path.name == "0.1.0-rc.9":
+    if reviewed_runtime.settings.dataset_path.name == "0.1.0-rc.11":
+        ids = {c["citation"]["chunk_id"] for c in run["generation"]["claims"]}
+        assert "CHK-NO-MASK" in ids
+        assert ("CHK-NUTR-BLEND-WHEAT" in ids) == (algae == "blend")
+        if algae != "spirulina":
+            assert "CHK-NUTR-FANARI" in ids
+            assert ids & {"CHK-FANARI-GRASS", "CHK-FANARI-CHL"}
+        if algae != "chlorella":
+            assert ids & {"CHK-FANARI-SPI", "CHK-FANARI-SWEET"}
+            assert "CHK-CIN-OTHER-FOODS" in ids
+    if reviewed_runtime.settings.dataset_path.name in {"0.1.0-rc.9", "0.1.0-rc.10"}:
         cited = [evidence[c["citation"]["chunk_id"]] for c in run["generation"]["claims"]]
         comparisons = [row for row in cited if row["chunk_id"].startswith("CHK-NUTR-")]
+        if reviewed_runtime.settings.dataset_path.name == "0.1.0-rc.10":
+            assert ("CHK-NUTR-BLEND-WHEAT" in evidence) == (algae == "blend")
+            if algae == "blend":
+                assert comparisons[0]["chunk_id"] == "CHK-NUTR-BLEND-WHEAT"
         assert {s for row in comparisons for s in row["species"]} == (
             {"spirulina", "chlorella"} if algae == "blend" else {algae})
         assert any(row["chunk_tag"] == "intervention" and row not in comparisons for row in cited)

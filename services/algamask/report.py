@@ -4,6 +4,14 @@ from .schemas import RunResult
 from .report_interpretation import display_name, interpret
 
 
+def source_title(item):
+    title = escape(item.get('source_title', item.get('title', '')))
+    url = item.get('source_url') or ''
+    if url.startswith('https://'):
+        return f'<a href="{escape(url)}" rel="noreferrer">{title}</a>'
+    return title
+
+
 def render_report(result: RunResult) -> str:
     interpretation = interpret(result)
     ingredient_names = interpretation['ingredient_names']
@@ -19,7 +27,7 @@ def render_report(result: RunResult) -> str:
     evidence = "".join(
         f"<li id=\"evidence-{escape(item['chunk_id'])}\"><strong>{escape(item['chunk_id'])}</strong> — {escape(item.get('claim_summary', item.get('text', '')))}"
         f"<br>Applicability: {escape(interpretation['evidence'][item['chunk_id']]['label'])}. Recipe masking validation is not established."
-        f"<br>Source: {escape(item['source_id'])}; {escape(item.get('source_title', item.get('title', '')))}"
+        f"<br>Source: {escape(item['source_id'])} · {source_title(item)}"
         f"<br>Location: {escape(item.get('source_location', 'demo'))}; review: {escape(item.get('review_status', 'mock'))}</li>"
         for item in result.evidence)
     trace = "".join(f"<li>{escape(step.agent)}: {escape(step.state)} ({escape(step.status)})</li>" for step in result.trace)

@@ -11,6 +11,7 @@ import faiss
 import numpy as np
 
 from .dataset import load_dataset
+from .evidence_scope import TOPICS, matches_species, missing_measurement, query_variants
 from .publication import canonical, digest, verify
 from .search_schemas import EvidenceHit, SearchRequest, SearchResult
 
@@ -127,7 +128,8 @@ class EvidenceSearch:
                     if (request.chunk_tag is None or d["chunk_tag"] == request.chunk_tag)
                     and (request.nutrition_comparison is None
                          or d["chunk_id"].startswith("CHK-NUTR-") == request.nutrition_comparison)
-                    and (request.species is None or request.species in d["species"])
+                    and (request.topic is None or d["chunk_id"] in TOPICS[request.topic])
+                    and matches_species(request.species, d["chunk_id"], d["species"])
                     and (request.matrix is None or d["matrix"].casefold() == request.matrix.casefold())
                     and (not request.source_ids or d["source_id"] in request.source_ids)]
         hits = []
@@ -135,8 +137,13 @@ class EvidenceSearch:
             # Filter before ranking: exact cosine search over only eligible rows.
             subset = faiss.IndexFlatIP(self.values.shape[1])
             subset.add(np.ascontiguousarray(self.values[eligible]))
-            scores, ids = subset.search(vectors(self.provider, [request.query]), len(eligible))
-            ranked = sorted(zip(scores[0], ids[0]), key=lambda pair: (-float(pair[0]), self.documents[eligible[pair[1]]]["chunk_id"]))
+            scores, ids = subset.search(vectors(self.provider, query_variants(request.query)), len(eligible))
+            # Retain the strongest cosine per document across the query variants.
+            best = {}
+            for score, index in zip(scores.flat, ids.flat):
+                best[index] = max(score, best.get(index, -1.0))
+            ranked = sorted(((score, i) for i, score in best.items()),
+                            key=lambda pair: (-float(pair[0]), self.documents[eligible[pair[1]]]["chunk_id"]))
             ranked = [(score, i) for score, i in ranked if float(score) >= request.min_score]
             rerank_scores = {}
             if ranked and self.reranker:
@@ -153,7 +160,14 @@ class EvidenceSearch:
                 hits.append(EvidenceHit(**data, score=float(np.clip(score, -1, 1)), rerank_score=rerank_scores.get(int(i))))
                 if len(hits) == request.top_k:
                     break
-        return SearchResult(status="evidence_found" if hits else "insufficient_evidence", hits=hits,
+        missing = missing_measurement(request.query)
+        limitations = []
+        if re.search(r"\bmask\w*|\b(hide|reduce|suppress)\w*.*(taste|flavou?r|odou?r|off.note)", request.query, re.I):
+            limitations.append("No matched AlgaMask trial establishes flavour masking. "
+                               "Liking and ingredient odour cannot establish off-note reduction.")
+        return SearchResult(status="evidence_found" if hits and not missing else "insufficient_evidence",
+                            hits=[] if missing else hits, missing_evidence=missing, limitations=limitations,
+                            related_hits=hits if missing else [],
                             dataset_version=self.manifest["dataset_version"], dataset_hash=self.manifest["dataset_hash"],
                             index_version=self.manifest["index_version"], development_only=self.manifest["development_only"],
                             reranker=self.reranker.identity if self.reranker else None)

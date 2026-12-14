@@ -48,7 +48,7 @@ def main():
     parser.add_argument("--download-model", action="store_true", help="Explicitly allow initial model download")
     parser.add_argument("--query")
     parser.add_argument("--tag", choices=["diagnosis", "intervention"])
-    parser.add_argument("--species", choices=["spirulina", "chlorella"])
+    parser.add_argument("--species", choices=["spirulina", "chlorella", "blend"])
     parser.add_argument("--matrix")
     parser.add_argument("--source-id", action="append", default=[])
     parser.add_argument("--top-k", type=int, default=5)

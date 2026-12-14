@@ -84,11 +84,14 @@ class ExtractiveProvider:
     name, method, model, model_digest = "local_evidence_summary", "extractive", None, None
 
     def generate(self, payload: dict) -> dict:
-        # Reserve room for both evidence families without ranking one as scientific truth.
         notes = payload["evidence"]
-        chosen = []
-        for tag in ("diagnosis", "intervention"):
-            chosen.extend([n for n in notes if n["chunk_tag"] == tag][:4])
+        # Preserve the workflow's ordered comparisons. For longer ad hoc searches
+        # reserve a place for each family before filling the remaining slots.
+        chosen = notes[:8]
+        if len(notes) > 8 and len({n["chunk_tag"] for n in chosen}) == 1:
+            other = next((n for n in notes[8:] if n["chunk_tag"] != chosen[0]["chunk_tag"]), None)
+            if other:
+                chosen[-1] = other
         return {"claims": [{"chunk_id": n["chunk_id"], "text": n["claim_summary"]} for n in chosen]}
 
 
@@ -157,6 +160,8 @@ def validate_draft(draft: DraftExplanation, evidence: list[EvidenceHit], dataset
     expected = {hit.chunk_tag for hit in evidence}
     if not expected.issubset({c.section for c in claims}):
         raise ValueError("Explanation omitted a retrieved evidence family")
+    if "CHK-NO-MASK" in by_id and not any(c.citation.chunk_id == "CHK-NO-MASK" for c in claims):
+        raise ValueError("Explanation omitted the masking evidence limitation")
     return claims
 
 

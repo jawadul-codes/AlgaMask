@@ -55,7 +55,11 @@ def test_real_retrieval_runs_and_trace(client, algae, expected):
     assert run["impact"]["nutrition"]
     assert run["impact"]["dataset_hash"] == run["retrieval"]["dataset_hash"]
     assert [q.species for q in runtime._search.queries if q.chunk_tag == "diagnosis"] == expected * 2
-    assert runtime._search.queries[-1].chunk_tag == "intervention"
+    queries = runtime._search.queries
+    assert [q.topic for q in queries if q.chunk_tag == "intervention"].count("masking_limit") == 2
+    assert [q.species for q in queries if q.topic == "protein"] == expected * 2
+    assert any(q.topic == "bar_texture" for q in queries)
+    assert any(q.topic == "flavour" for q in queries)
     assert run["retrieval"]["dataset_hash"] == "a" * 64
     assert all(e["source_id"] == "SRC-TEST" for e in run["evidence"])
     assert all(not i["chunk_ids"] for f in run["formulations"] for i in f["ingredients"])
@@ -64,6 +68,7 @@ def test_real_retrieval_runs_and_trace(client, algae, expected):
     report = api.get(f"/runs/{run['run_id']}/report").text
     assert "LOCAL RETRIEVAL" in report and "test-index" in report
     assert "&lt;script&gt;" in report and "<script>" not in report
+    assert 'href="https://example.org"' in report
     assert "estimated composition" in report
     assert "NUT-OAT-DRY" in report
 

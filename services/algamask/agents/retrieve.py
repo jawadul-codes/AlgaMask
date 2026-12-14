@@ -1,3 +1,4 @@
+from ..evidence_scope import INPUT_LEVELS, TOPICS
 from ..retrieval import retrieve_mock
 from ..search_schemas import SearchRequest
 
@@ -10,26 +11,78 @@ def run(request, search=None):
     if search is None:
         return retrieve_mock(), []
     species = ["spirulina", "chlorella"] if request.algae.value == "blend" else [request.algae.value]
-    queries = [SearchRequest(query=f"What volatile compounds and sensory off-notes are reported for {name}?",
-                             chunk_tag="diagnosis", species=name, top_k=3) for name in species]
-    # Reserve two of the four intervention slots for masking. A blend gets
-    # one comparison per species, never a fabricated result for the blend.
-    queries.extend(SearchRequest(
-        query=f"What {name} inclusion levels were tested in oat cereal snack bars and what protein and fibre did they contain?",
-        chunk_tag="intervention", species=name, nutrition_comparison=True, top_k=2 // len(species),
-    ) for name in species)
-    # Related-food interventions need to remain discoverable; exact protein-bar
-    # filtering would hide the current corpus's explicitly qualified related evidence.
-    queries.append(SearchRequest(query=f"Evidence and limitations for {request.flavour} masking {request.algae.value} in a protein bar at {request.inclusion_pct:g} percent inclusion",
-                                 chunk_tag="intervention", nutrition_comparison=False, top_k=3))
     results = []
-    unique = {}
-    for query in queries:
+    selected = {}
+    sources = set()
+    dose = request.inclusion_pct / len(species)
+
+    def lookup(text, *, required=False, **filters):
+        query = SearchRequest(query=text, **filters)
         response = search.search(query)
-        results.append({"request": query.model_dump(), "result": response.model_dump(),
-                        "required": not query.nutrition_comparison})
-        for hit in response.hits:
-            previous = unique.get(hit.chunk_id)
-            if previous is None or hit.score > previous["score"]:
-                unique[hit.chunk_id] = hit.model_dump()
-    return list(unique.values()), results
+        results.append({"request": query.model_dump(), "result": response.model_dump(), "required": required})
+        return response.hits
+
+    def take(hits, *, diversify=False, prefer_dose=False):
+        # Scores are comparable within a query, not across different questions.
+        available = [h for h in hits if h.chunk_id not in selected]
+        if diversify:
+            available.sort(key=lambda h: h.source_id in sources)
+        if prefer_dose:
+            available.sort(key=lambda h: dose not in INPUT_LEVELS.get(h.chunk_id, ()))
+        if available:
+            hit = available[0]
+            selected[hit.chunk_id] = hit.model_dump()
+            sources.add(hit.source_id)
+
+    # Give each species a measured food observation before powder chemistry.
+    diagnosis = []
+    for name in species:
+        hits = lookup(f"What grassy or prawn tastes did panelists detect in energy bars containing {dose:g}% {name}?",
+                      chunk_tag="diagnosis", species=name, required=True, top_k=10)
+        diagnosis.append(hits)
+        take([h for h in hits if h.chunk_id in TOPICS["bar_sensory"]] or hits, prefer_dose=True)
+
+    if len(species) == 2:
+        take(lookup("How did a 50:50 spirulina and chlorella blend affect moisture and taste?",
+                    chunk_tag="intervention", species="blend", top_k=1))
+    # The limitation is independent of any flavour or species ranking.
+    take(lookup("Does a controlled protein bar trial show that flavouring masks an algae off-note?",
+                chunk_tag="intervention", topic="masking_limit", nutrition_comparison=False,
+                required=True, top_k=1))
+
+    for name in species:
+        hits = lookup(f"What protein and fibre did oat cereal snacks and bars with {dose:g}% {name} contain?",
+                      chunk_tag="intervention", species=name, topic="protein", nutrition_comparison=True)
+        take(hits, prefer_dose=True)
+
+    if request.protein_source != "auto":
+        protein = "whey milk protein" if request.protein_source == "milk" else "pea protein isolate"
+        take(lookup(f"How did {protein} bars harden during storage?", topic="storage",
+                    chunk_tag="intervention"))
+    else:
+        # The closest matched physical study for chlorella also reports water content.
+        name = species[-1]
+        take(lookup(f"How did {dose:g}% {name} affect hardness, cutting force and moisture in snack bars?",
+                    topic="bar_texture", species=name, chunk_tag="intervention"))
+
+    flavour = {"cocoa-spice": "cinnamon powder", "vanilla": "vanilla and chocolate chips",
+               "citrus": "fruit aroma and taste in fruit snacks"}[request.flavour]
+    pairings = lookup(f"What sensory effects were measured with {flavour} and {request.algae.value}?",
+                      topic="flavour", chunk_tag="intervention", nutrition_comparison=False,
+                      species=species[0] if len(species) == 1 else None)
+    ingredient = {"cocoa-spice": "cinnamon", "vanilla": "vanilla", "citrus": "citrus"}[request.flavour]
+    take([h for h in pairings if ingredient in h.claim_summary.lower()] or pairings)
+    if len(species) == 1:
+        name = species[0]
+        if request.protein_source == "auto":
+            take(lookup(f"How did tasters rate {name} snack bars at {dose:g}% inclusion?",
+                        topic="bar_sensory", species=name, chunk_tag="intervention"),
+                 diversify=True, prefer_dose=True)
+        else:
+            take(lookup(f"How did {name} change the hardness and cutting force of cereal bars?",
+                        topic="bar_texture", species=name, chunk_tag="intervention"), diversify=True)
+        take(lookup(f"How did drying affect odour and moisture of {name} powder?",
+                    topic="processing", species=name), diversify=True, prefer_dose=True)
+        take(diagnosis[0], diversify=True)
+    # Keep the complete ranked lists in the trace. Only selected notes reach generation.
+    return list(selected.values())[:8], results

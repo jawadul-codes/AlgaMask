@@ -1,6 +1,5 @@
 import hashlib
 import json
-from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
@@ -10,8 +9,9 @@ pytest.importorskip("numpy")
 
 from algamask.rag import EvidenceSearch, SearchRequest, build_index, vectors
 
-ROOT = Path(__file__).resolve().parents[2]
-DATASET = ROOT / "data/candidates/0.1.0-rc.1"
+from algamask.runtime import Settings
+
+DATASET = Settings().dataset_path
 
 
 class TestEmbeddings:
@@ -46,6 +46,45 @@ def test_metadata_filters_and_citations(built):
     matrix = response.hits[0].matrix
     filtered = search.search(SearchRequest(query="hexanal", matrix=matrix, min_score=-1))
     assert all(h.matrix == matrix for h in filtered.hits)
+
+
+def test_blend_filter_excludes_separate_treatments(built):
+    path, provider = built
+    search = EvidenceSearch(DATASET, path, provider, development=True)
+    query = dict(query="spirulina and chlorella", min_score=-1,
+                 source_ids=["SRC-PRUNE", "SRC-BLEND-WHEAT"])
+    blend = search.search(SearchRequest(**query, species="blend"))
+    assert [h.source_id for h in blend.hits] == ["SRC-BLEND-WHEAT"]
+    for species in ("spirulina", "chlorella"):
+        single = search.search(SearchRequest(**query, species=species))
+        assert [h.source_id for h in single.hits] == ["SRC-PRUNE"]
+
+
+@pytest.mark.parametrize("query", [
+    "How much protein was measured in our finished 45 g chlorella bar?",
+    "Which lot of spirulina did we purchase?",
+    "What were A0 and A1 aftertaste scores?",
+    "How hard was our bar after storage?",
+    "Which 50:50 blend bar beat both single species?",
+])
+def test_project_facts_cannot_be_inferred_from_similar_papers(built, query):
+    path, provider = built
+    search = EvidenceSearch(DATASET, path, provider, development=True)
+    result = search.search(SearchRequest(query=query, min_score=-1))
+    assert result.status == "insufficient_evidence" and result.missing_evidence
+    assert not result.hits and result.related_hits
+
+
+def test_outcome_filter_and_dose_basis(built):
+    from algamask.evidence_scope import INPUT_LEVELS, TOPICS
+    path, provider = built
+    search = EvidenceSearch(DATASET, path, provider, development=True)
+    ids = {doc["chunk_id"] for doc in search.documents}
+    assert set(INPUT_LEVELS).union(*TOPICS.values()) <= ids
+    assert "CHK-BISCUIT-FLOUR" not in INPUT_LEVELS
+    result = search.search(SearchRequest(query="bar firmness", topic="bar_texture",
+                                          species="chlorella", min_score=-1))
+    assert [h.chunk_id for h in result.hits] == ["CHK-NUTR-FANARI"]
 
 
 def test_empty_filter_does_not_embed_query(built, monkeypatch):

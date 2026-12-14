@@ -1,4 +1,5 @@
 """Presentation derived from stored facts; never upgrades source support to recipe proof."""
+from .evidence_scope import INPUT_LEVELS, JOINT
 
 INGREDIENT_NAMES = {
     'IF-SPI-PWD': 'Spirulina powder', 'IF-CHL-PWD': 'Chlorella powder',
@@ -33,7 +34,17 @@ def evidence_scope(item, request):
              else 'Species background' if tag == 'diagnosis' and requested <= species
              else 'Related-study background')
     notes = [f'Study material: {matrix}.']
-    if not species:
+    levels = INPUT_LEVELS.get(item.get('chunk_id'))
+    if levels:
+        compared = ', '.join(f'{v:g}%' for v in levels)
+        dose = request.inclusion_pct / len(requested)
+        notes.append(f'Study input levels excluding control were {compared}. '
+                     f'This recipe uses {dose:g}% per species by input weight.')
+    if item.get('chunk_id') in JOINT:
+        notes.append('Both algae were combined in one treatment. The food matrix differs from this recipe.')
+    elif request.algae.value == 'blend' and len(species) == 2:
+        notes.append('The two species are discussed separately. This provides no joint treatment result.')
+    elif not species:
         notes.append('Species applicability is unspecified.')
     elif not requested <= species:
         notes.append('The study does not cover all requested algae species.')
