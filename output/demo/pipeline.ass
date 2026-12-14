@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Base,Segoe UI,48,&HFFFFFF,&HFFFFFF,&H000000,&H000000,0,0,0,0,100,100,0,0,1,0,0,4,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(116,93)\fs43\c&HAAED87&\b1}AlgaMask
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(1440,93)\fs32\c&HC9D6C0&\b0}DEVELOPMENT MODE
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(112,196)\fs83\c&HF4FAF7&\b1}From algae blend to candidate recipe
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,345)\fs43\c&HAAED87&\b1}01
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,345)\fs49\c&HF4FAF7&\b1}Formulation inputs
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,345)\fs39\c&HC9D6C0&\b0}Choose the algae, inclusion level, serving mass and flavour.
+Dialogue: 0,0:00:00.00,0:00:08.00,Base,,0,0,0,,{\pos(70,345)\fs46\c&HAAED87&\b1\fad(200,200)}›
+Dialogue: 0,0:00:00.00,0:00:08.00,Base,,0,0,0,,{\pos(221,345)\fs49\c&HAAED87&\b1\fad(200,200)}Formulation inputs
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,477)\fs43\c&HAAED87&\b1}02
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,477)\fs49\c&HF4FAF7&\b1}Evidence search
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,477)\fs39\c&HC9D6C0&\b0}MiniLM and FAISS find up to three notes per search.
+Dialogue: 0,0:00:08.00,0:00:16.00,Base,,0,0,0,,{\pos(70,477)\fs46\c&HAAED87&\b1\fad(200,200)}›
+Dialogue: 0,0:00:08.00,0:00:16.00,Base,,0,0,0,,{\pos(221,477)\fs49\c&HAAED87&\b1\fad(200,200)}Evidence search
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,609)\fs43\c&HAAED87&\b1}03
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,609)\fs49\c&HF4FAF7&\b1}Citation checks
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,609)\fs39\c&HC9D6C0&\b0}Each claim must match a retrieved note in full.
+Dialogue: 0,0:00:16.00,0:00:24.00,Base,,0,0,0,,{\pos(70,609)\fs46\c&HAAED87&\b1\fad(200,200)}›
+Dialogue: 0,0:00:16.00,0:00:24.00,Base,,0,0,0,,{\pos(221,609)\fs49\c&HAAED87&\b1\fad(200,200)}Citation checks
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,741)\fs43\c&HAAED87&\b1}04
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,741)\fs49\c&HF4FAF7&\b1}Recipe screening
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,741)\fs39\c&HC9D6C0&\b0}The engine checks up to 90 recipes against your constraints.
+Dialogue: 0,0:00:24.00,0:00:32.00,Base,,0,0,0,,{\pos(70,741)\fs46\c&HAAED87&\b1\fad(200,200)}›
+Dialogue: 0,0:00:24.00,0:00:32.00,Base,,0,0,0,,{\pos(221,741)\fs49\c&HAAED87&\b1\fad(200,200)}Recipe screening
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,873)\fs43\c&HAAED87&\b1}05
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,873)\fs49\c&HF4FAF7&\b1}Report and controls
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,873)\fs39\c&HC9D6C0&\b0}Compare up to three options with controls and cited evidence.
+Dialogue: 0,0:00:32.00,0:00:40.00,Base,,0,0,0,,{\pos(70,873)\fs46\c&HAAED87&\b1\fad(200,200)}›
+Dialogue: 0,0:00:32.00,0:00:40.00,Base,,0,0,0,,{\pos(221,873)\fs49\c&HAAED87&\b1\fad(200,200)}Report and controls
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,1001)\fs36\c&HAAED87&\b0}Sensory testing is still needed to confirm whether the recipe masks off-flavours.
+

@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Base,Segoe UI,48,&HFFFFFF,&HFFFFFF,&H000000,&H000000,0,0,0,0,100,100,0,0,1,0,0,4,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(116,93)\fs43\c&HAAED87&\b1}AlgaMask
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(1440,93)\fs32\c&HC9D6C0&\b0}DEVELOPMENT MODE
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(112,196)\fs83\c&HF4FAF7&\b1}How AlgaMask retrieves and checks evidence
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,345)\fs43\c&HAAED87&\b1}01
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,345)\fs49\c&HF4FAF7&\b1}Index the notes
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,345)\fs39\c&HC9D6C0&\b0}MiniLM encodes 33 evidence notes as 384-dimensional vectors.
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,477)\fs43\c&HAAED87&\b1}02
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,477)\fs49\c&HF4FAF7&\b1}Query a blend
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,477)\fs39\c&HC9D6C0&\b0}Search each species separately, then search for interventions.
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,609)\fs43\c&HAAED87&\b1}03
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,609)\fs49\c&HF4FAF7&\b1}Rank eligible notes
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,609)\fs39\c&HC9D6C0&\b0}FAISS ranks by cosine similarity. Keep up to 3 hits ≥ 0.20.
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,741)\fs43\c&HAAED87&\b1}04
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,741)\fs49\c&HF4FAF7&\b1}Select claims
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,741)\fs39\c&HC9D6C0&\b0}Merge duplicate IDs. Select up to 4 notes per category.
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,873)\fs43\c&HAAED87&\b1}05
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(221,873)\fs49\c&HF4FAF7&\b1}Verify citations
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(745,873)\fs39\c&HC9D6C0&\b0}Check each claim against the full note and its source record.
+Dialogue: 0,0:00:00.00,0:00:41.00,Base,,0,0,0,,{\pos(117,1001)\fs36\c&HAAED87&\b0}A missing search result or failed citation check stops recipe screening.
+

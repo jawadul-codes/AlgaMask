@@ -1,0 +1,14 @@
+0:00:00.00  Formulation inputs
+For this example, we choose a five percent algae blend, a forty-five gram serving and cocoa-spice flavour.
+
+0:00:08.00  Evidence search
+AlgaMask searches separately for each species, then looks for masking studies and their limitations.
+
+0:00:16.00  Citation checks
+The system checks each claim against its source note. Missing search results or failed checks stop the run.
+
+0:00:24.00  Recipe screening
+A separate engine checks ingredient amounts, exclusions and nutrition targets, then ranks eligible recipes by estimated protein.
+
+0:00:32.00  Report and controls
+The report compares up to three candidates with controls. Sensory testing is still needed to show whether masking works.

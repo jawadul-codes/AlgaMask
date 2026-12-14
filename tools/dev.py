@@ -51,6 +51,15 @@ def reserve_port(preferred, *, explicit=False):
 
 
 class LocalHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        path = self.path.split("?")[0].rstrip("/")
+        if path in ("/docs", "/docs/admin") and self.server.docs_origin:
+            self.send_response(302)
+            self.send_header("Location", self.server.docs_origin + path)
+            self.end_headers()
+            return
+        super().do_GET()
+
     def log_message(self, *args):
         pass
 
@@ -59,12 +68,13 @@ class LocalHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-def web_server(sock, directory):
+def web_server(sock, directory, docs_origin=None):
     server = ThreadingHTTPServer(sock.getsockname(), partial(LocalHandler, directory=str(directory)),
                                  bind_and_activate=False)
     server.socket.close()
     server.socket = sock
     server.server_address = sock.getsockname()
+    server.docs_origin = docs_origin
     return server
 
 
@@ -152,9 +162,9 @@ def main():
             raise RuntimeError("Flutter build failed. See flutter-build.log.")
         if backend.poll() is not None:
             raise RuntimeError("Backend stopped during the build. See backend.log.")
-        server = web_server(web_socket, build_dir)
+        server = web_server(web_socket, build_dir, api_url)
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        print(f"\nAlgaMask is ready: {web_url}/\nAPI docs: {api_url}/docs\n"
+        print(f"\nAlgaMask is ready: {web_url}/\nField guide: {web_url}/docs\nAPI docs: {api_url}/api/docs\n"
               "Keep this terminal open. Ctrl+C stops only this launcher's services.\n"
               "After code changes, stop and rerun this command to rebuild.", flush=True)
         while backend.poll() is None:

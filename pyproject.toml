@@ -16,6 +16,9 @@ rag = ["sentence-transformers==6.2.0", "faiss-cpu==1.15.1"]
 [tool.setuptools.packages.find]
 where = ["services"]
 
+[tool.setuptools.package-data]
+algamask = ["showcase/*"]
+
 [tool.pytest.ini_options]
 pythonpath = ["services"]
 testpaths = ["tests"]
