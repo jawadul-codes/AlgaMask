@@ -28,8 +28,15 @@ from .runtime import RetrievalRuntime, RetrievalUnavailable, Settings
 from .search_schemas import SearchRequest, SearchResult
 from .run_store import RunStore, SubmissionConflict, LeaseLost
 from .preflight import check_inputs
+from .showcase_api import router as showcase_router
 
-app = FastAPI(title="AlgaMask API", version="0.2.0")
+app = FastAPI(
+    title="AlgaMask API",
+    version="0.2.0",
+    docs_url="/api/docs",
+    swagger_ui_oauth2_redirect_url="/api/docs/oauth2-redirect",
+)
+app.include_router(showcase_router)
 app.state.retrieval_runtime = RetrievalRuntime(Settings.from_env())
 app.add_middleware(CORSMiddleware, allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?", allow_methods=["GET", "POST"], allow_headers=["Content-Type", "Idempotency-Key"])
 app.state.run_store = RunStore(Path(os.environ.get("ALGAMASK_RUN_DB", ROOT / "var/runs.sqlite3")))

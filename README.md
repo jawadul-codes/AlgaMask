@@ -72,8 +72,12 @@ flutter pub get
 flutter run -d chrome --web-port 3000 --dart-define=API_BASE_URL=http://127.0.0.1:8000
 ```
 
-Use loopback for this single-user development service. API docs are available at
-http://127.0.0.1:8000/docs. Hosted access controls are not configured.
+Use loopback for this single-user development service. Open the
+[live field guide](http://127.0.0.1:8000/docs) during its publishing window or
+use the [admin editor](http://127.0.0.1:8000/docs/admin) to preview and publish it.
+See [publishing instructions](docs/SHOWCASE.md) for admin keys and scheduling.
+[Swagger API reference](http://127.0.0.1:8000/api/docs) is available separately.
+Publishing controls apply only to the guide. Keep screening APIs on a trusted network.
 
 On Windows, `tools/dev.py` stops immediately and does not claim a one-command
 launch. Use the manual commands above in PowerShell, with `flutter run -d web-server`

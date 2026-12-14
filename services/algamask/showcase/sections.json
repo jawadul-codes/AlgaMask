@@ -1,0 +1,195 @@
+[
+  {
+    "id": "problem",
+    "title": "The problem",
+    "body": "Spirulina and chlorella can give a protein bar a grassy or fishy aftertaste. Adding dates or stronger flavourings changes sugar, energy and texture. A formulator has to decide which trade-offs deserve a kitchen trial.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "solution",
+    "title": "Our solution",
+    "body": "AlgaMask screens ingredient combinations against nutrition targets and exclusions. It shortlists up to three passing recipes and shows which studies inform the masking hypothesis. The shortlist ranks nutritional fit, not predicted taste.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "why",
+    "title": "Why now",
+    "body": "A team can now search a small, reviewed research collection on a laptop and compare candidate formulas in the same session. That makes it practical to check a paper’s limitations before weighing ingredients.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "demo",
+    "title": "Product demo",
+    "body": "Try a 45 g bar with 3% spirulina and cocoa-spice. Set a sugar ceiling and check feasibility. Open a passing recipe, compare it with its controls and read the cited food matrix. A cookie study can inform a bar trial without proving the result.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "market",
+    "title": "Market opportunity",
+    "body": "Our first customers would be small food R&D teams and university labs developing algae-based snacks. To size this market we need to interview formulators about trial volume, ingredient waste and willingness to pay.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "business",
+    "title": "Business model",
+    "body": "Proposed pilot model: a team subscription for private experiment history, shared ingredient libraries and review workflows. Pricing and demand remain untested.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "traction",
+    "title": "Traction",
+    "body": "The prototype supports screening, saved reports and tasting notes. The activity below includes development runs. We have no verified customer, revenue or adoption figures.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "competition",
+    "title": "Competition",
+    "body": "Spreadsheets give teams control over calculations. Literature search tools help locate papers. Sensory panels measure consumer response. AlgaMask connects the first two steps and prepares controls for the third.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "advantage",
+    "title": "Unique advantage",
+    "body": "A recommendation carries its evidence location, ingredient form and screening constraints. Matched controls make it possible to ask what changed between the shortlisted bar and its baseline.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "gtm",
+    "title": "Go-to-market",
+    "body": "Start with food-science teaching labs. Run a supervised comparison against their usual spreadsheet workflow. Measure time to shortlist and the share of candidates that reach a bench trial before proposing paid pilots.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "team",
+    "title": "Team",
+    "body": "AlgaMask brings together food research, software engineering and experiment design.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "vision",
+    "title": "Vision",
+    "body": "Give food developers a traceable path from a published sensory observation to a testable formulation and a recorded tasting result.",
+    "group": "Pitch",
+    "nodes": []
+  },
+  {
+    "id": "overview",
+    "title": "Product overview",
+    "body": "Formulators choose algae, inclusion, serving mass, flavour, protein source and exclusions. Preflight checks whether the grid can satisfy the requested targets. A completed report includes estimates, controls and evidence. Tasting notes stay in the browser.",
+    "group": "Product",
+    "nodes": []
+  },
+  {
+    "id": "features",
+    "title": "Feature matrix",
+    "body": "Availability follows the running API and retrieval configuration. Future work is provisional.",
+    "group": "Product",
+    "nodes": []
+  },
+  {
+    "id": "architecture",
+    "title": "System architecture",
+    "body": "Flutter sends typed requests to FastAPI. The Python supervisor coordinates screening and retrieval. SQLite persists jobs and reports. The documentation service keeps publishing state in a separate database.",
+    "group": "Product",
+    "nodes": [
+      "Flutter web",
+      "FastAPI",
+      "Python services",
+      "SQLite"
+    ]
+  },
+  {
+    "id": "flow",
+    "title": "Data flow",
+    "body": "Preflight checks exclusions and targets. Retrieval finds sensory and intervention notes. The Critic verifies claims and recipe arithmetic. Tasting feedback is recorded locally and does not retrain the model.",
+    "group": "Product",
+    "nodes": [
+      "Bar brief",
+      "Preflight",
+      "Evidence AI",
+      "Report",
+      "Feedback"
+    ]
+  },
+  {
+    "id": "stack",
+    "title": "Technology stack",
+    "body": "Flutter and Dart power the client. Python, Uvicorn, FastAPI and Pydantic handle requests. Sentence Transformers and FAISS run local search. SQLite stores experiments. A static web deployment still requires a separately hosted backend.",
+    "group": "Engineering",
+    "nodes": []
+  },
+  {
+    "id": "api",
+    "title": "API reference",
+    "body": "Expand a route for its inputs and response. Screening routes use the local trust boundary and have no per-user authorization. POST /runs supports an Idempotency-Key header for safe retries. Publishing endpoints require a separate admin credential.",
+    "group": "Engineering",
+    "nodes": []
+  },
+  {
+    "id": "data",
+    "title": "Data and privacy",
+    "body": "The team extracts claim summaries, source locations and ingredient composition into reviewed CSV records. A versioned index links notes to source documents. Runtime search uses those snapshots without live scraping. Missing nutrients block dependent targets. This page shows aggregate activity only.",
+    "group": "Engineering",
+    "nodes": []
+  },
+  {
+    "id": "ai",
+    "title": "AI and evidence",
+    "body": "Profile, Retrieval, Chemistry, Recipe, Critic and Impact run in sequence. Separate species and intervention queries use metadata filters and cosine similarity. Default explanations reproduce retrieved claims. Optional local Ollama selection must preserve exact text and valid citations. One correction is allowed. Constraints personalize screening without a learned user profile.",
+    "group": "Engineering",
+    "nodes": []
+  },
+  {
+    "id": "roadmap",
+    "title": "Roadmap",
+    "body": "Short term — broaden intervention evidence and benchmark difficult queries.\nMid term — compare masked candidates and controls in supervised sensory studies.\nLong term — evaluate shared research workspaces after access controls and validation.",
+    "group": "Engineering",
+    "nodes": []
+  },
+  {
+    "id": "scale",
+    "title": "Performance and scale",
+    "body": "Designed for individual lab sessions. The process reuses its loaded embedding model and index. Screening has a finite search budget. Multi-user capacity is unmeasured. Before scaling, benchmark concurrent runs, model latency and SQLite write contention.",
+    "group": "Engineering",
+    "nodes": []
+  },
+  {
+    "id": "security",
+    "title": "Security",
+    "body": "The server checks publication access on every request. Only an administrator can change the draft or schedule. Local screening endpoints assume a trusted network. A public deployment must isolate those endpoints and use HTTPS. Public team contacts are visible while published.",
+    "group": "Engineering",
+    "nodes": []
+  },
+  {
+    "id": "analytics",
+    "title": "Live analytics",
+    "body": "Run totals come from saved records. Job states describe the latest attempt. Counts can include tests and retries. Unique users are unavailable because the application has no account registry.",
+    "group": "Engineering",
+    "nodes": []
+  },
+  {
+    "id": "contributors",
+    "title": "Contributors",
+    "body": "See the team directory for published profiles and contact details.",
+    "group": "Engineering",
+    "nodes": []
+  },
+  {
+    "id": "changes",
+    "title": "Changelog",
+    "body": "December 2026 — expanded the evidence corpus and introduced guided experiment setup.\nNovember 2026 — added higher-protein screening and additional validation checks.\nOctober 2026 — introduced local evidence retrieval and persistent reports.",
+    "group": "Engineering",
+    "nodes": []
+  }
+]

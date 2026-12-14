@@ -1,9 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import 'src/algamask/api_client.dart' show apiBase;
 import 'src/algamask/landing_screen.dart';
 import 'src/algamask/design.dart';
 
-void main() => runApp(const AlgaMaskApp());
+Future<void> main() async {
+  final path = Uri.base.path.replaceFirst(RegExp(r'/+$'), '');
+  if (path == '/docs' || path == '/docs/admin') {
+    WidgetsFlutterBinding.ensureInitialized();
+    final origin = apiBase.trim().replaceFirst(RegExp(r'/+$'), '');
+    final target = Uri.base
+        .resolve('$origin$path')
+        .replace(fragment: Uri.base.fragment);
+    if ((Uri.base.scheme == 'http' || target.scheme == 'https') &&
+        target.origin != Uri.base.origin &&
+        await launchUrl(target, webOnlyWindowName: '_self')) {
+      return;
+    }
+    runApp(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(child: Text('Documentation is unavailable.')),
+        ),
+      ),
+    );
+    return;
+  }
+  runApp(const AlgaMaskApp());
+}
 
 class AlgaMaskApp extends StatelessWidget {
   const AlgaMaskApp({super.key});
