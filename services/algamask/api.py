@@ -38,7 +38,17 @@ app = FastAPI(
 )
 app.include_router(showcase_router)
 app.state.retrieval_runtime = RetrievalRuntime(Settings.from_env())
-app.add_middleware(CORSMiddleware, allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?", allow_methods=["GET", "POST"], allow_headers=["Content-Type", "Idempotency-Key"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        origin.strip().rstrip("/")
+        for origin in os.getenv("ALGAMASK_ALLOWED_ORIGINS", "").split(",")
+        if origin.strip()
+    ],
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Idempotency-Key"],
+)
 app.state.run_store = RunStore(Path(os.environ.get("ALGAMASK_RUN_DB", ROOT / "var/runs.sqlite3")))
 
 
