@@ -1,5 +1,28 @@
 # AlgaMask
 
+## Team preview in GitHub Codespaces
+
+1. In GitHub choose **Code → Codespaces → Create codespace** on the branch containing this setup.
+   Wait for automatic installation, model verification and Flutter compilation.
+2. Open a Bash terminal and run `bash deploy/start.sh`. Enter a unique random password
+   (16–128 characters) twice. Leave the terminal running.
+3. In **Ports**, open **8080** in a browser tab, sign in and try a sample run.
+   For invited judges only, set 8080 to Public if permitted and share its HTTPS address
+   and password separately. All visitors share one history. Use synthetic data only.
+   Open `/_logout` to sign out. Restarting resets sessions.
+4. Return 8080 to Private, press Ctrl+C, then run `bash deploy/backup.sh`.
+   Download the ZIP from `var/codespaces-demo/` before stopping or deleting the codespace.
+   Stop it from https://github.com/codespaces to end compute usage.
+
+Each teammate has a separate URL, quota and SQLite files. Resume your own codespace
+and run the same start command. After pulling changes or if installation fails, rerun
+`bash deploy/setup.sh`. Existing codespaces can run setup manually or rebuild the container.
+This preview uses real development retrieval and extractive generation.
+
+To publish the guide, stop the demo, run `.venv/bin/python deploy/algamask_preview.py editor`,
+manually forward **8000 privately**, and open `/docs/admin` with the temporary token.
+Publish and enable access, then stop the editor and restart the demo. Never share port 8000.
+
 ### Quick Start
 ```sh
 python3 tools/dev.py
