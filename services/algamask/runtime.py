@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 class Settings(BaseModel):
     model_config = ConfigDict(frozen=True)
     mode: Literal["mock", "development", "production"] = "mock"
+    embedding_backend: Literal["torch", "onnx"] = "torch"
     dataset_path: Path = ROOT / "data/candidates/0.1.0-rc.11"
     index_path: Path = ROOT / "indexes/reviewed_evidence/0.1.0-dev.10"
     generation_provider: Literal["extractive", "ollama"] = "extractive"
@@ -23,6 +24,7 @@ class Settings(BaseModel):
     @classmethod
     def from_env(cls):
         values = {field: os.environ[key] for field, key in (
+            ("embedding_backend", "ALGAMASK_EMBEDDING_BACKEND"),
             ("mode", "ALGAMASK_MODE"), ("dataset_path", "ALGAMASK_DATASET_PATH"),
             ("index_path", "ALGAMASK_INDEX_PATH"), ("generation_provider", "ALGAMASK_GENERATION_PROVIDER"),
             ("generation_model", "ALGAMASK_GENERATION_MODEL"), ("ollama_url", "ALGAMASK_OLLAMA_URL")) if key in os.environ}
@@ -52,10 +54,11 @@ class RetrievalRuntime:
         with self._lock:
             if self._search is None:
                 try:
-                    from .embeddings import LocalSentenceEmbeddings
+                    from .embeddings import LocalSentenceEmbeddings, OnnxSentenceEmbeddings
                     from .rag import EvidenceSearch
+                    encoder = OnnxSentenceEmbeddings if self.settings.embedding_backend == "onnx" else LocalSentenceEmbeddings
                     self._search = EvidenceSearch(self.settings.dataset_path, self.settings.index_path,
-                                                  LocalSentenceEmbeddings(),
+                                                  encoder(),
                                                   development=self.settings.mode == "development")
                 except Exception as exc:
                     self.status = "unavailable"

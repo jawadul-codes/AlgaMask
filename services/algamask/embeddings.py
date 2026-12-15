@@ -35,6 +35,43 @@ class LocalSentenceEmbeddings:
                                  show_progress_bar=False, convert_to_numpy=True).tolist()
 
 
+class OnnxSentenceEmbeddings:
+    """Run the same pinned MiniLM encoder with one unpadded sequence at a time."""
+    identity = LocalSentenceEmbeddings.identity
+
+    def __init__(self, *, allow_download: bool = False):
+        import onnxruntime as ort
+        from huggingface_hub import hf_hub_download
+        from tokenizers import Tokenizer
+
+        def artifact(name):
+            return hf_hub_download(MODEL_ID, name, revision=MODEL_REVISION,
+                                   cache_dir="var/minilm", local_files_only=not allow_download)
+
+        self.tokenizer = Tokenizer.from_file(artifact("tokenizer.json"))
+        self.tokenizer.no_padding()
+        self.tokenizer.enable_truncation(max_length=256)
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 1
+        options.enable_cpu_mem_arena = False
+        self.model = ort.InferenceSession(artifact("onnx/model.onnx"), options,
+                                          providers=["CPUExecutionProvider"])
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        import numpy as np
+
+        result = []
+        for text in texts:
+            tokens = self.tokenizer.encode(text)
+            inputs = {"input_ids": tokens.ids, "attention_mask": tokens.attention_mask,
+                      "token_type_ids": tokens.type_ids}
+            hidden = self.model.run(None, {k: np.asarray([v], dtype=np.int64)
+                                           for k, v in inputs.items()})[0]
+            vector = hidden[0].mean(axis=0)
+            result.append((vector / np.linalg.norm(vector)).tolist())
+        return result
+
+
 class LocalReranker:
     identity = {"model": "cross-encoder/ms-marco-MiniLM-L6-v2",
                 "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a", "precision": "float64"}
