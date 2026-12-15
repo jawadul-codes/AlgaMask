@@ -23,7 +23,7 @@ The API accepts independent `ALGAMASK_DOCS_ADMIN_TOKEN` and `ALGAMASK_DOCS_SUPER
 3. Apply access separately. On or Off immediately overrides scheduling. Scheduled defaults to June 10, 2027 00:00 through June 14, 2027 23:59 Dhaka time. This is a one-time window. The API uses an exclusive end at midnight on June 15. The duration field computes an end time from the selected start.
 4. Check [the reader](http://127.0.0.1:8000/docs) in a signed-out window. Use / to search, the section links to share, Markdown to download, or PDF to open Print and select Save as PDF.
 
-The supplied first edition is scheduled automatically on initialization. Set Off before the window if the team is not ready. Publishing does not override Off. Access changes affect new requests immediately. Open pages recheck every five seconds and close on connection failure or scheduled expiry. Downloaded or copied materials cannot be recalled.
+New databases make the first edition public immediately. Existing databases keep their saved visibility. Publishing does not override Off. Access changes affect new requests immediately. Open pages recheck every five seconds and close on connection failure or scheduled expiry. Downloaded or copied materials cannot be recalled.
 
 ## Hosting and data boundaries
 

@@ -77,7 +77,7 @@ REQUIRED = {s["id"] for s in DEFAULT["sections"]}
 
 
 class Access(Strict):
-    mode: Literal["off", "on", "scheduled"] = "scheduled"
+    mode: Literal["off", "on", "scheduled"] = "on"
     start: datetime = datetime(2027, 6, 10, tzinfo=DHAKA)
     end: datetime = datetime(2027, 6, 15, tzinfo=DHAKA)
 

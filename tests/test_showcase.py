@@ -65,7 +65,10 @@ class ShowcaseTests(unittest.TestCase):
             return response.read()
 
     def test_access(self):
-        access = Access()
+        self.call('', admin=False)
+        self.assertIn('page', self.call('/data', admin=False))
+        self.assertEqual(self.call()['access']['mode'], 'on')
+        access = Access(mode='scheduled')
         self.assertTrue(access.visible(access.start))
         self.assertFalse(access.visible(access.end))
         self.call(admin=False, expected=401)
