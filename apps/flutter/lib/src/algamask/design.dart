@@ -154,7 +154,7 @@ class AlgaShell extends StatelessWidget {
         shape: const StadiumBorder(),
         child: InkWell(
           customBorder: const StadiumBorder(),
-          onTap: active ? null : onTap,
+          onTap: onTap,
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: narrow ? 14 : 22,

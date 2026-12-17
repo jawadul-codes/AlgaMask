@@ -95,6 +95,32 @@ Future<void> advance(WidgetTester tester, int count) async {
 }
 
 void main() {
+  for (final header in [true, false]) {
+    testWidgets(
+      'New experiment returns from results via the ${header ? "header" : "back button"}',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(home: InputScreen(client: SuccessfulClient())),
+        );
+        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+        await advance(tester, 4);
+        await tester.ensureVisible(find.text('Run screening'));
+        await tester.tap(find.text('Run screening'));
+        await tester.pumpAndSettle();
+        expect(find.text('No recipe met your choices'), findsOneWidget);
+
+        await tester.tap(
+          header
+              ? find.byTooltip('New experiment')
+              : find.widgetWithText(TextButton, 'New experiment'),
+        );
+        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+        expect(find.text('Design a better algae bar'), findsOneWidget);
+        expect(find.text('No recipe met your choices'), findsNothing);
+      },
+    );
+  }
+
   testWidgets('new experiment from history clears the previous report', (
     tester,
   ) async {
