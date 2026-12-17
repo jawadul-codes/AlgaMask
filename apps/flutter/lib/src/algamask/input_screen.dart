@@ -35,6 +35,7 @@ class _InputScreenState extends State<InputScreen> {
   String? checkError;
   bool checking = true;
   Timer? debounce;
+  Future<void>? activeCheck;
   int revision = 0;
 
   Map<String, dynamic> inputs() => {
@@ -77,31 +78,40 @@ class _InputScreenState extends State<InputScreen> {
       checkError = null;
     });
     debounce = Timer(const Duration(milliseconds: 350), () async {
-      if (!mounted) return;
-      if (!(form.currentState?.validate() ?? false)) {
+      // Only the most recent edit may start a check once the current one ends.
+      await activeCheck;
+      if (!mounted || current != revision) return;
+      activeCheck = _check(current);
+      await activeCheck;
+      activeCheck = null;
+    });
+  }
+
+  Future<void> _check(int current) async {
+    if (!(form.currentState?.validate() ?? false)) {
+      setState(() {
+        checking = false;
+        checkError =
+            'Correct the highlighted input values to check this configuration.';
+      });
+      return;
+    }
+    try {
+      final check = await client.preflight(inputs());
+      if (mounted && current == revision) {
+        setState(() {
+          feasibility = check;
+          checking = false;
+        });
+      }
+    } catch (e) {
+      if (mounted && current == revision) {
         setState(() {
           checking = false;
-          checkError = 'Correct the highlighted input values to check this configuration.';
+          checkError = e is ApiFailure ? e.message : 'Could not check the configuration. Check your backend connection and try again.';
         });
-        return;
       }
-      try {
-        final check = await client.preflight(inputs());
-        if (mounted && current == revision) {
-          setState(() {
-            feasibility = check;
-            checking = false;
-          });
-        }
-      } catch (e) {
-        if (mounted && current == revision) {
-          setState(() {
-            checking = false;
-            checkError = e is ApiFailure ? e.message : 'Could not check the configuration. Check your backend connection and try again.';
-          });
-        }
-      }
-    });
+    }
   }
 
   @override
@@ -722,7 +732,16 @@ class _InputScreenState extends State<InputScreen> {
   );
 
   Widget _feasibilityNotice() {
-    if (checking) return const LinearProgressIndicator();
+    if (checking) {
+      return const Column(
+        children: [
+          LinearProgressIndicator(),
+          SizedBox(height: 8),
+          Text('Checking your targets with the server…'),
+          Text('This can take a minute. We’ll retry once if it times out.'),
+        ],
+      );
+    }
     if (checkError != null) {
       return Column(
         children: [

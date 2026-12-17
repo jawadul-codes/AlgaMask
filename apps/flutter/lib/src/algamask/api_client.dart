@@ -24,6 +24,7 @@ class ApiClient {
     String baseUrl = apiBase,
     SubmissionKeys? keys,
     this.readTimeout = const Duration(seconds: 15),
+    this.preflightTimeout = const Duration(seconds: 60),
     this.writeTimeout = const Duration(seconds: 120),
   }) : baseUrl = baseUrl.trim().replaceFirst(RegExp(r'/+$'), ''),
        _client = client ?? http.Client(),
@@ -32,7 +33,10 @@ class ApiClient {
   final SubmissionKeys _keys;
   final Map<String, Future<Map<String, dynamic>>> _active = {};
   final String baseUrl;
-  final Duration readTimeout, writeTimeout;
+  final Duration readTimeout, writeTimeout, preflightTimeout;
+  final _checks = <String, ({DateTime expires, String body})>{};
+  final _pending = <Completer<void>>{};
+  bool _closed = false;
 
   Future<http.Response> _send(
     Future<http.Response> Function() request, {
@@ -99,15 +103,61 @@ class ApiClient {
 
   Uri reportUrl(String id) =>
       Uri.parse('$baseUrl/runs/${Uri.encodeComponent(id)}/report');
-  void close() => _client.close();
+  void close() {
+    _closed = true;
+    for (final abort in _pending) {
+      if (!abort.isCompleted) abort.complete();
+    }
+    _client.close();
+  }
+
   Future<Map<String, dynamic>> preflight(Map<String, dynamic> input) async {
-    final response = await _send(
-      () => _client.post(
-        Uri.parse('$baseUrl/runs/preflight'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(input),
-      ),
-    );
+    final body = _normalizedBody(input);
+    final cached = _checks[body];
+    if (cached != null && DateTime.now().isBefore(cached.expires)) {
+      return jsonDecode(cached.body) as Map<String, dynamic>;
+    }
+    for (var attempt = 0; ; attempt++) {
+      if (_closed) throw ApiFailure('The connection was closed.');
+      final abort = Completer<void>();
+      _pending.add(abort);
+      try {
+        final request =
+            http.AbortableRequest(
+                'POST',
+                Uri.parse('$baseUrl/runs/preflight'),
+                abortTrigger: abort.future,
+              )
+              ..headers['Content-Type'] = 'application/json'
+              ..body = body;
+        final response = await _client
+            .send(request)
+            .then(http.Response.fromStream)
+            .timeout(preflightTimeout);
+        final data = _validateCheck(response);
+        _checks.remove(body);
+        if (_checks.length >= 16) _checks.remove(_checks.keys.first);
+        _checks[body] = (
+          expires: DateTime.now().add(const Duration(minutes: 1)),
+          body: response.body,
+        );
+        return data;
+      } on TimeoutException {
+        if (!abort.isCompleted) abort.complete();
+        if (attempt > 0) {
+          throw ApiFailure('The backend timed out twice. Please check again.');
+        }
+      } on http.ClientException {
+        throw ApiFailure(
+          'Cannot reach the backend. Check your connection and try again.',
+        );
+      } finally {
+        _pending.remove(abort);
+      }
+    }
+  }
+
+  Map<String, dynamic> _validateCheck(http.Response response) {
     final data = _decode(response);
     if (response.statusCode != 200 ||
         data['can_run'] is! bool ||
@@ -119,7 +169,7 @@ class ApiClient {
     return data;
   }
 
-  Future<Map<String, dynamic>> run(Map<String, dynamic> input) {
+  String _normalizedBody(Map<String, dynamic> input) {
     final normalized = Map<String, dynamic>.from(input);
     if (normalized['exclusions'] is List) {
       normalized['exclusions'] = (List<String>.from(
@@ -127,7 +177,11 @@ class ApiClient {
       ).toSet().toList()..sort());
     }
     final names = normalized.keys.toList()..sort();
-    final body = jsonEncode({for (final name in names) name: normalized[name]});
+    return jsonEncode({for (final name in names) name: normalized[name]});
+  }
+
+  Future<Map<String, dynamic>> run(Map<String, dynamic> input) {
+    final body = _normalizedBody(input);
     return _active.putIfAbsent(
       body,
       () => _submit(body).whenComplete(() {

@@ -189,16 +189,23 @@ void main() {
     await advance(tester, 3);
     await tester.enterText(find.byType(TextFormField).first, '12');
     await tester.pump(const Duration(milliseconds: 400));
-    client.checks[1].complete({
-      'can_run': false,
-      'messages': ['Protein maximum 5.01 g; adjust target.'],
+    expect(find.textContaining('Checking your targets'), findsOneWidget);
+    expect(client.checks, hasLength(1));
+    await tester.enterText(find.byType(TextFormField).first, '11');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(client.checks, hasLength(1));
+    client.checks[0].complete({
+      'can_run': true,
+      'messages': [],
       'margins': {},
       'notes': [],
     });
     await tester.pump();
-    client.checks[0].complete({
-      'can_run': true,
-      'messages': [],
+    expect(client.checks, hasLength(2));
+    expect(find.textContaining('Checking your targets'), findsOneWidget);
+    client.checks[1].complete({
+      'can_run': false,
+      'messages': ['Protein maximum 5.01 g; adjust target.'],
       'margins': {},
       'notes': [],
     });
