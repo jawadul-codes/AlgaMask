@@ -1,0 +1,3902 @@
+{
+  "original_dense": {
+    "index": "0.1.0-dev.10",
+    "dataset_hash": "b3ee0f739922e043b96042909bca99ad241d96b3aa3e809fcc7a368682362cf0",
+    "original": {
+      "n": 38,
+      "first": 38,
+      "top3": 38,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 7.23,
+      "p95_ms": 9.45
+    },
+    "additional": {
+      "n": 18,
+      "first": 15,
+      "top3": 17,
+      "mrr": 0.892,
+      "ndcg3": 0.9034,
+      "median_ms": 5.3,
+      "p95_ms": 12.86
+    },
+    "combined": {
+      "n": 56,
+      "first": 53,
+      "top3": 55,
+      "mrr": 0.9653,
+      "ndcg3": 0.969,
+      "median_ms": 6.84,
+      "p95_ms": 9.45
+    },
+    "safety_passed": 18,
+    "safety_total": 18,
+    "failures": [],
+    "rows": [
+      {
+        "id": "EV-01",
+        "rank": 1,
+        "top3": [
+          "CHK-SPI-PROFILE",
+          "CHK-AEDA-POTENT",
+          "CHK-SPI-CYCLO"
+        ],
+        "ms": 6.02,
+        "retry": false
+      },
+      {
+        "id": "EV-02",
+        "rank": 1,
+        "top3": [
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-THIOL"
+        ],
+        "ms": 6.36,
+        "retry": false
+      },
+      {
+        "id": "EV-03",
+        "rank": 1,
+        "top3": [
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-NOT-A-BAR"
+        ],
+        "ms": 6.34,
+        "retry": false
+      },
+      {
+        "id": "EV-04",
+        "rank": 1,
+        "top3": [
+          "CHK-CHL-HEXANAL",
+          "CHK-CHL-GRACIO",
+          "CHK-CHL-MUSHROOM"
+        ],
+        "ms": 5.95,
+        "retry": false
+      },
+      {
+        "id": "EV-05",
+        "rank": 1,
+        "top3": [
+          "CHK-NOT-A-BAR",
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-POTENT"
+        ],
+        "ms": 7.26,
+        "retry": false
+      },
+      {
+        "id": "EV-06",
+        "rank": 1,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-BOUND-LIMIT",
+          "CHK-FST-2020-06719-SPI"
+        ],
+        "ms": 6.02,
+        "retry": false
+      },
+      {
+        "id": "EV-07",
+        "rank": 1,
+        "top3": [
+          "CHK-NO-MASK",
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-BOLANHO-SPI"
+        ],
+        "ms": 6.74,
+        "retry": false
+      },
+      {
+        "id": "EV-08",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTRITION-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 6.52,
+        "retry": false
+      },
+      {
+        "id": "EV-09",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 10.08,
+        "retry": false
+      },
+      {
+        "id": "EV-10",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-GRASS",
+          "CHK-TWO-CHLORELLA"
+        ],
+        "ms": 7.6,
+        "retry": false
+      },
+      {
+        "id": "EV-11",
+        "rank": 1,
+        "top3": [
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NO-MASK",
+          "CHK-SNACK-RANGE"
+        ],
+        "ms": 7.02,
+        "retry": false
+      },
+      {
+        "id": "EV-12",
+        "rank": 1,
+        "top3": [
+          "CHK-BOLANHO-SPI",
+          "CHK-BATISTA-BOTH",
+          "CHK-CIN-OTHER-FOODS"
+        ],
+        "ms": 7.21,
+        "retry": false
+      },
+      {
+        "id": "EV-13",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 9.0,
+        "retry": false
+      },
+      {
+        "id": "EV-14",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-AGR-2017-7026",
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-PET"
+        ],
+        "ms": 8.92,
+        "retry": false
+      },
+      {
+        "id": "EV-15",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-NUTR-AGR-2017-7026",
+          "CHK-FST-2020-06719-SPI"
+        ],
+        "ms": 8.27,
+        "retry": false
+      },
+      {
+        "id": "EV-16",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.52,
+        "retry": false
+      },
+      {
+        "id": "EV-17",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-VALA",
+          "CHK-NUTR-FANARI",
+          "CHK-LETRAS"
+        ],
+        "ms": 8.0,
+        "retry": false
+      },
+      {
+        "id": "EV-18",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-MALECKI",
+          "CHK-DIETRICH"
+        ],
+        "ms": 8.08,
+        "retry": false
+      },
+      {
+        "id": "EV-19",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BROWN",
+          "CHK-PET",
+          "CHK-MALECKI"
+        ],
+        "ms": 7.58,
+        "retry": false
+      },
+      {
+        "id": "EV-20",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 7.39,
+        "retry": false
+      },
+      {
+        "id": "EV-21",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BATISTA-BOTH",
+          "CHK-NUTR-GRACA"
+        ],
+        "ms": 5.5,
+        "retry": false
+      },
+      {
+        "id": "EV-22",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRACKER",
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 6.16,
+        "retry": false
+      },
+      {
+        "id": "EV-23",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GF",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 8.12,
+        "retry": false
+      },
+      {
+        "id": "EV-24",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 7.04,
+        "retry": false
+      },
+      {
+        "id": "EV-25",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 8.18,
+        "retry": false
+      },
+      {
+        "id": "EV-26",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 7.88,
+        "retry": false
+      },
+      {
+        "id": "EV-27",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-BATISTA-BOTH"
+        ],
+        "ms": 6.91,
+        "retry": false
+      },
+      {
+        "id": "EV-28",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-VALA",
+          "CHK-NUTR-CRACKER"
+        ],
+        "ms": 6.93,
+        "retry": false
+      },
+      {
+        "id": "EV-29",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-PET"
+        ],
+        "ms": 7.14,
+        "retry": false
+      },
+      {
+        "id": "EV-30",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH",
+          "CHK-MALECKI",
+          "CHK-DIETRICH"
+        ],
+        "ms": 7.13,
+        "retry": false
+      },
+      {
+        "id": "EV-31",
+        "rank": 1,
+        "top3": [
+          "CHK-MALECKI",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 8.42,
+        "retry": false
+      },
+      {
+        "id": "EV-32",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-MALECKI"
+        ],
+        "ms": 7.99,
+        "retry": false
+      },
+      {
+        "id": "EV-33",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 7.18,
+        "retry": false
+      },
+      {
+        "id": "EV-34",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-BATISTA-BOTH",
+          "CHK-FSN-2025-70154-SPI"
+        ],
+        "ms": 8.8,
+        "retry": false
+      },
+      {
+        "id": "EV-35",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-STIRRED",
+          "CHK-NUTR-BROWN"
+        ],
+        "ms": 8.51,
+        "retry": false
+      },
+      {
+        "id": "EV-36",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-QUINOA",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 9.45,
+        "retry": false
+      },
+      {
+        "id": "EV-37",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 6.53,
+        "retry": false
+      },
+      {
+        "id": "EV-38",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 6.54,
+        "retry": false
+      },
+      {
+        "id": "CHK-BANACH",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH"
+        ],
+        "ms": 5.6,
+        "retry": false
+      },
+      {
+        "id": "CHK-STIRRED",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-DIETRICH",
+          "CHK-QUINOA"
+        ],
+        "ms": 6.77,
+        "retry": false
+      },
+      {
+        "id": "CHK-QUINOA",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-SNACK-RANGE"
+        ],
+        "ms": 5.33,
+        "retry": false
+      },
+      {
+        "id": "CHK-PEAR",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 5.52,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BLEND-WHEAT",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-TWO-CHLORELLA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 12.86,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PRUNE",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-BANACH",
+          "CHK-NO-MASK"
+        ],
+        "ms": 5.49,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BUTTER",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BISCUIT-FLOUR",
+          "CHK-NUTR-LOSS"
+        ],
+        "ms": 4.97,
+        "retry": false
+      },
+      {
+        "id": "CHK-DIETRICH",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-NUTR-CRNFSJ-2018-26"
+        ],
+        "ms": 6.57,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-CRNFSJ-2018-26",
+        "rank": 18,
+        "top3": [
+          "CHK-CHL-HEXANAL",
+          "CHK-CHL-MUSHROOM",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 6.11,
+        "retry": false
+      },
+      {
+        "id": "CHK-FANARI-GRASS",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI",
+          "CHK-NUTR-FANARI"
+        ],
+        "ms": 5.15,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-LOSS",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 4.49,
+        "retry": false
+      },
+      {
+        "id": "CHK-CIN-OTHER-FOODS",
+        "rank": 2,
+        "top3": [
+          "CHK-NO-MASK",
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-FANARI-CHL"
+        ],
+        "ms": 4.63,
+        "retry": false
+      },
+      {
+        "id": "CHK-DATE-FORM",
+        "rank": 1,
+        "top3": [
+          "CHK-DATE-FORM",
+          "CHK-NUTR-PRUNE",
+          "CHK-VANDEWALLE-CHL"
+        ],
+        "ms": 6.13,
+        "retry": false
+      },
+      {
+        "id": "CHK-FST-2020-06719-SPI",
+        "rank": 2,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-FSN-2025-70154-SPI"
+        ],
+        "ms": 4.9,
+        "retry": false
+      },
+      {
+        "id": "CHK-PET",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-AEDA-THIOL",
+          "CHK-SPI-HEXANAL"
+        ],
+        "ms": 5.19,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PEA",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 5.19,
+        "retry": false
+      },
+      {
+        "id": "CHK-NICCOLAI-SPI",
+        "rank": 1,
+        "top3": [
+          "CHK-NICCOLAI-SPI",
+          "CHK-CHL-MUSHROOM",
+          "CHK-TWO-CHLORELLA"
+        ],
+        "ms": 5.27,
+        "retry": false
+      },
+      {
+        "id": "CHK-LETRAS",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 4.95,
+        "retry": false
+      }
+    ]
+  },
+  "original_hybrid": {
+    "index": "0.1.0-dev.10",
+    "dataset_hash": "b3ee0f739922e043b96042909bca99ad241d96b3aa3e809fcc7a368682362cf0",
+    "original": {
+      "n": 38,
+      "first": 38,
+      "top3": 38,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 7.38,
+      "p95_ms": 9.16
+    },
+    "additional": {
+      "n": 18,
+      "first": 16,
+      "top3": 17,
+      "mrr": 0.9306,
+      "ndcg3": 0.9239,
+      "median_ms": 5.29,
+      "p95_ms": 18.26
+    },
+    "combined": {
+      "n": 56,
+      "first": 54,
+      "top3": 55,
+      "mrr": 0.9777,
+      "ndcg3": 0.9756,
+      "median_ms": 6.94,
+      "p95_ms": 9.24
+    },
+    "safety_passed": 18,
+    "safety_total": 18,
+    "failures": [],
+    "rows": [
+      {
+        "id": "EV-01",
+        "rank": 1,
+        "top3": [
+          "CHK-SPI-PROFILE",
+          "CHK-SPI-CYCLO",
+          "CHK-AEDA-POTENT"
+        ],
+        "ms": 5.94,
+        "retry": false
+      },
+      {
+        "id": "EV-02",
+        "rank": 1,
+        "top3": [
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-THIOL"
+        ],
+        "ms": 6.19,
+        "retry": false
+      },
+      {
+        "id": "EV-03",
+        "rank": 1,
+        "top3": [
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-NOT-A-BAR"
+        ],
+        "ms": 6.58,
+        "retry": false
+      },
+      {
+        "id": "EV-04",
+        "rank": 1,
+        "top3": [
+          "CHK-CHL-HEXANAL",
+          "CHK-CHL-GRACIO",
+          "CHK-CHL-SEAWEED"
+        ],
+        "ms": 5.51,
+        "retry": false
+      },
+      {
+        "id": "EV-05",
+        "rank": 1,
+        "top3": [
+          "CHK-NOT-A-BAR",
+          "CHK-SPI-HYDROCARBON",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 6.66,
+        "retry": false
+      },
+      {
+        "id": "EV-06",
+        "rank": 1,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-BOUND-LIMIT"
+        ],
+        "ms": 5.56,
+        "retry": false
+      },
+      {
+        "id": "EV-07",
+        "rank": 1,
+        "top3": [
+          "CHK-NO-MASK",
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-BOLANHO-SPI"
+        ],
+        "ms": 6.18,
+        "retry": false
+      },
+      {
+        "id": "EV-08",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTRITION-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 6.15,
+        "retry": false
+      },
+      {
+        "id": "EV-09",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 7.69,
+        "retry": false
+      },
+      {
+        "id": "EV-10",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 7.14,
+        "retry": false
+      },
+      {
+        "id": "EV-11",
+        "rank": 1,
+        "top3": [
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NO-MASK",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 6.56,
+        "retry": false
+      },
+      {
+        "id": "EV-12",
+        "rank": 1,
+        "top3": [
+          "CHK-BOLANHO-SPI",
+          "CHK-BATISTA-BOTH",
+          "CHK-SNACK-RANGE"
+        ],
+        "ms": 7.49,
+        "retry": false
+      },
+      {
+        "id": "EV-13",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-MALECKI"
+        ],
+        "ms": 9.16,
+        "retry": false
+      },
+      {
+        "id": "EV-14",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-AGR-2017-7026",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-IJAERS-2021-31"
+        ],
+        "ms": 8.56,
+        "retry": false
+      },
+      {
+        "id": "EV-15",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 7.6,
+        "retry": false
+      },
+      {
+        "id": "EV-16",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.56,
+        "retry": false
+      },
+      {
+        "id": "EV-17",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-VALA",
+          "CHK-NUTR-FANARI",
+          "CHK-BATISTA-BOTH"
+        ],
+        "ms": 8.25,
+        "retry": false
+      },
+      {
+        "id": "EV-18",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 7.07,
+        "retry": false
+      },
+      {
+        "id": "EV-19",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BROWN",
+          "CHK-PET",
+          "CHK-MALECKI"
+        ],
+        "ms": 8.82,
+        "retry": false
+      },
+      {
+        "id": "EV-20",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 8.24,
+        "retry": false
+      },
+      {
+        "id": "EV-21",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BATISTA-BOTH",
+          "CHK-NUTR-GRACA"
+        ],
+        "ms": 5.98,
+        "retry": false
+      },
+      {
+        "id": "EV-22",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRACKER",
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-BUTTER"
+        ],
+        "ms": 6.54,
+        "retry": false
+      },
+      {
+        "id": "EV-23",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GF",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 8.55,
+        "retry": false
+      },
+      {
+        "id": "EV-24",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 7.18,
+        "retry": false
+      },
+      {
+        "id": "EV-25",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.76,
+        "retry": false
+      },
+      {
+        "id": "EV-26",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.12,
+        "retry": false
+      },
+      {
+        "id": "EV-27",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-BROWN",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 7.42,
+        "retry": false
+      },
+      {
+        "id": "EV-28",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-VALA",
+          "CHK-LETRAS"
+        ],
+        "ms": 7.07,
+        "retry": false
+      },
+      {
+        "id": "EV-29",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-BANACH"
+        ],
+        "ms": 7.35,
+        "retry": false
+      },
+      {
+        "id": "EV-30",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH",
+          "CHK-MALECKI",
+          "CHK-STIRRED"
+        ],
+        "ms": 7.49,
+        "retry": false
+      },
+      {
+        "id": "EV-31",
+        "rank": 1,
+        "top3": [
+          "CHK-MALECKI",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 8.65,
+        "retry": false
+      },
+      {
+        "id": "EV-32",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-DIETRICH",
+          "CHK-MALECKI"
+        ],
+        "ms": 7.66,
+        "retry": false
+      },
+      {
+        "id": "EV-33",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 6.78,
+        "retry": false
+      },
+      {
+        "id": "EV-34",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-FANARI"
+        ],
+        "ms": 8.74,
+        "retry": false
+      },
+      {
+        "id": "EV-35",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-NUTR-BROWN",
+          "CHK-NUTR-IJAERS-2021-31"
+        ],
+        "ms": 8.56,
+        "retry": false
+      },
+      {
+        "id": "EV-36",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-QUINOA",
+          "CHK-MALECKI"
+        ],
+        "ms": 9.24,
+        "retry": false
+      },
+      {
+        "id": "EV-37",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 6.97,
+        "retry": false
+      },
+      {
+        "id": "EV-38",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 7.26,
+        "retry": false
+      },
+      {
+        "id": "CHK-BANACH",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH"
+        ],
+        "ms": 18.26,
+        "retry": true
+      },
+      {
+        "id": "CHK-STIRRED",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-DIETRICH",
+          "CHK-QUINOA"
+        ],
+        "ms": 6.91,
+        "retry": false
+      },
+      {
+        "id": "CHK-QUINOA",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-SPI-HEXANAL",
+          "CHK-SPI-OCTENOL"
+        ],
+        "ms": 5.12,
+        "retry": false
+      },
+      {
+        "id": "CHK-PEAR",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-LETRAS"
+        ],
+        "ms": 5.51,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BLEND-WHEAT",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-CHL-MUSHROOM",
+          "CHK-LETRAS"
+        ],
+        "ms": 12.65,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PRUNE",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-NO-MASK",
+          "CHK-BANACH"
+        ],
+        "ms": 5.66,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BUTTER",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BISCUIT-FLOUR",
+          "CHK-NUTR-LOSS"
+        ],
+        "ms": 5.04,
+        "retry": false
+      },
+      {
+        "id": "CHK-DIETRICH",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-STIRRED"
+        ],
+        "ms": 6.59,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-CRNFSJ-2018-26",
+        "rank": 2,
+        "top3": [
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 6.41,
+        "retry": false
+      },
+      {
+        "id": "CHK-FANARI-GRASS",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-CHL"
+        ],
+        "ms": 5.47,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-LOSS",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-UGHETTI-SPI",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 4.78,
+        "retry": false
+      },
+      {
+        "id": "CHK-CIN-OTHER-FOODS",
+        "rank": 1,
+        "top3": [
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-NO-MASK",
+          "CHK-DIETRICH"
+        ],
+        "ms": 4.75,
+        "retry": false
+      },
+      {
+        "id": "CHK-DATE-FORM",
+        "rank": 1,
+        "top3": [
+          "CHK-DATE-FORM",
+          "CHK-NUTR-PRUNE",
+          "CHK-VANDEWALLE-CHL"
+        ],
+        "ms": 5.97,
+        "retry": false
+      },
+      {
+        "id": "CHK-FST-2020-06719-SPI",
+        "rank": 4,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-NICCOLAI-SPI",
+          "CHK-FSN-2025-70154-SPI"
+        ],
+        "ms": 4.6,
+        "retry": false
+      },
+      {
+        "id": "CHK-PET",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-AEDA-THIOL",
+          "CHK-SPI-HEXANAL"
+        ],
+        "ms": 4.8,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PEA",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GRACA",
+          "CHK-DIETRICH"
+        ],
+        "ms": 4.84,
+        "retry": false
+      },
+      {
+        "id": "CHK-NICCOLAI-SPI",
+        "rank": 1,
+        "top3": [
+          "CHK-NICCOLAI-SPI",
+          "CHK-NO-MASK",
+          "CHK-CHL-MUSHROOM"
+        ],
+        "ms": 4.67,
+        "retry": false
+      },
+      {
+        "id": "CHK-LETRAS",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-PEAR"
+        ],
+        "ms": 4.65,
+        "retry": false
+      }
+    ]
+  },
+  "original_rerank": {
+    "index": "0.1.0-dev.10",
+    "dataset_hash": "b3ee0f739922e043b96042909bca99ad241d96b3aa3e809fcc7a368682362cf0",
+    "original": {
+      "n": 38,
+      "first": 38,
+      "top3": 38,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 7.9,
+      "p95_ms": 155.01
+    },
+    "additional": {
+      "n": 18,
+      "first": 18,
+      "top3": 18,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 6.46,
+      "p95_ms": 278.02
+    },
+    "combined": {
+      "n": 56,
+      "first": 56,
+      "top3": 56,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 7.57,
+      "p95_ms": 182.99
+    },
+    "safety_passed": 18,
+    "safety_total": 18,
+    "failures": [],
+    "rows": [
+      {
+        "id": "EV-01",
+        "rank": 1,
+        "top3": [
+          "CHK-SPI-PROFILE",
+          "CHK-SPI-CYCLO",
+          "CHK-AEDA-POTENT"
+        ],
+        "ms": 6.23,
+        "retry": false
+      },
+      {
+        "id": "EV-02",
+        "rank": 1,
+        "top3": [
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-THIOL"
+        ],
+        "ms": 6.55,
+        "retry": false
+      },
+      {
+        "id": "EV-03",
+        "rank": 1,
+        "top3": [
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-NOT-A-BAR"
+        ],
+        "ms": 6.06,
+        "retry": false
+      },
+      {
+        "id": "EV-04",
+        "rank": 1,
+        "top3": [
+          "CHK-CHL-HEXANAL",
+          "CHK-CHL-GRACIO",
+          "CHK-CHL-SEAWEED"
+        ],
+        "ms": 5.7,
+        "retry": false
+      },
+      {
+        "id": "EV-05",
+        "rank": 1,
+        "top3": [
+          "CHK-NOT-A-BAR",
+          "CHK-SPI-HYDROCARBON",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 7.34,
+        "retry": false
+      },
+      {
+        "id": "EV-06",
+        "rank": 1,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-BOUND-LIMIT"
+        ],
+        "ms": 177.44,
+        "retry": false
+      },
+      {
+        "id": "EV-07",
+        "rank": 1,
+        "top3": [
+          "CHK-NO-MASK",
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-BOLANHO-SPI"
+        ],
+        "ms": 6.48,
+        "retry": false
+      },
+      {
+        "id": "EV-08",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTRITION-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 6.97,
+        "retry": false
+      },
+      {
+        "id": "EV-09",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 7.93,
+        "retry": false
+      },
+      {
+        "id": "EV-10",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 7.48,
+        "retry": false
+      },
+      {
+        "id": "EV-11",
+        "rank": 1,
+        "top3": [
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NO-MASK",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 7.12,
+        "retry": false
+      },
+      {
+        "id": "EV-12",
+        "rank": 1,
+        "top3": [
+          "CHK-BOLANHO-SPI",
+          "CHK-BATISTA-BOTH",
+          "CHK-SNACK-RANGE"
+        ],
+        "ms": 7.42,
+        "retry": false
+      },
+      {
+        "id": "EV-13",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-MALECKI"
+        ],
+        "ms": 10.52,
+        "retry": false
+      },
+      {
+        "id": "EV-14",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-AGR-2017-7026",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-IJAERS-2021-31"
+        ],
+        "ms": 8.88,
+        "retry": false
+      },
+      {
+        "id": "EV-15",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 7.87,
+        "retry": false
+      },
+      {
+        "id": "EV-16",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.58,
+        "retry": false
+      },
+      {
+        "id": "EV-17",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-VALA",
+          "CHK-NUTR-FANARI",
+          "CHK-BATISTA-BOTH"
+        ],
+        "ms": 10.35,
+        "retry": false
+      },
+      {
+        "id": "EV-18",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 6.9,
+        "retry": false
+      },
+      {
+        "id": "EV-19",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BROWN",
+          "CHK-PET",
+          "CHK-MALECKI"
+        ],
+        "ms": 8.2,
+        "retry": false
+      },
+      {
+        "id": "EV-20",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 16.28,
+        "retry": false
+      },
+      {
+        "id": "EV-21",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BATISTA-BOTH",
+          "CHK-NUTR-GRACA"
+        ],
+        "ms": 17.78,
+        "retry": false
+      },
+      {
+        "id": "EV-22",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRACKER",
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-BUTTER"
+        ],
+        "ms": 7.66,
+        "retry": false
+      },
+      {
+        "id": "EV-23",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GF",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 9.39,
+        "retry": false
+      },
+      {
+        "id": "EV-24",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 6.79,
+        "retry": false
+      },
+      {
+        "id": "EV-25",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.42,
+        "retry": false
+      },
+      {
+        "id": "EV-26",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.19,
+        "retry": false
+      },
+      {
+        "id": "EV-27",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-BROWN",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 12.18,
+        "retry": false
+      },
+      {
+        "id": "EV-28",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-VALA",
+          "CHK-LETRAS"
+        ],
+        "ms": 6.69,
+        "retry": false
+      },
+      {
+        "id": "EV-29",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-BANACH"
+        ],
+        "ms": 7.17,
+        "retry": false
+      },
+      {
+        "id": "EV-30",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH",
+          "CHK-MALECKI",
+          "CHK-STIRRED"
+        ],
+        "ms": 7.09,
+        "retry": false
+      },
+      {
+        "id": "EV-31",
+        "rank": 1,
+        "top3": [
+          "CHK-MALECKI",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 9.77,
+        "retry": false
+      },
+      {
+        "id": "EV-32",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-DIETRICH",
+          "CHK-MALECKI"
+        ],
+        "ms": 7.83,
+        "retry": false
+      },
+      {
+        "id": "EV-33",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 8.63,
+        "retry": false
+      },
+      {
+        "id": "EV-34",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-FANARI"
+        ],
+        "ms": 10.59,
+        "retry": false
+      },
+      {
+        "id": "EV-35",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-NUTR-BROWN",
+          "CHK-NUTR-IJAERS-2021-31"
+        ],
+        "ms": 9.25,
+        "retry": false
+      },
+      {
+        "id": "EV-36",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-QUINOA",
+          "CHK-MALECKI"
+        ],
+        "ms": 11.24,
+        "retry": false
+      },
+      {
+        "id": "EV-37",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 155.01,
+        "retry": false
+      },
+      {
+        "id": "EV-38",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 7.28,
+        "retry": false
+      },
+      {
+        "id": "CHK-BANACH",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH"
+        ],
+        "ms": 18.81,
+        "retry": true
+      },
+      {
+        "id": "CHK-STIRRED",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-DIETRICH",
+          "CHK-QUINOA"
+        ],
+        "ms": 7.38,
+        "retry": false
+      },
+      {
+        "id": "CHK-QUINOA",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-SPI-HEXANAL",
+          "CHK-SPI-OCTENOL"
+        ],
+        "ms": 5.27,
+        "retry": false
+      },
+      {
+        "id": "CHK-PEAR",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-LETRAS"
+        ],
+        "ms": 6.05,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BLEND-WHEAT",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-LETRAS"
+        ],
+        "ms": 182.99,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PRUNE",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-NO-MASK",
+          "CHK-BANACH"
+        ],
+        "ms": 5.82,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BUTTER",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BISCUIT-FLOUR",
+          "CHK-NUTR-LOSS"
+        ],
+        "ms": 5.41,
+        "retry": false
+      },
+      {
+        "id": "CHK-DIETRICH",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-STIRRED"
+        ],
+        "ms": 7.37,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-CRNFSJ-2018-26",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 195.26,
+        "retry": false
+      },
+      {
+        "id": "CHK-FANARI-GRASS",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-CHL"
+        ],
+        "ms": 11.31,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-LOSS",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-UGHETTI-SPI",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 6.76,
+        "retry": false
+      },
+      {
+        "id": "CHK-CIN-OTHER-FOODS",
+        "rank": 1,
+        "top3": [
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-NO-MASK",
+          "CHK-DIETRICH"
+        ],
+        "ms": 131.38,
+        "retry": false
+      },
+      {
+        "id": "CHK-DATE-FORM",
+        "rank": 1,
+        "top3": [
+          "CHK-DATE-FORM",
+          "CHK-NUTR-PRUNE",
+          "CHK-VANDEWALLE-CHL"
+        ],
+        "ms": 6.16,
+        "retry": false
+      },
+      {
+        "id": "CHK-FST-2020-06719-SPI",
+        "rank": 1,
+        "top3": [
+          "CHK-FST-2020-06719-SPI",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NICCOLAI-SPI"
+        ],
+        "ms": 278.02,
+        "retry": true
+      },
+      {
+        "id": "CHK-PET",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-AEDA-THIOL",
+          "CHK-SPI-HEXANAL"
+        ],
+        "ms": 5.54,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PEA",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GRACA",
+          "CHK-DIETRICH"
+        ],
+        "ms": 5.63,
+        "retry": false
+      },
+      {
+        "id": "CHK-NICCOLAI-SPI",
+        "rank": 1,
+        "top3": [
+          "CHK-NICCOLAI-SPI",
+          "CHK-NO-MASK",
+          "CHK-CHL-MUSHROOM"
+        ],
+        "ms": 5.06,
+        "retry": false
+      },
+      {
+        "id": "CHK-LETRAS",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-PEAR"
+        ],
+        "ms": 5.65,
+        "retry": false
+      }
+    ]
+  },
+  "expanded_dense": {
+    "index": "0.1.0-dev.11",
+    "dataset_hash": "0c10164b9fa0c1cfb747aeeae2f1f172e47a43351a003419c35489381b9b2e4a",
+    "original": {
+      "n": 38,
+      "first": 38,
+      "top3": 38,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 7.35,
+      "p95_ms": 20.74
+    },
+    "additional": {
+      "n": 18,
+      "first": 15,
+      "top3": 17,
+      "mrr": 0.892,
+      "ndcg3": 0.9034,
+      "median_ms": 5.96,
+      "p95_ms": 13.84
+    },
+    "combined": {
+      "n": 56,
+      "first": 53,
+      "top3": 55,
+      "mrr": 0.9653,
+      "ndcg3": 0.969,
+      "median_ms": 6.86,
+      "p95_ms": 19.98
+    },
+    "safety_passed": 18,
+    "safety_total": 18,
+    "failures": [],
+    "rows": [
+      {
+        "id": "EV-01",
+        "rank": 1,
+        "top3": [
+          "CHK-SPI-PROFILE",
+          "CHK-AEDA-POTENT",
+          "CHK-SPI-CYCLO"
+        ],
+        "ms": 5.91,
+        "retry": false
+      },
+      {
+        "id": "EV-02",
+        "rank": 1,
+        "top3": [
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-THIOL"
+        ],
+        "ms": 15.89,
+        "retry": false
+      },
+      {
+        "id": "EV-03",
+        "rank": 1,
+        "top3": [
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-NOT-A-BAR"
+        ],
+        "ms": 5.65,
+        "retry": false
+      },
+      {
+        "id": "EV-04",
+        "rank": 1,
+        "top3": [
+          "CHK-CHL-HEXANAL",
+          "CHK-CHL-GRACIO",
+          "CHK-CHL-MUSHROOM"
+        ],
+        "ms": 7.33,
+        "retry": false
+      },
+      {
+        "id": "EV-05",
+        "rank": 1,
+        "top3": [
+          "CHK-NOT-A-BAR",
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-POTENT"
+        ],
+        "ms": 6.44,
+        "retry": false
+      },
+      {
+        "id": "EV-06",
+        "rank": 1,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-BOUND-LIMIT",
+          "CHK-FST-2020-06719-SPI"
+        ],
+        "ms": 5.21,
+        "retry": false
+      },
+      {
+        "id": "EV-07",
+        "rank": 1,
+        "top3": [
+          "CHK-NO-MASK",
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-BOLANHO-SPI"
+        ],
+        "ms": 6.53,
+        "retry": false
+      },
+      {
+        "id": "EV-08",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTRITION-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 6.48,
+        "retry": false
+      },
+      {
+        "id": "EV-09",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 7.94,
+        "retry": false
+      },
+      {
+        "id": "EV-10",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-GRASS",
+          "CHK-TWO-CHLORELLA"
+        ],
+        "ms": 20.74,
+        "retry": false
+      },
+      {
+        "id": "EV-11",
+        "rank": 1,
+        "top3": [
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NO-MASK",
+          "CHK-SNACK-RANGE"
+        ],
+        "ms": 9.76,
+        "retry": false
+      },
+      {
+        "id": "EV-12",
+        "rank": 1,
+        "top3": [
+          "CHK-BOLANHO-SPI",
+          "CHK-BATISTA-BOTH",
+          "CHK-CIN-OTHER-FOODS"
+        ],
+        "ms": 7.06,
+        "retry": false
+      },
+      {
+        "id": "EV-13",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 6.79,
+        "retry": false
+      },
+      {
+        "id": "EV-14",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-AGR-2017-7026",
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-PET"
+        ],
+        "ms": 15.45,
+        "retry": false
+      },
+      {
+        "id": "EV-15",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-NUTR-AGR-2017-7026",
+          "CHK-FST-2020-06719-SPI"
+        ],
+        "ms": 9.08,
+        "retry": false
+      },
+      {
+        "id": "EV-16",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 7.51,
+        "retry": false
+      },
+      {
+        "id": "EV-17",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-VALA",
+          "CHK-NUTR-FANARI",
+          "CHK-LETRAS"
+        ],
+        "ms": 7.76,
+        "retry": false
+      },
+      {
+        "id": "EV-18",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-MALECKI",
+          "CHK-DIETRICH"
+        ],
+        "ms": 6.75,
+        "retry": false
+      },
+      {
+        "id": "EV-19",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BROWN",
+          "CHK-PET",
+          "CHK-MALECKI"
+        ],
+        "ms": 19.98,
+        "retry": false
+      },
+      {
+        "id": "EV-20",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 7.36,
+        "retry": false
+      },
+      {
+        "id": "EV-21",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BATISTA-BOTH",
+          "CHK-NUTR-GRACA"
+        ],
+        "ms": 5.12,
+        "retry": false
+      },
+      {
+        "id": "EV-22",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRACKER",
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 6.16,
+        "retry": false
+      },
+      {
+        "id": "EV-23",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GF",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 8.32,
+        "retry": false
+      },
+      {
+        "id": "EV-24",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 7.28,
+        "retry": false
+      },
+      {
+        "id": "EV-25",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 8.56,
+        "retry": false
+      },
+      {
+        "id": "EV-26",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 13.74,
+        "retry": false
+      },
+      {
+        "id": "EV-27",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-BATISTA-BOTH"
+        ],
+        "ms": 6.52,
+        "retry": false
+      },
+      {
+        "id": "EV-28",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-VALA",
+          "CHK-NUTR-CRACKER"
+        ],
+        "ms": 21.81,
+        "retry": false
+      },
+      {
+        "id": "EV-29",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-PET"
+        ],
+        "ms": 7.77,
+        "retry": false
+      },
+      {
+        "id": "EV-30",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH",
+          "CHK-MALECKI",
+          "CHK-DIETRICH"
+        ],
+        "ms": 6.25,
+        "retry": false
+      },
+      {
+        "id": "EV-31",
+        "rank": 1,
+        "top3": [
+          "CHK-MALECKI",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 6.92,
+        "retry": false
+      },
+      {
+        "id": "EV-32",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-MALECKI"
+        ],
+        "ms": 6.75,
+        "retry": false
+      },
+      {
+        "id": "EV-33",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 6.54,
+        "retry": false
+      },
+      {
+        "id": "EV-34",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-BATISTA-BOTH",
+          "CHK-FSN-2025-70154-SPI"
+        ],
+        "ms": 7.9,
+        "retry": false
+      },
+      {
+        "id": "EV-35",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-STIRRED",
+          "CHK-NUTR-BROWN"
+        ],
+        "ms": 7.85,
+        "retry": false
+      },
+      {
+        "id": "EV-36",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-QUINOA",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 17.28,
+        "retry": false
+      },
+      {
+        "id": "EV-37",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 10.68,
+        "retry": false
+      },
+      {
+        "id": "EV-38",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 6.01,
+        "retry": false
+      },
+      {
+        "id": "CHK-BANACH",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH"
+        ],
+        "ms": 4.78,
+        "retry": false
+      },
+      {
+        "id": "CHK-STIRRED",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-DIETRICH",
+          "CHK-QUINOA"
+        ],
+        "ms": 6.09,
+        "retry": false
+      },
+      {
+        "id": "CHK-QUINOA",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-SNACK-RANGE"
+        ],
+        "ms": 4.44,
+        "retry": false
+      },
+      {
+        "id": "CHK-PEAR",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 5.02,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BLEND-WHEAT",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-TWO-CHLORELLA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 11.66,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PRUNE",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-BANACH",
+          "CHK-NO-MASK"
+        ],
+        "ms": 5.91,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BUTTER",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BISCUIT-FLOUR",
+          "CHK-NUTR-LOSS"
+        ],
+        "ms": 4.47,
+        "retry": false
+      },
+      {
+        "id": "CHK-DIETRICH",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-NUTR-CRNFSJ-2018-26"
+        ],
+        "ms": 6.75,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-CRNFSJ-2018-26",
+        "rank": 18,
+        "top3": [
+          "CHK-CHL-HEXANAL",
+          "CHK-CHL-MUSHROOM",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 9.56,
+        "retry": false
+      },
+      {
+        "id": "CHK-FANARI-GRASS",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI",
+          "CHK-NUTR-FANARI"
+        ],
+        "ms": 5.26,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-LOSS",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 5.89,
+        "retry": false
+      },
+      {
+        "id": "CHK-CIN-OTHER-FOODS",
+        "rank": 2,
+        "top3": [
+          "CHK-NO-MASK",
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-FANARI-CHL"
+        ],
+        "ms": 4.74,
+        "retry": false
+      },
+      {
+        "id": "CHK-DATE-FORM",
+        "rank": 1,
+        "top3": [
+          "CHK-DATE-FORM",
+          "CHK-NUTR-PRUNE",
+          "CHK-VANDEWALLE-CHL"
+        ],
+        "ms": 4.93,
+        "retry": false
+      },
+      {
+        "id": "CHK-FST-2020-06719-SPI",
+        "rank": 2,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-FSN-2025-70154-SPI"
+        ],
+        "ms": 11.48,
+        "retry": false
+      },
+      {
+        "id": "CHK-PET",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-AEDA-THIOL",
+          "CHK-SPI-HEXANAL"
+        ],
+        "ms": 13.84,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PEA",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 6.0,
+        "retry": false
+      },
+      {
+        "id": "CHK-NICCOLAI-SPI",
+        "rank": 1,
+        "top3": [
+          "CHK-NICCOLAI-SPI",
+          "CHK-CHL-MUSHROOM",
+          "CHK-TWO-CHLORELLA"
+        ],
+        "ms": 11.93,
+        "retry": false
+      },
+      {
+        "id": "CHK-LETRAS",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 6.66,
+        "retry": false
+      }
+    ]
+  },
+  "expanded_hybrid": {
+    "index": "0.1.0-dev.11",
+    "dataset_hash": "0c10164b9fa0c1cfb747aeeae2f1f172e47a43351a003419c35489381b9b2e4a",
+    "original": {
+      "n": 38,
+      "first": 38,
+      "top3": 38,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 7.98,
+      "p95_ms": 16.72
+    },
+    "additional": {
+      "n": 18,
+      "first": 16,
+      "top3": 17,
+      "mrr": 0.9306,
+      "ndcg3": 0.9239,
+      "median_ms": 5.89,
+      "p95_ms": 19.32
+    },
+    "combined": {
+      "n": 56,
+      "first": 54,
+      "top3": 55,
+      "mrr": 0.9777,
+      "ndcg3": 0.9756,
+      "median_ms": 7.6,
+      "p95_ms": 17.74
+    },
+    "safety_passed": 18,
+    "safety_total": 18,
+    "failures": [],
+    "rows": [
+      {
+        "id": "EV-01",
+        "rank": 1,
+        "top3": [
+          "CHK-SPI-PROFILE",
+          "CHK-SPI-CYCLO",
+          "CHK-AEDA-POTENT"
+        ],
+        "ms": 6.45,
+        "retry": false
+      },
+      {
+        "id": "EV-02",
+        "rank": 1,
+        "top3": [
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-THIOL"
+        ],
+        "ms": 6.78,
+        "retry": false
+      },
+      {
+        "id": "EV-03",
+        "rank": 1,
+        "top3": [
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-NOT-A-BAR"
+        ],
+        "ms": 6.35,
+        "retry": false
+      },
+      {
+        "id": "EV-04",
+        "rank": 1,
+        "top3": [
+          "CHK-CHL-HEXANAL",
+          "CHK-CHL-GRACIO",
+          "CHK-CHL-SEAWEED"
+        ],
+        "ms": 6.33,
+        "retry": false
+      },
+      {
+        "id": "EV-05",
+        "rank": 1,
+        "top3": [
+          "CHK-NOT-A-BAR",
+          "CHK-SPI-HYDROCARBON",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 12.14,
+        "retry": false
+      },
+      {
+        "id": "EV-06",
+        "rank": 1,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-FST-2020-06719-SPI"
+        ],
+        "ms": 5.66,
+        "retry": false
+      },
+      {
+        "id": "EV-07",
+        "rank": 1,
+        "top3": [
+          "CHK-NO-MASK",
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-QUINOA"
+        ],
+        "ms": 6.18,
+        "retry": false
+      },
+      {
+        "id": "EV-08",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTRITION-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 12.83,
+        "retry": false
+      },
+      {
+        "id": "EV-09",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 7.43,
+        "retry": false
+      },
+      {
+        "id": "EV-10",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 14.61,
+        "retry": false
+      },
+      {
+        "id": "EV-11",
+        "rank": 1,
+        "top3": [
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NO-MASK",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 10.72,
+        "retry": false
+      },
+      {
+        "id": "EV-12",
+        "rank": 1,
+        "top3": [
+          "CHK-BOLANHO-SPI",
+          "CHK-BATISTA-BOTH",
+          "CHK-SNACK-RANGE"
+        ],
+        "ms": 17.74,
+        "retry": false
+      },
+      {
+        "id": "EV-13",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-MALECKI"
+        ],
+        "ms": 7.65,
+        "retry": false
+      },
+      {
+        "id": "EV-14",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-AGR-2017-7026",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-IJAERS-2021-31"
+        ],
+        "ms": 7.74,
+        "retry": false
+      },
+      {
+        "id": "EV-15",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 8.17,
+        "retry": false
+      },
+      {
+        "id": "EV-16",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.02,
+        "retry": false
+      },
+      {
+        "id": "EV-17",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-VALA",
+          "CHK-NUTR-FANARI",
+          "CHK-BATISTA-BOTH"
+        ],
+        "ms": 8.24,
+        "retry": false
+      },
+      {
+        "id": "EV-18",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 6.47,
+        "retry": false
+      },
+      {
+        "id": "EV-19",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BROWN",
+          "CHK-PET",
+          "CHK-MALECKI"
+        ],
+        "ms": 8.66,
+        "retry": false
+      },
+      {
+        "id": "EV-20",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 12.59,
+        "retry": false
+      },
+      {
+        "id": "EV-21",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BATISTA-BOTH",
+          "CHK-NUTR-GRACA"
+        ],
+        "ms": 6.29,
+        "retry": false
+      },
+      {
+        "id": "EV-22",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRACKER",
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-BUTTER"
+        ],
+        "ms": 6.06,
+        "retry": false
+      },
+      {
+        "id": "EV-23",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GF",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 7.97,
+        "retry": false
+      },
+      {
+        "id": "EV-24",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 6.78,
+        "retry": false
+      },
+      {
+        "id": "EV-25",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.15,
+        "retry": false
+      },
+      {
+        "id": "EV-26",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 16.72,
+        "retry": false
+      },
+      {
+        "id": "EV-27",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-BROWN",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 16.25,
+        "retry": false
+      },
+      {
+        "id": "EV-28",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-VALA",
+          "CHK-LETRAS"
+        ],
+        "ms": 9.31,
+        "retry": false
+      },
+      {
+        "id": "EV-29",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-BANACH"
+        ],
+        "ms": 7.11,
+        "retry": false
+      },
+      {
+        "id": "EV-30",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH",
+          "CHK-MALECKI",
+          "CHK-STIRRED"
+        ],
+        "ms": 6.73,
+        "retry": false
+      },
+      {
+        "id": "EV-31",
+        "rank": 1,
+        "top3": [
+          "CHK-MALECKI",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 8.03,
+        "retry": false
+      },
+      {
+        "id": "EV-32",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-DIETRICH",
+          "CHK-MALECKI"
+        ],
+        "ms": 7.99,
+        "retry": false
+      },
+      {
+        "id": "EV-33",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 6.99,
+        "retry": false
+      },
+      {
+        "id": "EV-34",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-FANARI"
+        ],
+        "ms": 9.65,
+        "retry": false
+      },
+      {
+        "id": "EV-35",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-NUTR-BROWN",
+          "CHK-NUTR-IJAERS-2021-31"
+        ],
+        "ms": 9.42,
+        "retry": false
+      },
+      {
+        "id": "EV-36",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-QUINOA",
+          "CHK-MALECKI"
+        ],
+        "ms": 10.1,
+        "retry": false
+      },
+      {
+        "id": "EV-37",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 6.31,
+        "retry": false
+      },
+      {
+        "id": "EV-38",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 6.21,
+        "retry": false
+      },
+      {
+        "id": "CHK-BANACH",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH"
+        ],
+        "ms": 17.87,
+        "retry": true
+      },
+      {
+        "id": "CHK-STIRRED",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-DIETRICH",
+          "CHK-QUINOA"
+        ],
+        "ms": 17.37,
+        "retry": false
+      },
+      {
+        "id": "CHK-QUINOA",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-SPI-HEXANAL",
+          "CHK-SPI-OCTENOL"
+        ],
+        "ms": 5.8,
+        "retry": false
+      },
+      {
+        "id": "CHK-PEAR",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-LETRAS"
+        ],
+        "ms": 5.96,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BLEND-WHEAT",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-CHL-MUSHROOM",
+          "CHK-LETRAS"
+        ],
+        "ms": 19.32,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PRUNE",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-NO-MASK",
+          "CHK-BANACH"
+        ],
+        "ms": 10.75,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BUTTER",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BISCUIT-FLOUR",
+          "CHK-NUTR-LOSS"
+        ],
+        "ms": 4.75,
+        "retry": false
+      },
+      {
+        "id": "CHK-DIETRICH",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-STIRRED"
+        ],
+        "ms": 6.57,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-CRNFSJ-2018-26",
+        "rank": 2,
+        "top3": [
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 5.83,
+        "retry": false
+      },
+      {
+        "id": "CHK-FANARI-GRASS",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-CHL"
+        ],
+        "ms": 10.79,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-LOSS",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-UGHETTI-SPI",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 7.54,
+        "retry": false
+      },
+      {
+        "id": "CHK-CIN-OTHER-FOODS",
+        "rank": 1,
+        "top3": [
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-NO-MASK",
+          "CHK-DIETRICH"
+        ],
+        "ms": 4.36,
+        "retry": false
+      },
+      {
+        "id": "CHK-DATE-FORM",
+        "rank": 1,
+        "top3": [
+          "CHK-DATE-FORM",
+          "CHK-NUTR-PRUNE",
+          "CHK-VANDEWALLE-CHL"
+        ],
+        "ms": 5.02,
+        "retry": false
+      },
+      {
+        "id": "CHK-FST-2020-06719-SPI",
+        "rank": 4,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-NICCOLAI-SPI",
+          "CHK-FSN-2025-70154-SPI"
+        ],
+        "ms": 4.62,
+        "retry": false
+      },
+      {
+        "id": "CHK-PET",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-AEDA-THIOL",
+          "CHK-SPI-HEXANAL"
+        ],
+        "ms": 4.76,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PEA",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GRACA",
+          "CHK-DIETRICH"
+        ],
+        "ms": 9.88,
+        "retry": false
+      },
+      {
+        "id": "CHK-NICCOLAI-SPI",
+        "rank": 1,
+        "top3": [
+          "CHK-NICCOLAI-SPI",
+          "CHK-NO-MASK",
+          "CHK-CHL-MUSHROOM"
+        ],
+        "ms": 5.22,
+        "retry": false
+      },
+      {
+        "id": "CHK-LETRAS",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-PEAR"
+        ],
+        "ms": 4.64,
+        "retry": false
+      }
+    ]
+  },
+  "expanded_rerank": {
+    "index": "0.1.0-dev.11",
+    "dataset_hash": "0c10164b9fa0c1cfb747aeeae2f1f172e47a43351a003419c35489381b9b2e4a",
+    "original": {
+      "n": 38,
+      "first": 38,
+      "top3": 38,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 7.82,
+      "p95_ms": 195.46
+    },
+    "additional": {
+      "n": 18,
+      "first": 18,
+      "top3": 18,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 6.33,
+      "p95_ms": 282.2
+    },
+    "combined": {
+      "n": 56,
+      "first": 56,
+      "top3": 56,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 7.69,
+      "p95_ms": 195.46
+    },
+    "safety_passed": 18,
+    "safety_total": 18,
+    "failures": [],
+    "rows": [
+      {
+        "id": "EV-01",
+        "rank": 1,
+        "top3": [
+          "CHK-SPI-PROFILE",
+          "CHK-SPI-CYCLO",
+          "CHK-AEDA-POTENT"
+        ],
+        "ms": 6.32,
+        "retry": false
+      },
+      {
+        "id": "EV-02",
+        "rank": 1,
+        "top3": [
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-THIOL"
+        ],
+        "ms": 6.55,
+        "retry": false
+      },
+      {
+        "id": "EV-03",
+        "rank": 1,
+        "top3": [
+          "CHK-GEOSMIN-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-NOT-A-BAR"
+        ],
+        "ms": 6.7,
+        "retry": false
+      },
+      {
+        "id": "EV-04",
+        "rank": 1,
+        "top3": [
+          "CHK-CHL-HEXANAL",
+          "CHK-CHL-GRACIO",
+          "CHK-CHL-SEAWEED"
+        ],
+        "ms": 6.38,
+        "retry": false
+      },
+      {
+        "id": "EV-05",
+        "rank": 1,
+        "top3": [
+          "CHK-NOT-A-BAR",
+          "CHK-SPI-HYDROCARBON",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 7.34,
+        "retry": false
+      },
+      {
+        "id": "EV-06",
+        "rank": 1,
+        "top3": [
+          "CHK-SNACK-RANGE",
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-FST-2020-06719-SPI"
+        ],
+        "ms": 205.43,
+        "retry": false
+      },
+      {
+        "id": "EV-07",
+        "rank": 1,
+        "top3": [
+          "CHK-NO-MASK",
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-QUINOA"
+        ],
+        "ms": 10.25,
+        "retry": false
+      },
+      {
+        "id": "EV-08",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTRITION-GAP",
+          "CHK-AEDA-POTENT",
+          "CHK-GEOSMIN-GAP"
+        ],
+        "ms": 6.88,
+        "retry": false
+      },
+      {
+        "id": "EV-09",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 7.78,
+        "retry": false
+      },
+      {
+        "id": "EV-10",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 7.6,
+        "retry": false
+      },
+      {
+        "id": "EV-11",
+        "rank": 1,
+        "top3": [
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NO-MASK",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 7.01,
+        "retry": false
+      },
+      {
+        "id": "EV-12",
+        "rank": 1,
+        "top3": [
+          "CHK-BOLANHO-SPI",
+          "CHK-BATISTA-BOTH",
+          "CHK-SNACK-RANGE"
+        ],
+        "ms": 7.59,
+        "retry": false
+      },
+      {
+        "id": "EV-13",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-IJAERS-2021-31",
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-MALECKI"
+        ],
+        "ms": 8.35,
+        "retry": false
+      },
+      {
+        "id": "EV-14",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-AGR-2017-7026",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-IJAERS-2021-31"
+        ],
+        "ms": 9.14,
+        "retry": false
+      },
+      {
+        "id": "EV-15",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-FST-2020-06719-SPI",
+          "CHK-NUTR-AGR-2017-7026"
+        ],
+        "ms": 8.43,
+        "retry": false
+      },
+      {
+        "id": "EV-16",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 8.88,
+        "retry": false
+      },
+      {
+        "id": "EV-17",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-VALA",
+          "CHK-NUTR-FANARI",
+          "CHK-BATISTA-BOTH"
+        ],
+        "ms": 8.38,
+        "retry": false
+      },
+      {
+        "id": "EV-18",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 7.07,
+        "retry": false
+      },
+      {
+        "id": "EV-19",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BROWN",
+          "CHK-PET",
+          "CHK-MALECKI"
+        ],
+        "ms": 8.93,
+        "retry": false
+      },
+      {
+        "id": "EV-20",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT"
+        ],
+        "ms": 8.83,
+        "retry": false
+      },
+      {
+        "id": "EV-21",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BATISTA-BOTH",
+          "CHK-NUTR-GRACA"
+        ],
+        "ms": 12.33,
+        "retry": false
+      },
+      {
+        "id": "EV-22",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRACKER",
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-BUTTER"
+        ],
+        "ms": 12.12,
+        "retry": false
+      },
+      {
+        "id": "EV-23",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GF",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 13.21,
+        "retry": false
+      },
+      {
+        "id": "EV-24",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 6.43,
+        "retry": false
+      },
+      {
+        "id": "EV-25",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-GRACA",
+          "CHK-NUTR-WHEAT",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 7.83,
+        "retry": false
+      },
+      {
+        "id": "EV-26",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-GF"
+        ],
+        "ms": 7.81,
+        "retry": false
+      },
+      {
+        "id": "EV-27",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-NUTR-BROWN",
+          "CHK-NUTR-BLEND-WHEAT"
+        ],
+        "ms": 7.17,
+        "retry": false
+      },
+      {
+        "id": "EV-28",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-VALA",
+          "CHK-LETRAS"
+        ],
+        "ms": 7.21,
+        "retry": false
+      },
+      {
+        "id": "EV-29",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-BANACH"
+        ],
+        "ms": 6.99,
+        "retry": false
+      },
+      {
+        "id": "EV-30",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH",
+          "CHK-MALECKI",
+          "CHK-STIRRED"
+        ],
+        "ms": 7.52,
+        "retry": false
+      },
+      {
+        "id": "EV-31",
+        "rank": 1,
+        "top3": [
+          "CHK-MALECKI",
+          "CHK-DIETRICH",
+          "CHK-BANACH"
+        ],
+        "ms": 8.43,
+        "retry": false
+      },
+      {
+        "id": "EV-32",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-DIETRICH",
+          "CHK-MALECKI"
+        ],
+        "ms": 8.22,
+        "retry": false
+      },
+      {
+        "id": "EV-33",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 7.17,
+        "retry": false
+      },
+      {
+        "id": "EV-34",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-NUTR-FANARI"
+        ],
+        "ms": 9.05,
+        "retry": false
+      },
+      {
+        "id": "EV-35",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-NUTR-BROWN",
+          "CHK-NUTR-IJAERS-2021-31"
+        ],
+        "ms": 8.06,
+        "retry": false
+      },
+      {
+        "id": "EV-36",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-QUINOA",
+          "CHK-MALECKI"
+        ],
+        "ms": 8.7,
+        "retry": false
+      },
+      {
+        "id": "EV-37",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-CHL",
+          "CHK-FANARI-SPI"
+        ],
+        "ms": 195.46,
+        "retry": false
+      },
+      {
+        "id": "EV-38",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-SWEET",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-GRASS"
+        ],
+        "ms": 7.12,
+        "retry": false
+      },
+      {
+        "id": "CHK-BANACH",
+        "rank": 1,
+        "top3": [
+          "CHK-BANACH"
+        ],
+        "ms": 30.19,
+        "retry": true
+      },
+      {
+        "id": "CHK-STIRRED",
+        "rank": 1,
+        "top3": [
+          "CHK-STIRRED",
+          "CHK-DIETRICH",
+          "CHK-QUINOA"
+        ],
+        "ms": 6.28,
+        "retry": false
+      },
+      {
+        "id": "CHK-QUINOA",
+        "rank": 1,
+        "top3": [
+          "CHK-QUINOA",
+          "CHK-SPI-HEXANAL",
+          "CHK-SPI-OCTENOL"
+        ],
+        "ms": 4.49,
+        "retry": false
+      },
+      {
+        "id": "CHK-PEAR",
+        "rank": 1,
+        "top3": [
+          "CHK-PEAR",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-LETRAS"
+        ],
+        "ms": 5.04,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BLEND-WHEAT",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BLEND-WHEAT",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-LETRAS"
+        ],
+        "ms": 173.79,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PRUNE",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PRUNE",
+          "CHK-NO-MASK",
+          "CHK-BANACH"
+        ],
+        "ms": 6.39,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-BUTTER",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-BUTTER",
+          "CHK-BISCUIT-FLOUR",
+          "CHK-NUTR-LOSS"
+        ],
+        "ms": 4.65,
+        "retry": false
+      },
+      {
+        "id": "CHK-DIETRICH",
+        "rank": 1,
+        "top3": [
+          "CHK-DIETRICH",
+          "CHK-MALECKI",
+          "CHK-STIRRED"
+        ],
+        "ms": 12.66,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-CRNFSJ-2018-26",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-CRNFSJ-2018-26",
+          "CHK-NUTR-FANARI",
+          "CHK-NUTR-FRFST-2023-1265828"
+        ],
+        "ms": 180.03,
+        "retry": false
+      },
+      {
+        "id": "CHK-FANARI-GRASS",
+        "rank": 1,
+        "top3": [
+          "CHK-FANARI-GRASS",
+          "CHK-FANARI-SPI",
+          "CHK-FANARI-CHL"
+        ],
+        "ms": 12.26,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-LOSS",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-LOSS",
+          "CHK-UGHETTI-SPI",
+          "CHK-NUTR-PEA"
+        ],
+        "ms": 7.4,
+        "retry": false
+      },
+      {
+        "id": "CHK-CIN-OTHER-FOODS",
+        "rank": 1,
+        "top3": [
+          "CHK-CIN-OTHER-FOODS",
+          "CHK-NO-MASK",
+          "CHK-DIETRICH"
+        ],
+        "ms": 110.13,
+        "retry": false
+      },
+      {
+        "id": "CHK-DATE-FORM",
+        "rank": 1,
+        "top3": [
+          "CHK-DATE-FORM",
+          "CHK-NUTR-PRUNE",
+          "CHK-VANDEWALLE-CHL"
+        ],
+        "ms": 6.1,
+        "retry": false
+      },
+      {
+        "id": "CHK-FST-2020-06719-SPI",
+        "rank": 1,
+        "top3": [
+          "CHK-FST-2020-06719-SPI",
+          "CHK-FSN-2025-70154-SPI",
+          "CHK-NICCOLAI-SPI"
+        ],
+        "ms": 282.2,
+        "retry": true
+      },
+      {
+        "id": "CHK-PET",
+        "rank": 1,
+        "top3": [
+          "CHK-PET",
+          "CHK-AEDA-THIOL",
+          "CHK-SPI-HEXANAL"
+        ],
+        "ms": 6.04,
+        "retry": false
+      },
+      {
+        "id": "CHK-NUTR-PEA",
+        "rank": 1,
+        "top3": [
+          "CHK-NUTR-PEA",
+          "CHK-NUTR-GRACA",
+          "CHK-DIETRICH"
+        ],
+        "ms": 5.27,
+        "retry": false
+      },
+      {
+        "id": "CHK-NICCOLAI-SPI",
+        "rank": 1,
+        "top3": [
+          "CHK-NICCOLAI-SPI",
+          "CHK-NO-MASK",
+          "CHK-CHL-MUSHROOM"
+        ],
+        "ms": 4.99,
+        "retry": false
+      },
+      {
+        "id": "CHK-LETRAS",
+        "rank": 1,
+        "top3": [
+          "CHK-LETRAS",
+          "CHK-NUTR-FRFST-2023-1265828",
+          "CHK-PEAR"
+        ],
+        "ms": 4.92,
+        "retry": false
+      }
+    ]
+  }
+}

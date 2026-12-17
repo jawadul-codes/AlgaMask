@@ -30,7 +30,9 @@ TOPICS = {
     "processing": {"CHK-NUTR-PRUNE", "CHK-NUTR-LOSS", "CHK-VANDEWALLE-CHL", "CHK-UGHETTI-SPI",
                    "CHK-NUTR-GRACA", "CHK-NUTR-CRNFSJ-2018-26", "CHK-NUTR-FANARI"},
     "flavour": {"CHK-CIN-OTHER-FOODS", "CHK-BOLANHO-SPI", "CHK-PEAR", "CHK-QUINOA",
-                "CHK-STIRRED", "CHK-FSN-2025-70154-SPI", "CHK-LETRAS", "CHK-BATISTA-BOTH"},
+                "CHK-STIRRED", "CHK-FSN-2025-70154-SPI", "CHK-LETRAS", "CHK-BATISTA-BOTH",
+                "CHK-NICCOLAI-SPI", "CHK-FST-2020-06719-SPI", "CHK-PASTA"},
+    "encapsulation": {"CHK-PEAR", "CHK-STIRRED", "CHK-QUINOA"},
     "masking_limit": {"CHK-NO-MASK"},
 }
 

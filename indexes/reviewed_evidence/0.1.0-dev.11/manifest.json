@@ -1,0 +1,23 @@
+{
+  "content_hash": "4def7350defe9f827b2cfc2427bc7c8560b1d2b73d287aa2962c9df817726645",
+  "count": 60,
+  "dataset_hash": "0c10164b9fa0c1cfb747aeeae2f1f172e47a43351a003419c35489381b9b2e4a",
+  "dataset_version": "0.1.0-rc.12",
+  "development_only": true,
+  "embedding": {
+    "device": "cpu",
+    "dimensions": 384,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "normalized": true,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "files": {
+    "documents.json": "209cefdefd93077ce23b50268d93edb0883a2449b9d6469f8e5669e96c0ac653",
+    "vectors.faiss": "c2b4dc5ab88156c5c2b4e6dedf8f2287b63d50fb9c06f49fec61740d17d9d380"
+  },
+  "format_version": 1,
+  "index_type": "IndexFlatIP",
+  "index_version": "0.1.0-dev.11",
+  "metric": "cosine",
+  "text_version": "claim-source-location-matrix-species-v2"
+}

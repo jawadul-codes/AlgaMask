@@ -1,11 +1,13 @@
 """Version-bound local vector retrieval. Candidate mode requires explicit opt-in."""
 import json
+import math
 import re
 import shutil
 import tempfile
 from pathlib import Path
 
 from .embeddings import EmbeddingProvider
+from .hybrid import BM25, fuse, scope_flags, reformulate
 
 import faiss
 import numpy as np
@@ -95,7 +97,8 @@ def build_index(dataset: Path, output: Path, version: str, provider: EmbeddingPr
 
 
 class EvidenceSearch:
-    def __init__(self, dataset: Path, index_path: Path, provider: EmbeddingProvider, *, development: bool = False, reranker=None):
+    def __init__(self, dataset: Path, index_path: Path, provider: EmbeddingProvider, *, development: bool = False,
+                 reranker=None, hybrid=False):
         release = verify(dataset, require_release=not development)
         manifest = json.loads((index_path / "manifest.json").read_text(encoding="utf-8"))
         if manifest["format_version"] != 1 or manifest["text_version"] != TEXT_VERSION or manifest["index_type"] != "IndexFlatIP" or manifest["metric"] != "cosine":
@@ -120,10 +123,32 @@ class EvidenceSearch:
             raise ValueError("Invalid normalized index vectors")
         self.documents, self.values, self.manifest, self.provider = docs, values, manifest, provider
         self.reranker = reranker
+        self.lexical = BM25(docs) if hybrid else None
         # Retain the exact verified dataset for downstream numerical work.
         self.snapshot = load_dataset(dataset / "reviewed")
 
     def search(self, request: SearchRequest) -> SearchResult:
+        original_scores = {}
+        result = self._search(request, original_scores)
+        if not self.lexical or result.missing_evidence or not result.hits:
+            return result
+        first = result.hits[0]
+        if first.score >= .35 and not first.scope_flags:
+            return result
+        rewrite = reformulate(request.query)
+        if not rewrite or len(rewrite) > 2000:
+            return result
+        # One retry, constrained to evidence that clears the original cosine floor.
+        retry = self._search(request.model_copy(update={"query": rewrite}), original_scores, original=request.query)
+        if retry.hits:
+            new = retry.hits[0]
+            if (len(new.scope_flags), -new.score) < (len(first.scope_flags), -first.score):
+                result = retry
+                result.retry_accepted = True
+        result.retry_query = rewrite
+        return result
+
+    def _search(self, request, original_scores, original=None):
         eligible = [i for i, d in enumerate(self.documents)
                     if (request.chunk_tag is None or d["chunk_tag"] == request.chunk_tag)
                     and (request.nutrition_comparison is None
@@ -133,6 +158,9 @@ class EvidenceSearch:
                     and (request.matrix is None or d["matrix"].casefold() == request.matrix.casefold())
                     and (not request.source_ids or d["source_id"] in request.source_ids)]
         hits = []
+        strategy = "hybrid" if self.lexical else "dense"
+        target = request.target_species
+        limitations = []
         if eligible:
             # Filter before ranking: exact cosine search over only eligible rows.
             subset = faiss.IndexFlatIP(self.values.shape[1])
@@ -145,27 +173,60 @@ class EvidenceSearch:
             ranked = sorted(((score, i) for i, score in best.items()),
                             key=lambda pair: (-float(pair[0]), self.documents[eligible[pair[1]]]["chunk_id"]))
             ranked = [(score, i) for score, i in ranked if float(score) >= request.min_score]
+            lexical, fusion = {}, {}
+            candidates = ranked
+            if self.lexical:
+                if original:
+                    ranked = [(s, i) for s, i in ranked if i in original_scores]
+                else:
+                    original_scores.update((i, s) for s, i in ranked)
+                lexical = self.lexical.scores(request.query, eligible)
+                dense = ranked
+                ranked, fusion = fuse(ranked, lexical)
+                # Resolve disagreements between the two signals without cross-encoding
+                # the entire library. Keep both the semantic and lexical leaders.
+                sparse = sorted(dense, key=lambda pair: -lexical[pair[1]])
+                candidates = []
+                if dense and dense[0] != sparse[0]:
+                    candidates = list(dict.fromkeys(ranked[:3] + dense[:1] + sparse[:1]))
             rerank_scores = {}
-            if ranked and self.reranker:
-                passages = [self.documents[eligible[i]]["text"] for _, i in ranked]
-                values = self.reranker.score(request.query, passages)
-                if len(values) != len(ranked) or not np.isfinite(values).all():
+            if candidates and self.reranker:
+                passages = [self.documents[eligible[i]]["text"] for _, i in candidates]
+                values = self.reranker.score(original or request.query, passages)
+                if len(values) != len(candidates) or not np.isfinite(values).all():
                     raise ValueError("Invalid reranker scores")
-                rerank_scores = {int(i): float(value) for (_, i), value in zip(ranked, values)}
-                ranked.sort(key=lambda pair: (-rerank_scores[int(pair[1])], -float(pair[0]), self.documents[eligible[pair[1]]]["chunk_id"]))
+                rerank_scores = {int(i): float(value) for (_, i), value in zip(candidates, values)}
+                ranked.sort(key=lambda pair: -rerank_scores.get(pair[1], -math.inf))
+                strategy += "+cross-encoder"
+            if self.lexical:
+                # Papers with parallel arms do not establish a joint treatment.
+                if not target and re.search(r"\bboth (algae|powders)\b", request.query, re.I) and re.search(
+                        r"\b(together|equal|mixed|combined|mixture|blend)\b", request.query, re.I):
+                    target = "blend"
+
+                def penalty(pair):
+                    doc = self.documents[eligible[pair[1]]]
+                    return len(scope_flags(doc, target, request.target_matrix))
+
+                if target or request.target_matrix:
+                    ranked.sort(key=penalty)
             for score, i in ranked:
-                if float(score) < request.min_score:
-                    continue
+                if original:
+                    score = original_scores[i]
                 data = {k: v for k, v in self.documents[eligible[i]].items() if k != "text"}
-                hits.append(EvidenceHit(**data, score=float(np.clip(score, -1, 1)), rerank_score=rerank_scores.get(int(i))))
+                flags = scope_flags(data, target, request.target_matrix)
+                hits.append(EvidenceHit(**data, scope_flags=flags, bm25_score=lexical.get(i),
+                                        fusion_score=fusion.get(i), score=float(np.clip(score, -1, 1)),
+                                        rerank_score=rerank_scores.get(int(i))))
                 if len(hits) == request.top_k:
                     break
         missing = missing_measurement(request.query)
-        limitations = []
+        if any(h.scope_flags for h in hits):
+            limitations.append("Species or food matrix differs or is unspecified. Treat flagged notes as indirect context.")
         if re.search(r"\bmask\w*|\b(hide|reduce|suppress)\w*.*(taste|flavou?r|odou?r|off.note)", request.query, re.I):
             limitations.append("No matched AlgaMask trial establishes flavour masking. "
                                "Liking and ingredient odour cannot establish off-note reduction.")
-        return SearchResult(status="evidence_found" if hits and not missing else "insufficient_evidence",
+        return SearchResult(strategy=strategy, status="evidence_found" if hits and not missing else "insufficient_evidence",
                             hits=[] if missing else hits, missing_evidence=missing, limitations=limitations,
                             related_hits=hits if missing else [],
                             dataset_version=self.manifest["dataset_version"], dataset_hash=self.manifest["dataset_hash"],

@@ -1,5 +1,7 @@
 # Local evidence retrieval — Step 3
 
+Historical notes follow. For current setup, scoring, and results see [Hybrid retrieval](HYBRID_RETRIEVAL.md).
+
 Implemented on 2026-10-22; updated 2026-10-25. Active development index:
 `indexes/reviewed_evidence/0.1.0-dev.4`, paired with candidate rc.5.
 

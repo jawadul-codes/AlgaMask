@@ -56,6 +56,9 @@ def _run_workflow(request: RunRequest, search=None, generation_provider=None, se
             )
             limitations.append("45 g is ingredient input mass, not measured finished serving mass. Per-serving nutrition here means per 45 g input before processing; yield is unknown.")
             limitations.append("B0/A0/A1 retain cocoa and dates. A1 versus A0 substitutes cinnamon for oats; it cannot isolate a pure cinnamon mechanism. Not approved for physical testing.")
+        indirect = [h["chunk_id"] for h in evidence if h.get("scope_flags")]
+        if indirect:
+            limitations.append("Indirect species or food matrix context only: " + ", ".join(indirect) + ".")
         complete = retrieve.has_required_evidence(searches)
         record("Retrieval", "EVIDENCE_RETRIEVED" if complete else "INSUFFICIENT_EVIDENCE",
                "Searched diagnosis and intervention evidence with source provenance.",

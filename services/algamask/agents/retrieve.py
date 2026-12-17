@@ -17,7 +17,8 @@ def run(request, search=None):
     dose = request.inclusion_pct / len(species)
 
     def lookup(text, *, required=False, **filters):
-        query = SearchRequest(query=text, **filters)
+        query = SearchRequest(query=text, target_matrix="protein bar",
+                              target_species=filters.get("species", request.algae.value), **filters)
         response = search.search(query)
         results.append({"request": query.model_dump(), "result": response.model_dump(), "required": required})
         return response.hits
@@ -66,7 +67,7 @@ def run(request, search=None):
                     topic="bar_texture", species=name, chunk_tag="intervention"))
 
     flavour = {"cocoa-spice": "cinnamon powder", "vanilla": "vanilla and chocolate chips",
-               "citrus": "fruit aroma and taste in fruit snacks"}[request.flavour]
+               "citrus": "lemon and basil, fruit aroma and taste in fruit snacks"}[request.flavour]
     pairings = lookup(f"What sensory effects were measured with {flavour} and {request.algae.value}?",
                       topic="flavour", chunk_tag="intervention", nutrition_comparison=False,
                       species=species[0] if len(species) == 1 else None)

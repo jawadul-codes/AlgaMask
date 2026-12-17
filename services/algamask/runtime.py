@@ -15,8 +15,9 @@ class Settings(BaseModel):
     model_config = ConfigDict(frozen=True)
     mode: Literal["mock", "development", "production"] = "mock"
     embedding_backend: Literal["torch", "onnx"] = "torch"
-    dataset_path: Path = ROOT / "data/candidates/0.1.0-rc.11"
-    index_path: Path = ROOT / "indexes/reviewed_evidence/0.1.0-dev.10"
+    retrieval_policy: Literal["dense", "hybrid", "auto", "rerank"] = "auto"
+    dataset_path: Path = ROOT / "data/candidates/0.1.0-rc.12"
+    index_path: Path = ROOT / "indexes/reviewed_evidence/0.1.0-dev.11"
     generation_provider: Literal["extractive", "ollama"] = "extractive"
     generation_model: str = "llama3.2:latest"
     ollama_url: str = "http://127.0.0.1:11434"
@@ -25,6 +26,7 @@ class Settings(BaseModel):
     def from_env(cls):
         values = {field: os.environ[key] for field, key in (
             ("embedding_backend", "ALGAMASK_EMBEDDING_BACKEND"),
+            ("retrieval_policy", "ALGAMASK_RETRIEVAL_POLICY"),
             ("mode", "ALGAMASK_MODE"), ("dataset_path", "ALGAMASK_DATASET_PATH"),
             ("index_path", "ALGAMASK_INDEX_PATH"), ("generation_provider", "ALGAMASK_GENERATION_PROVIDER"),
             ("generation_model", "ALGAMASK_GENERATION_MODEL"), ("ollama_url", "ALGAMASK_OLLAMA_URL")) if key in os.environ}
@@ -57,8 +59,18 @@ class RetrievalRuntime:
                     from .embeddings import LocalSentenceEmbeddings, OnnxSentenceEmbeddings
                     from .rag import EvidenceSearch
                     encoder = OnnxSentenceEmbeddings if self.settings.embedding_backend == "onnx" else LocalSentenceEmbeddings
+                    policy = self.settings.retrieval_policy
+                    reranker = None
+                    if policy in ("auto", "rerank"):
+                        from .embeddings import LocalReranker, OnnxReranker
+                        try:
+                            reranker = (OnnxReranker if self.settings.embedding_backend == "onnx" else LocalReranker)()
+                        except (ImportError, OSError, RuntimeError, ValueError):
+                            if policy == "rerank":
+                                raise
+                            logger.warning("Local cross-encoder unavailable. Using BM25 and FAISS.")
                     self._search = EvidenceSearch(self.settings.dataset_path, self.settings.index_path,
-                                                  encoder(),
+                                                  encoder(), hybrid=policy != "dense", reranker=reranker,
                                                   development=self.settings.mode == "development")
                 except Exception as exc:
                     self.status = "unavailable"

@@ -76,7 +76,9 @@ def configured_search(request: Request):
 @app.get("/rag/ready")
 def rag_ready(request: Request):
     search = configured_search(request)
-    return {"status": "ready", **{key: search.manifest[key] for key in
+    return {"status": "ready", "hybrid": bool(getattr(search, "lexical", None)),
+            "reranker": search.reranker.identity if getattr(search, "reranker", None) else None,
+            **{key: search.manifest[key] for key in
                                   ("dataset_version", "dataset_hash", "index_version", "development_only")}}
 
 
@@ -110,7 +112,7 @@ def execution_context(request):
 def job_runtime(context, request):
     """Retries use the saved dataset, index and generation settings as well as policy."""
     current = request.app.state.retrieval_runtime
-    settings = Settings.model_validate(context) if context else current.settings
+    settings = Settings.model_validate({"retrieval_policy": "dense", **context}) if context else current.settings
     return current if settings == current.settings else RetrievalRuntime(settings)
 
 

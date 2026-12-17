@@ -11,10 +11,12 @@ class SearchRequest(BaseModel):
     chunk_tag: Literal["diagnosis", "intervention"] | None = None
     species: Literal["spirulina", "chlorella", "blend"] | None = None
     matrix: str | None = None
+    target_matrix: str | None = Field(default=None, min_length=1, max_length=200)
+    target_species: Literal["spirulina", "chlorella", "blend"] | None = None
     source_ids: list[str] = Field(default_factory=list)
     nutrition_comparison: bool | None = None
     topic: Literal["bar_sensory", "bar_texture", "protein", "storage", "processing",
-                   "flavour", "masking_limit"] | None = None
+                   "flavour", "encapsulation", "masking_limit"] | None = None
     min_score: float = Field(default=0.2, ge=-1, le=1)
 
 
@@ -35,6 +37,9 @@ class EvidenceHit(BaseModel):
     evidence_status: str
     score: float
     rerank_score: float | None = None
+    bm25_score: float | None = None
+    fusion_score: float | None = None
+    scope_flags: list[str] = Field(default_factory=list)
 
 
 class SearchResult(BaseModel):
@@ -48,3 +53,6 @@ class SearchResult(BaseModel):
     missing_evidence: str | None = None
     related_hits: list[EvidenceHit] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
+    strategy: str = "dense"
+    retry_query: str | None = None
+    retry_accepted: bool = False

@@ -89,3 +89,37 @@ class LocalReranker:
     def score(self, query: str, passages: list[str]) -> list[float]:
         return self.model.predict([(query, passage) for passage in passages], batch_size=32,
                                   show_progress_bar=False).tolist()
+
+
+class OnnxReranker:
+    """Pinned MS MARCO cross-encoder, offline by default, with bounded CPU usage."""
+    identity = {**LocalReranker.identity, "precision": "float32", "backend": "onnx"}
+
+    def __init__(self, *, allow_download=False):
+        import onnxruntime as ort
+        from huggingface_hub import hf_hub_download
+        from tokenizers import Tokenizer
+
+        def artifact(name):
+            return hf_hub_download(self.identity["model"], name, revision=self.identity["revision"],
+                                   cache_dir="var/minilm", local_files_only=not allow_download)
+
+        self.tokenizer = Tokenizer.from_file(artifact("tokenizer.json"))
+        self.tokenizer.enable_truncation(max_length=512)
+        self.tokenizer.no_padding()
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 1
+        self.model = ort.InferenceSession(artifact("onnx/model.onnx"), options,
+                                          providers=["CPUExecutionProvider"])
+
+    def score(self, query, passages):
+        import numpy as np
+
+        scores = []
+        for passage in passages:
+            pair = self.tokenizer.encode(query, passage)
+            feed = {"input_ids": pair.ids, "attention_mask": pair.attention_mask,
+                    "token_type_ids": pair.type_ids}
+            logits = self.model.run(None, {k: np.asarray([v], dtype=np.int64) for k, v in feed.items()})
+            scores.append(float(logits[0].item()))
+        return scores

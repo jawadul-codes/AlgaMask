@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "services"))
 from algamask.dataset import load_dataset
-from algamask.embeddings import LocalSentenceEmbeddings, LocalReranker
+from algamask.embeddings import LocalSentenceEmbeddings, LocalReranker, OnnxReranker, OnnxSentenceEmbeddings
 from algamask.publication import canonical
 from algamask.rag import EvidenceSearch, SearchRequest, build_index
 
@@ -53,18 +53,23 @@ def main():
     parser.add_argument("--source-id", action="append", default=[])
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--report", type=Path)
-    parser.add_argument("--rerank", action="store_true", help="Experimental optional cross-encoder ranking")
+    parser.add_argument("--backend", choices=["torch", "onnx"], default="torch")
+    parser.add_argument("--hybrid", action="store_true", help="Fuse lexical and dense retrieval with scope checks")
+    parser.add_argument("--rerank", action="store_true", help="Use the pinned local cross-encoder")
     args = parser.parse_args()
     try:
-        provider = LocalSentenceEmbeddings(allow_download=args.download_model)
+        encoder, ranker = ((OnnxSentenceEmbeddings, OnnxReranker) if args.backend == "onnx"
+                           else (LocalSentenceEmbeddings, LocalReranker))
+        provider = encoder(allow_download=args.download_model)
         if args.command == "build":
             path = build_index(args.dataset, args.output, args.version, provider, development=args.development)
             print(path)
             return 0
         if not args.index:
             parser.error("--index is required for search/evaluate")
-        reranker = LocalReranker(allow_download=args.download_model) if args.rerank else None
-        search = EvidenceSearch(args.dataset, args.index, provider, development=args.development, reranker=reranker)
+        reranker = ranker(allow_download=args.download_model) if args.rerank else None
+        search = EvidenceSearch(args.dataset, args.index, provider, development=args.development,
+                                reranker=reranker, hybrid=args.hybrid)
         if args.command == "search":
             if not args.query:
                 parser.error("--query is required for search")

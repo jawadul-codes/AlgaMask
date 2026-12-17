@@ -24,10 +24,13 @@ ROOT = Path(__file__).resolve().parents[2]
     ('0.1.0-rc.6', '0.1.0-dev.5'), ('0.1.0-rc.8', '0.1.0-dev.7'),
     ('0.1.0-rc.9', '0.1.0-dev.8'), ('0.1.0-rc.10', '0.1.0-dev.9'),
     ('0.1.0-rc.11', '0.1.0-dev.10'),
+    ('0.1.0-rc.12', '0.1.0-dev.11'),
 ])
 def reviewed_runtime(request):
     runtime = RetrievalRuntime(Settings(
         mode="development",
+        embedding_backend=os.getenv("ALGAMASK_EMBEDDING_BACKEND", "torch"),
+        retrieval_policy=os.getenv("ALGAMASK_RETRIEVAL_POLICY", "auto"),
         dataset_path=ROOT / "data/candidates" / request.param[0],
         index_path=ROOT / "indexes/reviewed_evidence" / request.param[1],
     ))
@@ -70,7 +73,7 @@ def test_real_api_generation_reports_and_persistence(reviewed_runtime, monkeypat
     assert run["generation"]["method"] == "extractive"
     assert run["generation"]["claims"]
     evidence = {row["chunk_id"]: row for row in run["evidence"]}
-    if reviewed_runtime.settings.dataset_path.name == "0.1.0-rc.11":
+    if reviewed_runtime.settings.dataset_path.name in {"0.1.0-rc.11", "0.1.0-rc.12"}:
         ids = {c["citation"]["chunk_id"] for c in run["generation"]["claims"]}
         assert "CHK-NO-MASK" in ids
         assert ("CHK-NUTR-BLEND-WHEAT" in ids) == (algae == "blend")
@@ -105,8 +108,7 @@ def test_real_api_generation_reports_and_persistence(reviewed_runtime, monkeypat
 
 def test_corrected_pair_rejects_production_and_old_index(reviewed_runtime):
     from algamask.rag import EvidenceSearch
-    from algamask.embeddings import LocalSentenceEmbeddings
-    provider = LocalSentenceEmbeddings()
+    provider = reviewed_runtime.get_search().provider
     settings = reviewed_runtime.settings
     with pytest.raises(ValueError, match="approved runtime"):
         EvidenceSearch(settings.dataset_path, settings.index_path, provider)

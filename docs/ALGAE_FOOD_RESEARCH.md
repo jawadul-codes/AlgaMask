@@ -2,7 +2,12 @@
 
 ## Where to resume research
 
-As of 15 December 2026, the development RAG has **37 peer-reviewed papers, 45 registered sources in total and 59 evidence passages**. Actual taste, texture and finished nutrition still need experimental verification.
+As of 18 December 2026, the development RAG has **38 peer-reviewed papers, 46 registered sources in total and 60 evidence passages**. Actual taste, texture and finished nutrition still need experimental verification.
+
+Candidate rc.12 and index dev.11 add a [filled pasta study](https://doi.org/10.1016/j.foodqual.2020.103933).
+The second highlight attributes preference for lemon and basil to masking in a spirulina-soy filling.
+This indirect observation awaits human review. It cannot isolate citrus or establish a protein-bar dose.
+See the [paired retrieval evaluation](HYBRID_RETRIEVAL.md).
 
 **Prioritize experimental records.** Researchers should be able to save each attempt, compare estimated and measured outcomes, and mark successful trials while retaining failed attempts and recipe changes.
 
