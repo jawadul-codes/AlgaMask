@@ -47,13 +47,8 @@ def step(agent, state, summary, output, status="mock"):
 
 def prepare(state: State, runtime: Runtime[Services]):
     request = RunRequest.model_validate(state["request"].model_dump())
-    search = runtime.context.search
-    if search is None and request.protein_source != 'auto':
-        raise ValueError("Protein source selection requires development retrieval; mock execution is not supported.")
-    if request.experiment != "engineering_grid" and search is None:
-        raise ValueError("Fixed experiment requires development retrieval; mock execution is not supported.")
     sensory = profile.run(request)
-    entry = step("Profile", "UNMEASURED", "Listed possible sensory categories; no measured risks or masking predictions are available.", {"sensory_map": sensory}, 'assumed')
+    entry = step("Profile", "UNMEASURED", "Listed possible sensory categories; no measured risks or masking predictions are available.", {"sensory_map": sensory, "validated_profile": request.model_dump(mode="json"), "warnings": ["Sensory effects are unmeasured."]}, 'assumed')
     return dict(request=request, sensory=sensory, trace=[entry], route="Retrieval")
 
 
@@ -66,6 +61,11 @@ def lookup(state: State, runtime: Runtime[Services]):
     limitations = ["Mock run: no live AI, vector retrieval or molecular calculations.", "All recipes, sensory risks and evidence cards are synthetic software fixtures.", "No reviewed nutritional composition or human sensory results are loaded.", "Screening bounds, calorie and sugar constraints, and scientific claim review are future tasks."]
     if search is not None:
         metadata = {key: search.manifest[key] for key in ("dataset_version", "dataset_hash", "index_version", "embedding", "development_only")}
+        for lookup_result in searches:
+            response = lookup_result["result"]
+            if any(response[key] != metadata[key] for key in
+                   ("dataset_version", "dataset_hash", "index_version", "development_only")):
+                raise ValueError("Evidence provenance mismatch")
         metadata["searches"] = searches
         mode = "rag_development" if metadata["development_only"] else "rag"
         limitations = ["Cited explanations use local retrieval; sensory effects and flavour masking remain unmeasured.",
@@ -91,7 +91,7 @@ def lookup(state: State, runtime: Runtime[Services]):
         indirect = [h["chunk_id"] for h in evidence if h.get("scope_flags")]
         if indirect:
             limitations.append("Indirect species or food matrix context only: " + ", ".join(indirect) + ".")
-        complete = retrieve.has_required_evidence(searches)
+        complete = bool(evidence) and retrieve.has_required_evidence(searches)
         entry = step("Retrieval", "EVIDENCE_RETRIEVED" if complete else "INSUFFICIENT_EVIDENCE",
                "Searched diagnosis and intervention evidence with source provenance.",
                {"chunks": evidence, **metadata}, "complete" if complete else "blocked")
@@ -119,7 +119,7 @@ def explain(state: State, runtime: Runtime[Services]):
         entry = step("Chemistry", "CANDIDATES_GENERATED", "Selected a placeholder aroma strategy.", candidates)
     return dict(generation=generation, candidates=candidates, trace=state["trace"]+[entry],
                 status="generation_failed" if grounding_errors else "insufficient_data",
-                route=END if grounding_errors else "Recipe")
+                route="Critic" if grounding_errors else "Recipe")
 
 
 def screen(state: State, runtime: Runtime[Services]):
@@ -141,9 +141,18 @@ def screen(state: State, runtime: Runtime[Services]):
 
 def review(state: State, runtime: Runtime[Services]):
     request, search = state["request"], runtime.context.search
+    if state["status"] == "generation_failed":
+        entry = step("Critic", "BLOCKED", "Generation failed grounding checks.",
+                     {"grounding_errors": ["Unvalidated explanation"]}, "blocked")
+        return dict(trace=state["trace"]+[entry], route=END)
     formulas, controls, audit = state["formulas"], state["controls"], state["audit"]
     if search is not None:
         policy_version = audit.get("search_version")
+        ids = [f.id for f in formulas]
+        if len(ids) > 3 or len(set(ids)) != len(ids) or ids != audit["selected_ids"]:
+            raise ValueError("Candidate selection mismatch")
+        if formulas and [c.id for c in controls] != ["B0", "A0"]:
+            raise ValueError("Control selection mismatch")
         verdicts = {f.id: formulation_engine.check_formula(
             f, request, search.snapshot, version=policy_version) for f in formulas}
         accepted = [f for f in formulas if not verdicts[f.id]]
@@ -177,6 +186,8 @@ def summarize(state: State, runtime: Runtime[Services]):
     metadata, audit, search = state["metadata"], state["audit"], runtime.context.search
     if search is not None:
         impact = formulation_engine.impact(accepted, controls, search.snapshot)
+        if set(impact["nutrition"]) != {f.id for f in accepted + controls}:
+            raise ValueError("Incomplete nutrition report")
         impact["dataset_hash"] = metadata["dataset_hash"]
         impact["screening"] = audit
         entry = step("Impact", "COMPOSITION_ESTIMATED" if accepted else "BLOCKED",
@@ -194,12 +205,41 @@ NODES = {"Profile": prepare, "Retrieval": lookup, "Chemistry": explain,
          "Recipe": screen, "Critic": review, "Impact": summarize}
 
 
+EDGES = {
+    "Profile": ["Retrieval"],
+    "Retrieval": ["Chemistry", END],
+    "Chemistry": ["Recipe", "Critic"],
+    "Recipe": ["Critic"],
+    "Critic": ["Impact", END],
+    "Impact": [END],
+}
+
+
+class WorkflowFailure(RuntimeError):
+    def __init__(self, agent):
+        self.agent = agent
+        self.code = agent.lower() + "_failed"
+        super().__init__(self.code)
+
+
+def guarded(name, node):
+    def invoke(state: State, runtime: Runtime[Services]):
+        try:
+            update = node(state, runtime)
+            if update["route"] not in EDGES[name]:
+                raise ValueError("Invalid workflow transition")
+            return update
+        except Exception as exc:
+            raise WorkflowFailure(name) from exc
+    return invoke
+
+
 def compile_graph():
     graph = StateGraph(State, context_schema=Services)
     graph.add_edge(START, "Profile")
     for name, node in NODES.items():
-        graph.add_node(name, node)
-        graph.add_conditional_edges(name, lambda state: state["route"], [*NODES, END])
+        graph.add_node(name, guarded(name, node))
+        graph.add_conditional_edges(name, lambda state: state["route"], EDGES[name])
     return graph.compile()
 
 
@@ -208,6 +248,11 @@ WORKFLOW = compile_graph()
 
 def run_workflow(request: RunRequest, search=None, generation_provider=None, search_version=None) -> RunResult:
     from ..report_interpretation import interpret
+    request = RunRequest.model_validate(request.model_dump())
+    if search is None and request.protein_source != 'auto':
+        raise ValueError("Protein source selection requires development retrieval; mock execution is not supported.")
+    if request.experiment != "engineering_grid" and search is None:
+        raise ValueError("Fixed experiment requires development retrieval; mock execution is not supported.")
     state = WORKFLOW.invoke({"request": request, "status": "insufficient_data"},
                             config={"recursion_limit": 12},
                             context=Services(search, generation_provider, search_version))
