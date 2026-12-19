@@ -149,7 +149,7 @@ check production gates; the current candidate correctly fails that check.
 ## Project map
 
 - `apps/flutter/`: local web client and tests.
-- `services/algamask/`: API, six-agent workflow, retrieval, generation, screening and storage.
+- `services/algamask/`: API, [six-stage LangGraph workflow](docs/AGENTIC_ARCHITECTURE.md), retrieval, generation, screening and storage.
 - `data/candidates/` holds immutable data snapshots. The current candidate is `0.1.0-rc.12`.
 - `indexes/reviewed_evidence/` holds the local embedding index, currently `0.1.0-dev.11`. See the [hybrid retrieval benchmark and setup](docs/HYBRID_RETRIEVAL.md) and [research brief](docs/ALGAE_FOOD_RESEARCH.md).
 - `tools/`: dataset/index operations, database recovery and release verification.

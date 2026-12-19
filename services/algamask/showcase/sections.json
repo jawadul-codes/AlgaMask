@@ -100,7 +100,7 @@
   {
     "id": "architecture",
     "title": "System architecture",
-    "body": "Flutter sends typed requests to FastAPI. The Python supervisor coordinates screening and retrieval. SQLite persists jobs and reports. The documentation service keeps publishing state in a separate database.",
+    "body": "Flutter sends typed requests to FastAPI. LangGraph routes Profile, Retrieval, Chemistry, Recipe, Critic and Impact. The Critic can request one correction per screening. Open the report timeline to inspect each attempt. SQLite persists jobs and reports. The documentation service keeps publishing state in a separate database.",
     "group": "Product",
     "nodes": [
       "Flutter web",
