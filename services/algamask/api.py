@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field
 
 from scoring import placeholder
 
-from .agents.supervisor import run_workflow
+from .agents.supervisor import WorkflowFailure, run_workflow
 from .report import render_report
 from .schemas import RunRequest, RunResult
 from . import formulation_engine
@@ -150,6 +150,8 @@ def execute(job, token, request, runtime=None):
         search = None if runtime.settings.mode == 'mock' else runtime.get_search()
         result = run_workflow(payload, search, runtime.generation_provider() if search else None,
                               formulation_engine.bound_search_version(job["context"]))
+        for event in result.timeline:
+            event.run_id = job_id
         result = result.model_copy(update={'run_id': job_id, 'created_at': job['created_at']})
         storage(store.finish, job_id, token, result)
         return result
@@ -158,8 +160,12 @@ def execute(job, token, request, runtime=None):
     except Exception as exc:
         logging.getLogger(__name__).exception('Execution failed')
         code = exc.detail.get('code', 'run_failed') if isinstance(exc, HTTPException) and isinstance(exc.detail, dict) else 'run_failed'
+        events = []
+        if isinstance(exc, WorkflowFailure):
+            code = exc.code
+            events = [dict(event.model_dump(), run_id=job_id) for event in exc.timeline]
         try:
-            storage(store.finish, job_id, token, None, code)
+            storage(store.finish, job_id, token, None, code, events)
         except LeaseLost:
             pass
         return existing_job_response(storage(store.job, job_id), request)

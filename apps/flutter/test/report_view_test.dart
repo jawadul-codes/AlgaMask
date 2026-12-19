@@ -58,6 +58,29 @@ Map<String, dynamic> result(String status) => {
 };
 
 void main() {
+  testWidgets('timeline shows corrected and skipped stages on a phone', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final data = result('generation_failed');
+    data['timeline'] = [
+      {'sequence': 1, 'agent': 'Chemistry', 'status': 'corrected',
+       'output_summary': 'Validated', 'duration_ms': 2.5, 'attempt': 2},
+    ];
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(
+      child: ReportView(result: data, reportUri: Uri.parse('http://localhost/report')),
+    ))));
+    for (final title in ['Full research details', 'Agent Execution Timeline']) {
+      await tester.ensureVisible(find.text(title));
+      await tester.tap(find.text(title));
+      await tester.pumpAndSettle();
+    }
+    expect(find.textContaining('Chemistry · corrected'), findsOneWidget);
+    expect(find.textContaining('Critic · skipped'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('tasting outcome keeps previous notes and reopens the saved rating', (tester) async {
     SharedPreferences.setMockInitialValues({'bench/test/S25-1': 'Earthy aroma'});
     final data = result('report_ready');

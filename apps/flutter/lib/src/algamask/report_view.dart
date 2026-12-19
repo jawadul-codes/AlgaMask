@@ -232,6 +232,28 @@ class ReportView extends StatelessWidget {
     );
   }
 
+  Widget _timeline(List events) {
+    final total = events.fold<double>(0, (sum, event) => sum + event['duration_ms']);
+    final corrections = events.where((e) => e['decision'] == 'CORRECTION_REQUESTED').length;
+    final seen = events.map((e) => e['agent']).toSet();
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      title: const Text('Agent Execution Timeline'),
+      subtitle: Text('${total.toStringAsFixed(1)} ms across stages · Corrections: $corrections'),
+      children: [
+        for (final event in events)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text("${event['sequence']}. ${event['agent']} · ${event['status']}"),
+            subtitle: Text("${event['output_summary']}\n${event['duration_ms']} ms · Attempt ${event['attempt']}"),
+          ),
+        for (final step in result['trace'] as List? ?? [])
+          if (!seen.contains(step['agent']))
+            ListTile(title: Text("${step['agent']} · skipped")),
+      ],
+    );
+  }
+
   Widget _detailGroup(String title, List<Widget> children) => Padding(
     padding: const EdgeInsets.only(top: 12),
     child: AlgaCard(
@@ -418,6 +440,8 @@ class ReportView extends StatelessWidget {
           details('Submitted settings', result['request']),
           details('Dataset provenance', result['retrieval'] ?? {}),
           details('Retrieved evidence', result['evidence'] ?? []),
+          if ((result['timeline'] as List? ?? []).isNotEmpty)
+            _timeline(result['timeline'] as List),
           details('Six-agent trace', result['trace'] ?? []),
           details('Limitations', result['limitations'] ?? []),
           const SizedBox(height: 12),

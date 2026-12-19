@@ -92,6 +92,27 @@ class TraceStep(BaseModel):
     status: str = "mock"
 
 
+class AgentEvent(BaseModel):
+    run_id: str
+    agent: str
+    sequence: int
+    status: Literal["completed", "failed", "blocked", "corrected", "skipped"]
+    started_at: str
+    finished_at: str
+    duration_ms: float = Field(ge=0)
+    attempt: int
+    input_summary: str
+    output_summary: str
+    decision: str
+    next_agent: str | None = None
+    reason_codes: list[str] = Field(default_factory=list)
+    evidence_count: int
+    candidate_count: int
+    error_code: str | None = None
+    correction_attempt: int = 0
+    correction_target: str | None = None
+
+
 class RunResult(BaseModel):
     run_id: str
     created_at: str
@@ -102,6 +123,7 @@ class RunResult(BaseModel):
     request: RunRequest
     status: Literal["report_ready", "insufficient_data", "generation_failed"]
     trace: list[TraceStep]
+    timeline: list[AgentEvent] = Field(default_factory=list)
     sensory_map: list[dict]
     evidence: list[dict]
     formulations: list[Formulation]

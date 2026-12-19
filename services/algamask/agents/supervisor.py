@@ -1,5 +1,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
+from time import perf_counter
+from ..schemas import AgentEvent
 
 from ..optimizer import build_formula
 from .. import formulation_engine
@@ -23,6 +25,8 @@ class Services:
 
 
 class State(TypedDict, total=False):
+    run_id: str
+    timeline: list[AgentEvent]
     request: RunRequest
     sensory: list[dict]
     evidence: list[dict]
@@ -48,10 +52,10 @@ def step(agent, state, summary, output, status="mock"):
 
 
 def prepare(state: State, runtime: Runtime[Services]):
-    request = RunRequest.model_validate(state["request"].model_dump())
+    request = state["request"]
     sensory = profile.run(request)
     entry = step("Profile", "UNMEASURED", "Listed possible sensory categories; no measured risks or masking predictions are available.", {"sensory_map": sensory, "validated_profile": request.model_dump(mode="json"), "warnings": ["Sensory effects are unmeasured."]}, 'assumed')
-    return dict(request=request, sensory=sensory, trace=[entry], route="Retrieval")
+    return dict(sensory=sensory, trace=[entry], route="Retrieval")
 
 
 def lookup(state: State, runtime: Runtime[Services]):
@@ -172,9 +176,11 @@ def review(state: State, runtime: Runtime[Services]):
         return dict(trace=state["trace"]+[entry], route=END)
     formulas, controls, audit = state["formulas"], state["controls"], state["audit"]
     if search is not None:
+        if critic.check_grounding(state["generation"], state["evidence"], state["metadata"]["dataset_hash"]):
+            raise ValueError("Changed scientific output")
         policy_version = audit.get("search_version")
         ids = [f.id for f in formulas]
-        if len(ids) > 3 or len(set(ids)) != len(ids) or ids != audit["selected_ids"]:
+        if len(ids) > 3 or len(set(ids)) != len(ids) or ids != audit.get("selected_ids", []):
             raise ValueError("Candidate selection mismatch")
 
         verdicts = {f.id: formulation_engine.check_formula(
@@ -216,6 +222,10 @@ def summarize(state: State, runtime: Runtime[Services]):
     metadata, audit, search = state["metadata"], state["audit"], runtime.context.search
     if search is not None:
         impact = formulation_engine.impact(accepted, controls, search.snapshot)
+        for formula in accepted + controls:
+            estimate = formulation_engine.estimate_nutrition(formula, search.snapshot, approved_only=False)
+            if impact["nutrition"].get(formula.id) != estimate.model_dump():
+                raise ValueError("Nutrition verification failed")
         if set(impact["nutrition"]) != {f.id for f in accepted + controls}:
             raise ValueError("Incomplete nutrition report")
         impact["dataset_hash"] = metadata["dataset_hash"]
@@ -246,7 +256,8 @@ EDGES = {
 
 
 class WorkflowFailure(RuntimeError):
-    def __init__(self, agent):
+    def __init__(self, agent, timeline):
+        self.timeline = timeline
         self.agent = agent
         self.code = agent.lower() + "_failed"
         super().__init__(self.code)
@@ -254,13 +265,48 @@ class WorkflowFailure(RuntimeError):
 
 def guarded(name, node):
     def invoke(state: State, runtime: Runtime[Services]):
+        history = state["timeline"]
+        started = datetime.now(timezone.utc).isoformat()
+        clock = perf_counter()
+        failure = None
         try:
             update = node(state, runtime)
-            if update["route"] not in EDGES[name]:
+            route = update["route"]
+            if route not in EDGES[name]:
                 raise ValueError("Invalid workflow transition")
-            return update
+            row = update["trace"][-1]
+            decision, summary = row.state, row.summary
+            status = "blocked" if row.status == "blocked" else "completed"
+            if state.get("correction") == name and status == "completed":
+                status = "corrected"
         except Exception as exc:
-            raise WorkflowFailure(name) from exc
+            failure = exc
+            update, route = {}, END
+            decision, summary, status = name.upper()+"_FAILED", "Stage failed safely.", "failed"
+        target = update.get("correction")
+        reasons = [decision] if status in ("failed", "blocked") else []
+        if state.get("provenance_error") and name == "Critic":
+            reasons = ["CITATION_PROVENANCE_MISMATCH"]
+        elif target:
+            reasons = [row.output["reason_code"]]
+        elif name == "Critic" and decision == "BLOCKED" and state.get("correction"):
+            reasons = ["CORRECTION_EXHAUSTED"]
+        event = AgentEvent(
+            run_id=state["run_id"], agent=name, sequence=len(history)+1,
+            status=status, started_at=started, finished_at=datetime.now(timezone.utc).isoformat(),
+            duration_ms=round((perf_counter()-clock)*1000, 3),
+            attempt=1+sum(e.agent == name for e in history),
+            input_summary=history[-1].decision if history else "Screening request",
+            output_summary=summary, decision=decision, next_agent=None if route == END else route,
+            reason_codes=reasons, evidence_count=len(update.get("evidence", state.get("evidence", []))),
+            candidate_count=len(update.get("formulas", state.get("formulas", []))),
+            error_code=decision if failure else None,
+            correction_attempt=int(bool(target or state.get("correction"))),
+            correction_target=target or state.get("correction"))
+        update["timeline"] = history + [event]
+        if failure:
+            raise WorkflowFailure(name, update["timeline"]) from failure
+        return update
     return invoke
 
 
@@ -283,13 +329,13 @@ def run_workflow(request: RunRequest, search=None, generation_provider=None, sea
         raise ValueError("Protein source selection requires development retrieval; mock execution is not supported.")
     if request.experiment != "engineering_grid" and search is None:
         raise ValueError("Fixed experiment requires development retrieval; mock execution is not supported.")
-    state = WORKFLOW.invoke({"request": request, "status": "insufficient_data"},
+    state = WORKFLOW.invoke({"run_id": str(uuid4()), "timeline": [], "request": request, "status": "insufficient_data"},
                             config={"recursion_limit": 12},
                             context=Services(search, generation_provider, search_version))
     latest = {row.agent: row for row in state["trace"]}
     trace = [latest.get(name) or step(name, "BLOCKED", "Upstream checks blocked execution.", {}, "blocked")
              for name in NODES]
-    result = RunResult(run_id=str(uuid4()), created_at=datetime.now(timezone.utc).isoformat(),
+    result = RunResult(run_id=state["run_id"], timeline=state["timeline"], created_at=datetime.now(timezone.utc).isoformat(),
                        mode=state["mode"], request=state["request"], retrieval=state["metadata"],
                        generation=state.get("generation"), trace=trace, status=state["status"],
                        sensory_map=state["sensory"], evidence=state["evidence"],

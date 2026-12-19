@@ -92,6 +92,8 @@ class RunStore:
                            for r in db.execute("SELECT attempt, started_at, ended_at, state, error_code, context_json FROM attempts WHERE job_id=? ORDER BY attempt", (job_id,))]
         for attempt in job['attempts']:
             attempt['context'] = json.loads(attempt['context'])
+            if '_failure_events' in attempt['context']:
+                attempt['timeline'] = attempt['context'].pop('_failure_events')
         return job
 
     def job(self, job_id):
@@ -180,7 +182,7 @@ class RunStore:
             if changed != 1:
                 raise LeaseLost('Execution lease expired')
 
-    def finish(self, job_id, token, result=None, error_code=None):
+    def finish(self, job_id, token, result=None, error_code=None, events=None):
         with self.connection() as db:
             self._expire(db)
             row = db.execute("SELECT attempt, request_json FROM jobs WHERE job_id=? AND token=? AND state='running'", (job_id, token)).fetchone()
@@ -190,6 +192,9 @@ class RunStore:
                 if result.run_id != job_id or result.request != RunRequest.model_validate_json(row[1]):
                     raise ValueError('Result identity or request does not match execution')
                 db.execute("INSERT INTO runs VALUES (?,?,?,?)", (result.run_id, result.created_at, result.status, result.model_dump_json()))
+            if events:
+                db.execute("""UPDATE attempts SET context_json=json_set(context_json, '$._failure_events', json(?))
+                              WHERE job_id=? AND attempt=?""", (json.dumps(events), job_id, row[0]))
             state, stamp = ('completed' if result is not None else 'failed'), now_iso()
             db.execute("UPDATE jobs SET state=?, error_code=?, updated_at=? WHERE job_id=?", (state, error_code, stamp, job_id))
             db.execute("UPDATE attempts SET state=?, error_code=?, ended_at=? WHERE job_id=? AND attempt=?", (state, error_code, stamp, job_id, row[0]))

@@ -30,7 +30,10 @@ def render_report(result: RunResult) -> str:
         f"<br>Source: {escape(item['source_id'])} · {source_title(item)}"
         f"<br>Location: {escape(item.get('source_location', 'demo'))}; review: {escape(item.get('review_status', 'mock'))}</li>"
         for item in result.evidence)
-    trace = "".join(f"<li>{escape(step.agent)}: {escape(step.state)} ({escape(step.status)})</li>" for step in result.trace)
+    timeline = "".join(
+        f"<li>{escape(e.agent)} &middot; {escape(e.status)} &middot; {e.duration_ms:.1f} ms &middot; {escape(e.decision)}</li>"
+        for e in result.timeline)
+    trace = timeline or "".join(f"<li>{escape(step.agent)}: {escape(step.state)} ({escape(step.status)})</li>" for step in result.trace)
     provenance = ""
     if result.retrieval:
         provenance = f"<p>Dataset: {escape(result.retrieval['dataset_version'])}; index: {escape(result.retrieval['index_version'])}</p>"
