@@ -166,11 +166,13 @@ def validate_draft(draft: DraftExplanation, evidence: list[EvidenceHit], dataset
 
 
 def generate_explanation(request: dict, rows: list[dict], dataset_hash: str,
-                         provider: GenerationProvider | None = None) -> GenerationResult:
+                         provider: GenerationProvider | None = None, *,
+                         single_step=False, previous: GenerationResult | None = None) -> GenerationResult:
     provider = provider or ExtractiveProvider()
-    errors = []
+    errors = list(previous.validation_errors) if previous else []
     claims = []
-    for attempt in range(1, 3):
+    first = 2 if previous else 1
+    for attempt in range(first, first + 1 if single_step else 3):
         try:
             hits = [EvidenceHit.model_validate(row) for row in rows]
             payload = {"request": request, "evidence": [h.model_dump() for h in hits]}

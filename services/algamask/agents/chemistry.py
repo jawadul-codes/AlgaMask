@@ -1,8 +1,9 @@
 from ..generation import generate_explanation
 
 
-def explain(request, evidence, dataset_hash, provider=None):
-    return generate_explanation(request.model_dump(mode="json"), evidence, dataset_hash, provider)
+def explain(request, evidence, dataset_hash, provider=None, *, previous=None):
+    return generate_explanation(request.model_dump(mode="json"), evidence, dataset_hash, provider,
+                                single_step=True, previous=previous)
 
 
 def run(request, evidence):

@@ -38,6 +38,8 @@ class State(TypedDict, total=False):
     trace: list[TraceStep]
     status: str
     route: str
+    correction: str | None
+    provenance_error: bool
 
 
 def step(agent, state, summary, output, status="mock"):
@@ -106,9 +108,13 @@ def explain(state: State, runtime: Runtime[Services]):
     search, generation_provider = runtime.context.search, runtime.context.provider
     generation = None
     grounding_errors = []
+    provenance_error = False
     if search is not None:
-        generation = chemistry.explain(request, evidence, metadata["dataset_hash"], generation_provider)
+        generation = chemistry.explain(request, evidence, metadata["dataset_hash"], generation_provider, previous=state.get("generation"))
         grounding_errors = critic.check_grounding(generation, evidence, metadata["dataset_hash"])
+        if grounding_errors and generation.status == "complete":
+            provenance_error = True
+            generation = generation.model_copy(update={"claims": [], "status": "blocked"})
         entry = step("Chemistry", "EXPLANATION_GENERATED" if not grounding_errors else "GENERATION_BLOCKED",
                "Selected source-scoped evidence statements and validated their citations.", generation.model_dump(),
                "complete" if not grounding_errors else "blocked")
@@ -117,7 +123,7 @@ def explain(state: State, runtime: Runtime[Services]):
     else:
         candidates = chemistry.run(request, evidence)
         entry = step("Chemistry", "CANDIDATES_GENERATED", "Selected a placeholder aroma strategy.", candidates)
-    return dict(generation=generation, candidates=candidates, trace=state["trace"]+[entry],
+    return dict(generation=generation, provenance_error=provenance_error, candidates=candidates, trace=state["trace"]+[entry],
                 status="generation_failed" if grounding_errors else "insufficient_data",
                 route="Critic" if grounding_errors else "Recipe")
 
@@ -126,8 +132,12 @@ def screen(state: State, runtime: Runtime[Services]):
     request, metadata = state["request"], state["metadata"]
     search, search_version = runtime.context.search, runtime.context.version
     if search is not None:
-        formulas, controls, audit = formulation_engine.screen(
-            request, search.snapshot, development=metadata["development_only"], version=search_version)
+        if state.get("correction") == "Recipe":
+            formulas, audit = state["formulas"], state["audit"]
+            controls = formulation_engine.matched_controls(formulas[0])
+        else:
+            formulas, controls, audit = formulation_engine.screen(
+                request, search.snapshot, development=metadata["development_only"], version=search_version)
         entry = step("Recipe", "RECIPES_SCREENED", "Checked the selected versioned engineering experiment.",
                audit, "complete" if formulas else "blocked")
     else:
@@ -139,9 +149,24 @@ def screen(state: State, runtime: Runtime[Services]):
                 trace=state["trace"]+[entry], route="Critic")
 
 
+def correct(state, target):
+    instructions = {
+        "Chemistry": "Return only exact supplied evidence notes and valid supplied chunk IDs.",
+        "Recipe": "Rebuild matched controls from the verified first candidate.",
+    }
+    if target not in instructions or state.get("correction"):
+        raise ValueError("Invalid correction")
+    feedback = dict(target_agent=target, instruction=instructions[target], attempt=1,
+                    maximum_attempts=1, reason_code="INVALID_DRAFT" if target == "Chemistry" else "CONTROL_MISMATCH")
+    entry = step("Critic", "CORRECTION_REQUESTED", instructions[target], feedback, "blocked")
+    return dict(route=target, correction=target, controls=[], impact={}, trace=state["trace"]+[entry])
+
+
 def review(state: State, runtime: Runtime[Services]):
     request, search = state["request"], runtime.context.search
     if state["status"] == "generation_failed":
+        if not state.get("correction") and not state["provenance_error"]:
+            return correct(state, "Chemistry")
         entry = step("Critic", "BLOCKED", "Generation failed grounding checks.",
                      {"grounding_errors": ["Unvalidated explanation"]}, "blocked")
         return dict(trace=state["trace"]+[entry], route=END)
@@ -151,13 +176,18 @@ def review(state: State, runtime: Runtime[Services]):
         ids = [f.id for f in formulas]
         if len(ids) > 3 or len(set(ids)) != len(ids) or ids != audit["selected_ids"]:
             raise ValueError("Candidate selection mismatch")
-        if formulas and [c.id for c in controls] != ["B0", "A0"]:
-            raise ValueError("Control selection mismatch")
+
         verdicts = {f.id: formulation_engine.check_formula(
             f, request, search.snapshot, version=policy_version) for f in formulas}
         accepted = [f for f in formulas if not verdicts[f.id]]
         if len(accepted) != len(formulas):
             raise ValueError("Independent formulation check failed")
+        if formulas and request.experiment == "engineering_grid":
+            expected = formulation_engine.matched_controls(formulas[0])
+            if controls != expected:
+                return correct(state, "Recipe")
+        elif formulas and [c.id for c in controls] != ["B0", "A0"]:
+            raise ValueError("Fixed control selection mismatch")
         for control in controls:
             control_errors = formulation_engine.check_formula(
                 control, request, search.snapshot, baseline=control.id == "B0", check_targets=False, check_grid=False, version=policy_version)
@@ -210,7 +240,7 @@ EDGES = {
     "Retrieval": ["Chemistry", END],
     "Chemistry": ["Recipe", "Critic"],
     "Recipe": ["Critic"],
-    "Critic": ["Impact", END],
+    "Critic": ["Chemistry", "Recipe", "Impact", END],
     "Impact": [END],
 }
 
