@@ -7,29 +7,61 @@ from ..schemas import AgentOutput, RunRequest, RunResult, TraceStep
 from . import chemistry, critic, impact_agent, profile, recipe, retrieve
 
 
-def run_workflow(request: RunRequest, search=None, generation_provider=None, search_version=None) -> RunResult:
-    from ..report_interpretation import interpret
-    result = _run_workflow(request, search, generation_provider, search_version)
-    return result.model_copy(update={'interpretation': interpret(result)})
+from dataclasses import dataclass
+from typing import TypedDict, Any
+from langgraph.graph import StateGraph, START, END
+from langgraph.runtime import Runtime
+from ..schemas import Formulation
+from ..generation import GenerationResult
 
 
-def _run_workflow(request: RunRequest, search=None, generation_provider=None, search_version=None) -> RunResult:
+@dataclass(frozen=True)
+class Services:
+    search: Any
+    provider: Any
+    version: str | None
+
+
+class State(TypedDict, total=False):
+    request: RunRequest
+    sensory: list[dict]
+    evidence: list[dict]
+    metadata: dict | None
+    limitations: list[str]
+    mode: str
+    generation: GenerationResult | None
+    candidates: dict
+    formulas: list[Formulation]
+    controls: list[Formulation]
+    audit: dict
+    impact: dict
+    trace: list[TraceStep]
+    status: str
+    route: str
+
+
+def step(agent, state, summary, output, status="mock"):
+    validated = AgentOutput(agent=agent, state=state, summary=summary, output=output, status=status)
+    return TraceStep(**validated.model_dump())
+
+
+def prepare(state: State, runtime: Runtime[Services]):
+    request = RunRequest.model_validate(state["request"].model_dump())
+    search = runtime.context.search
     if search is None and request.protein_source != 'auto':
         raise ValueError("Protein source selection requires development retrieval; mock execution is not supported.")
     if request.experiment != "engineering_grid" and search is None:
         raise ValueError("Fixed experiment requires development retrieval; mock execution is not supported.")
-    trace = []
-
-    def record(agent, state, summary, output, status="mock"):
-        validated = AgentOutput(agent=agent, state=state, summary=summary, output=output, status=status)
-        trace.append(TraceStep(**validated.model_dump()))
-
     sensory = profile.run(request)
-    record("Profile", "UNMEASURED", "Listed possible sensory categories; no measured risks or masking predictions are available.", {"sensory_map": sensory}, 'assumed')
+    entry = step("Profile", "UNMEASURED", "Listed possible sensory categories; no measured risks or masking predictions are available.", {"sensory_map": sensory}, 'assumed')
+    return dict(request=request, sensory=sensory, trace=[entry], route="Retrieval")
+
+
+def lookup(state: State, runtime: Runtime[Services]):
+    request, search = state["request"], runtime.context.search
+    complete = True
     evidence, searches = retrieve.run(request, search)
     metadata = None
-    generation = None
-    grounding_errors = []
     mode = "mock"
     limitations = ["Mock run: no live AI, vector retrieval or molecular calculations.", "All recipes, sensory risks and evidence cards are synthetic software fixtures.", "No reviewed nutritional composition or human sensory results are loaded.", "Screening bounds, calorie and sugar constraints, and scientific claim review are future tasks."]
     if search is not None:
@@ -60,42 +92,57 @@ def _run_workflow(request: RunRequest, search=None, generation_provider=None, se
         if indirect:
             limitations.append("Indirect species or food matrix context only: " + ", ".join(indirect) + ".")
         complete = retrieve.has_required_evidence(searches)
-        record("Retrieval", "EVIDENCE_RETRIEVED" if complete else "INSUFFICIENT_EVIDENCE",
+        entry = step("Retrieval", "EVIDENCE_RETRIEVED" if complete else "INSUFFICIENT_EVIDENCE",
                "Searched diagnosis and intervention evidence with source provenance.",
                {"chunks": evidence, **metadata}, "complete" if complete else "blocked")
-        if not complete:
-            for agent in ("Chemistry", "Recipe", "Critic", "Impact"):
-                record(agent, "BLOCKED", "Required retrieval context is missing; downstream generation was skipped.", {}, "blocked")
-            return RunResult(run_id=str(uuid4()), created_at=datetime.now(timezone.utc).isoformat(), mode=mode,
-                             retrieval=metadata, request=request, status="insufficient_data", trace=trace,
-                             sensory_map=sensory, evidence=evidence, formulations=[], controls=[],
-                             impact=impact_agent.run(request, []), limitations=limitations)
     else:
-        record("Retrieval", "EVIDENCE_RETRIEVED", "Loaded synthetic evidence cards.", {"chunks": evidence})
+        entry = step("Retrieval", "EVIDENCE_RETRIEVED", "Loaded synthetic evidence cards.", {"chunks": evidence})
+    return dict(evidence=evidence, metadata=metadata, mode=mode, limitations=limitations,
+                trace=state["trace"]+[entry], route="Chemistry" if complete else END)
+
+
+def explain(state: State, runtime: Runtime[Services]):
+    request, evidence, metadata = state["request"], state["evidence"], state["metadata"]
+    search, generation_provider = runtime.context.search, runtime.context.provider
+    generation = None
+    grounding_errors = []
     if search is not None:
         generation = chemistry.explain(request, evidence, metadata["dataset_hash"], generation_provider)
         grounding_errors = critic.check_grounding(generation, evidence, metadata["dataset_hash"])
-        record("Chemistry", "EXPLANATION_GENERATED" if not grounding_errors else "GENERATION_BLOCKED",
+        entry = step("Chemistry", "EXPLANATION_GENERATED" if not grounding_errors else "GENERATION_BLOCKED",
                "Selected source-scoped evidence statements and validated their citations.", generation.model_dump(),
                "complete" if not grounding_errors else "blocked")
-        if grounding_errors:
-            for agent in ("Recipe", "Critic", "Impact"):
-                record(agent, "BLOCKED", "Generation failed grounding checks; no downstream result was generated.",
-                       {"grounding_errors": grounding_errors} if agent == "Critic" else {}, "blocked")
-            return RunResult(run_id=str(uuid4()), created_at=datetime.now(timezone.utc).isoformat(), mode=mode,
-                             retrieval=metadata, generation=generation, request=request, status="generation_failed",
-                             trace=trace, sensory_map=sensory, evidence=evidence, formulations=[], controls=[],
-                             impact=impact_agent.run(request, []), limitations=limitations)
         candidates = {"strategy": request.flavour, "context_chunk_ids": [c.citation.chunk_id for c in generation.claims],
                       "status": "demonstration recipe strategy; evidence summary is separately cited"}
     else:
         candidates = chemistry.run(request, evidence)
-        record("Chemistry", "CANDIDATES_GENERATED", "Selected a placeholder aroma strategy.", candidates)
+        entry = step("Chemistry", "CANDIDATES_GENERATED", "Selected a placeholder aroma strategy.", candidates)
+    return dict(generation=generation, candidates=candidates, trace=state["trace"]+[entry],
+                status="generation_failed" if grounding_errors else "insufficient_data",
+                route=END if grounding_errors else "Recipe")
+
+
+def screen(state: State, runtime: Runtime[Services]):
+    request, metadata = state["request"], state["metadata"]
+    search, search_version = runtime.context.search, runtime.context.version
     if search is not None:
         formulas, controls, audit = formulation_engine.screen(
             request, search.snapshot, development=metadata["development_only"], version=search_version)
-        record("Recipe", "RECIPES_SCREENED", "Checked the selected versioned engineering experiment.",
+        entry = step("Recipe", "RECIPES_SCREENED", "Checked the selected versioned engineering experiment.",
                audit, "complete" if formulas else "blocked")
+    else:
+        formulas = recipe.run(request, state["candidates"])
+        controls, audit = [], {}
+        entry = step("Recipe", "RECIPES_GENERATED", "Created demonstration concepts.",
+                     {"formulations": [f.model_dump() for f in formulas]})
+    return dict(formulas=formulas, controls=controls, audit=audit,
+                trace=state["trace"]+[entry], route="Critic")
+
+
+def review(state: State, runtime: Runtime[Services]):
+    request, search = state["request"], runtime.context.search
+    formulas, controls, audit = state["formulas"], state["controls"], state["audit"]
+    if search is not None:
         policy_version = audit.get("search_version")
         verdicts = {f.id: formulation_engine.check_formula(
             f, request, search.snapshot, version=policy_version) for f in formulas}
@@ -107,30 +154,71 @@ def _run_workflow(request: RunRequest, search=None, generation_provider=None, se
                 control, request, search.snapshot, baseline=control.id == "B0", check_targets=False, check_grid=False, version=policy_version)
             if control_errors:
                 raise ValueError(f"Independent control check failed: {control_errors}")
-        record("Critic", "SCREENING_PASSED" if accepted else "REJECTED",
+        entry = step("Critic", "SCREENING_PASSED" if accepted else "REJECTED",
                "Checked mass, species inclusion, exclusions and requested nutrition targets; not scientific approval.",
                {"verdicts": verdicts, "accepted_ids": [f.id for f in accepted],
-                "grounding_checked": True, "grounding_errors": grounding_errors, "production_eligible": False},
+                "grounding_checked": True, "grounding_errors": [], "production_eligible": False},
                "complete" if accepted else "blocked")
+    else:
+        verdicts = critic.run(request, formulas)
+        accepted = [f for f in formulas if not verdicts[f.id]]
+        entry = step("Critic", "DEMO_CHECKS_PASSED" if accepted else "REJECTED",
+                     "Checked demonstration recipe arithmetic and exclusions.",
+                     {"verdicts": verdicts, "accepted_ids": [f.id for f in accepted],
+                      "grounding_checked": False, "grounding_errors": []}, "mock" if accepted else "blocked")
+        controls = [build_formula(request, "B0", None, False), build_formula(request, "A0", None)]
+        if any(critic.run(request, controls).values()):
+            controls = []
+    return dict(formulas=accepted, controls=controls, trace=state["trace"]+[entry], route="Impact")
+
+
+def summarize(state: State, runtime: Runtime[Services]):
+    accepted, controls = state["formulas"], state["controls"]
+    metadata, audit, search = state["metadata"], state["audit"], runtime.context.search
+    if search is not None:
         impact = formulation_engine.impact(accepted, controls, search.snapshot)
         impact["dataset_hash"] = metadata["dataset_hash"]
         impact["screening"] = audit
-        record("Impact", "COMPOSITION_ESTIMATED" if accepted else "BLOCKED",
+        entry = step("Impact", "COMPOSITION_ESTIMATED" if accepted else "BLOCKED",
                "Calculated available nutrients with source records; sensory outcomes are unknown.",
                impact, "complete" if accepted else "blocked")
-        return RunResult(run_id=str(uuid4()), created_at=datetime.now(timezone.utc).isoformat(), mode=mode,
-                         retrieval=metadata, generation=generation, request=request,
-                         status="report_ready" if accepted else "insufficient_data", trace=trace,
-                         sensory_map=sensory, evidence=evidence, formulations=accepted, controls=controls,
-                         impact=impact, limitations=limitations)
-    formulas = recipe.run(request, candidates)
-    record("Recipe", "RECIPES_GENERATED", "Created three mass-balanced demonstration concepts.", {"formulations": [f.model_dump() for f in formulas]})
-    verdicts = critic.run(request, formulas)
-    approved = [f for f in formulas if not verdicts[f.id]]
-    record("Critic", "DEMO_CHECKS_PASSED" if approved else "REJECTED", "Checked demonstration recipe arithmetic and exclusions; this is not scientific approval.", {"verdicts": verdicts, "approved_ids": [f.id for f in approved], "grounding_errors": grounding_errors, "grounding_checked": generation is not None}, "complete" if search else "mock")
-    impact = impact_agent.run(request, approved)
-    record("Impact", "IMPACT_CALCULATED" if approved else "BLOCKED", "Nutrition and sensory measurements are unavailable.", impact)
-    controls = [build_formula(request, "B0", None, False), build_formula(request, "A0", None)]
-    if any(critic.run(request, controls).values()):
-        controls = []
-    return RunResult(run_id=str(uuid4()), created_at=datetime.now(timezone.utc).isoformat(), mode=mode, retrieval=metadata, generation=generation, request=request, status="report_ready" if approved else "insufficient_data", trace=trace, sensory_map=sensory, evidence=evidence, formulations=approved, controls=controls, impact=impact, limitations=limitations)
+    else:
+        impact = impact_agent.run(state["request"], accepted)
+        entry = step("Impact", "IMPACT_CALCULATED" if accepted else "BLOCKED",
+                     "Nutrition and sensory measurements are unavailable.", impact)
+    return dict(impact=impact, trace=state["trace"]+[entry], route=END,
+                status="report_ready" if accepted else "insufficient_data")
+
+
+NODES = {"Profile": prepare, "Retrieval": lookup, "Chemistry": explain,
+         "Recipe": screen, "Critic": review, "Impact": summarize}
+
+
+def compile_graph():
+    graph = StateGraph(State, context_schema=Services)
+    graph.add_edge(START, "Profile")
+    for name, node in NODES.items():
+        graph.add_node(name, node)
+        graph.add_conditional_edges(name, lambda state: state["route"], [*NODES, END])
+    return graph.compile()
+
+
+WORKFLOW = compile_graph()
+
+
+def run_workflow(request: RunRequest, search=None, generation_provider=None, search_version=None) -> RunResult:
+    from ..report_interpretation import interpret
+    state = WORKFLOW.invoke({"request": request, "status": "insufficient_data"},
+                            config={"recursion_limit": 12},
+                            context=Services(search, generation_provider, search_version))
+    latest = {row.agent: row for row in state["trace"]}
+    trace = [latest.get(name) or step(name, "BLOCKED", "Upstream checks blocked execution.", {}, "blocked")
+             for name in NODES]
+    result = RunResult(run_id=str(uuid4()), created_at=datetime.now(timezone.utc).isoformat(),
+                       mode=state["mode"], request=state["request"], retrieval=state["metadata"],
+                       generation=state.get("generation"), trace=trace, status=state["status"],
+                       sensory_map=state["sensory"], evidence=state["evidence"],
+                       formulations=state.get("formulas", []), controls=state.get("controls", []),
+                       impact=state.get("impact") or impact_agent.run(request, []),
+                       limitations=state["limitations"])
+    return result.model_copy(update={"interpretation": interpret(result)})
