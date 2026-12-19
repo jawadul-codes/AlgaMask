@@ -1,0 +1,244 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "threads": 12,
+  "python": "3.13.7",
+  "packages": {
+    "torch": "2.14.1",
+    "faiss-cpu": "1.15.1",
+    "sentence-transformers": "6.2.0",
+    "fastapi": "0.147.0",
+    "pydantic": "2.14.1"
+  },
+  "manifest": {
+    "content_hash": "4def7350defe9f827b2cfc2427bc7c8560b1d2b73d287aa2962c9df817726645",
+    "count": 60,
+    "dataset_hash": "0c10164b9fa0c1cfb747aeeae2f1f172e47a43351a003419c35489381b9b2e4a",
+    "dataset_version": "0.1.0-rc.12",
+    "development_only": true,
+    "embedding": {
+      "device": "cpu",
+      "dimensions": 384,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalized": true,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "files": {
+      "documents.json": "209cefdefd93077ce23b50268d93edb0883a2449b9d6469f8e5669e96c0ac653",
+      "vectors.faiss": "c2b4dc5ab88156c5c2b4e6dedf8f2287b63d50fb9c06f49fec61740d17d9d380"
+    },
+    "format_version": 1,
+    "index_type": "IndexFlatIP",
+    "index_version": "0.1.0-dev.11",
+    "metric": "cosine",
+    "text_version": "claim-source-location-matrix-species-v2"
+  },
+  "reranker": false,
+  "provider": "extractive",
+  "load_seconds": 12.189,
+  "cold_ms": 12389.66,
+  "median_ms": 169.99,
+  "p95_ms": 186.98,
+  "runs": [
+    {
+      "ms": 200.53,
+      "status": "report_ready",
+      "ids": [
+        "S25-1-MW30",
+        "S25-1-PF30",
+        "S25-2-MW30"
+      ],
+      "queries": 7,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 178.44,
+      "status": "report_ready",
+      "ids": [
+        "S25-1-MW30",
+        "S25-1-PF30",
+        "S25-2-MW30"
+      ],
+      "queries": 7,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 168.82,
+      "status": "report_ready",
+      "ids": [
+        "S25-1-MW30",
+        "S25-1-PF30",
+        "S25-2-MW30"
+      ],
+      "queries": 7,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 166.66,
+      "status": "insufficient_data",
+      "ids": [],
+      "queries": 8,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 171.28,
+      "status": "report_ready",
+      "ids": [
+        "S25-1-MW30",
+        "S25-1-PF30",
+        "S25-2-MW30"
+      ],
+      "queries": 7,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 163.38,
+      "status": "report_ready",
+      "ids": [
+        "S25-1-MW30",
+        "S25-1-PF30",
+        "S25-2-MW30"
+      ],
+      "queries": 7,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 166.99,
+      "status": "insufficient_data",
+      "ids": [],
+      "queries": 8,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 175.53,
+      "status": "report_ready",
+      "ids": [
+        "S25-1-MW30",
+        "S25-1-PF30",
+        "S25-2-MW30"
+      ],
+      "queries": 7,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 186.98,
+      "status": "report_ready",
+      "ids": [
+        "S25-1-MW30",
+        "S25-1-PF30",
+        "S25-2-MW30"
+      ],
+      "queries": 7,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 171.16,
+      "status": "insufficient_data",
+      "ids": [],
+      "queries": 8,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 174.75,
+      "status": "report_ready",
+      "ids": [
+        "S25-1-MW30",
+        "S25-1-PF30",
+        "S25-2-MW30"
+      ],
+      "queries": 7,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 168.13,
+      "status": "report_ready",
+      "ids": [
+        "S25-1-MW30",
+        "S25-1-PF30",
+        "S25-2-MW30"
+      ],
+      "queries": 7,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    },
+    {
+      "ms": 166.0,
+      "status": "insufficient_data",
+      "ids": [],
+      "queries": 8,
+      "attempts": 1,
+      "citations": 8,
+      "stages": 6,
+      "timings": []
+    }
+  ],
+  "retrieval": {
+    "index": "0.1.0-dev.11",
+    "dataset_hash": "0c10164b9fa0c1cfb747aeeae2f1f172e47a43351a003419c35489381b9b2e4a",
+    "original": {
+      "n": 38,
+      "first": 38,
+      "top3": 38,
+      "mrr": 1.0,
+      "ndcg3": 1.0,
+      "median_ms": 16.38,
+      "p95_ms": 18.68
+    },
+    "additional": {
+      "n": 18,
+      "first": 16,
+      "top3": 17,
+      "mrr": 0.9306,
+      "ndcg3": 0.9239,
+      "median_ms": 15.46,
+      "p95_ms": 192.97
+    },
+    "combined": {
+      "n": 56,
+      "first": 54,
+      "top3": 55,
+      "mrr": 0.9777,
+      "ndcg3": 0.9756,
+      "median_ms": 16.11,
+      "p95_ms": 19.5
+    },
+    "safety_passed": 18,
+    "safety_total": 18,
+    "failures": []
+  }
+}
