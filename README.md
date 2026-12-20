@@ -146,6 +146,8 @@ This checks backend tests, Flutter analysis/tests/build, dataset/index integrity
 real retrieval workflows and database backup/restore. Add `--mode production` to
 check production gates; the current candidate correctly fails that check.
 
+See the [evidence integrity guide](docs/EVIDENCE_INTEGRITY.md) and [correction report](docs/ORCHESTRATION_CORRECTION_REPORT.md).
+
 ## Project map
 
 - `apps/flutter/`: local web client and tests.

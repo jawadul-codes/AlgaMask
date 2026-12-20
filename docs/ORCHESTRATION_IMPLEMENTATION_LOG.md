@@ -6,7 +6,9 @@ Plan: replace agents/supervisor.py with a compiled StateGraph, reuse generation,
 
 Baseline: Python 3.13.7, Windows, default auto retrieval with BM25 + dense fallback, extractive. 353 passed / 80 opt-in skipped in 34.60 s, Flutter 45 passed in ~7 s, safety 18/18. See benchmarks/orchestration for machine and artifact metadata. No baseline node timers or scientific panel labels.
 
-## Implementation and review map
+For subsequent main integration see the [correction report](ORCHESTRATION_CORRECTION_REPORT.md).
+
+## Initial implementation and review map
 
 Branch codex/agentic-orchestration-upgrade starts at b2e41ce. Local commits follow the six upgrade boundaries. Nothing was pushed or deployed.
 

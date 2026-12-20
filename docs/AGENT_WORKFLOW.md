@@ -24,7 +24,8 @@ The opt-in client test writes a screening. Use a disposable local database. For 
 |---|---|---|
 | Invalid request or blocked preflight | Stop before graph | None |
 | Missing diagnosis or intervention evidence | Retrieval ends with insufficient_data | None |
-| Invalid draft, unknown chunk or unavailable provider | Critic requests exact notes and valid IDs from Chemistry, then checks again | One shared attempt |
+| Provider unavailable, connection failure, missing model or timeout | Critic blocks generation | None |
+| Invalid draft or unknown chunk | Critic requests exact notes and valid IDs from Chemistry, then checks again | One shared attempt |
 | Changed validated citation metadata | Critic ends with generation_failed | None |
 | Mismatched grid controls | Critic sends Recipe the verified first candidate for control reconstruction | Same shared attempt |
 | Empty feasible set | Critic rejects, Impact records blocked result, insufficient_data | None |

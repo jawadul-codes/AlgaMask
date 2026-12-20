@@ -17,7 +17,9 @@ flutter build web --no-pub --release --no-wasm-dry-run --dart-define=API_BASE_UR
 
 Baseline harness is at f145d3b. Compare on the same device, model cache, data and provider with the [paired results](ORCHESTRATION_BENCHMARKS.md). For production supply the actual HTTPS backend URL. This preview targets loopback.
 
-## Results
+For current verification see the [correction report](ORCHESTRATION_CORRECTION_REPORT.md).
+
+## Initial results at e13b858
 
 Subsets overlap. Times for Python subsets sum the JUnit case durations. The opt-in integration test uses real cached embeddings. The separate Flutter HTTP smoke uses a session key double and the real backend, bypassing device persistence. No automated browser click-through was performed.
 
@@ -60,7 +62,7 @@ Subsets overlap. Times for Python subsets sum the JUnit case durations. The opt-
 | exhausted | Profile → Retrieval → Chemistry blocked → Critic request → Chemistry blocked → Critic stop | generation_failed |
 | impossible | Profile → Retrieval → Chemistry → Recipe empty → Critic rejected → Impact blocked | insufficient_data |
 | citation | Invented ID rejected twice, Critic stops before Recipe | generation_failed |
-| outage | Provider failed twice, Critic stops before Recipe | generation_failed |
+| outage | Provider failed once, Critic stops before Recipe | generation_failed |
 | retrieval failure | Profile → Retrieval exception | retrieval_failed |
 | isolated spirulina and chlorella | Six events each, separate request state | both report_ready |
 

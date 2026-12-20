@@ -1,5 +1,7 @@
 # AlgaMask orchestration
 
+[Evidence sealing](EVIDENCE_INTEGRITY.md) isolates the original records for the Critic and final validation.
+
 FastAPI retains request validation, preflight, job identity, storage and retry ownership. The supervisor compiles one in-process LangGraph StateGraph. Each invocation starts with fresh state and passes the existing search instance, generation provider and search version as runtime context. No graph checkpoint store or external tracing service is required. These six roles are Python nodes. Only explanation drafting can use an optional generative provider.
 
 ```mermaid
