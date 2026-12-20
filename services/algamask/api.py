@@ -4,6 +4,7 @@ import sqlite3
 import logging
 from datetime import date, datetime, timedelta, timezone
 from threading import Event, Thread
+from time import perf_counter
 from uuid import uuid4
 from typing import Annotated, Literal
 from pathlib import Path
@@ -20,7 +21,7 @@ from pydantic import BaseModel, Field
 
 from scoring import placeholder
 
-from .agents.supervisor import WorkflowFailure, run_workflow
+from .agents.supervisor import WorkflowFailure, final_failure, run_workflow
 from .report import render_report
 from .schemas import RunRequest, RunResult
 from . import formulation_engine
@@ -150,11 +151,19 @@ def execute(job, token, request, runtime=None):
         search = None if runtime.settings.mode == 'mock' else runtime.get_search()
         result = run_workflow(payload, search, runtime.generation_provider() if search else None,
                               formulation_engine.bound_search_version(job["context"]))
-        for event in result.timeline:
-            event.run_id = job_id
-        result = result.model_copy(update={'run_id': job_id, 'created_at': job['created_at']})
-        storage(store.finish, job_id, token, result)
-        return result
+        started, clock = datetime.now(timezone.utc), perf_counter()
+        try:
+            for event in result.timeline:
+                event.run_id = job_id
+            result = result.model_copy(update={'run_id': job_id, 'created_at': job['created_at']})
+            # Render before committing so serialization errors cannot leave a completed job.
+            response = JSONResponse(content=result.model_dump(mode='json', warnings='error'))
+            storage(store.finish, job_id, token, result)
+        except LeaseLost:
+            raise
+        except Exception as exc:
+            raise final_failure(job_id, result.timeline, started, clock) from exc
+        return response
     except LeaseLost:
         return existing_job_response(storage(store.job, job_id), request)
     except Exception as exc:

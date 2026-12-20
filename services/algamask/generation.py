@@ -5,6 +5,8 @@ Exact source-note matching is deliberate; free-form entailment is not claimed.
 """
 import hashlib
 import json
+from enum import StrEnum
+from urllib.error import HTTPError, URLError
 from typing import Literal, Protocol
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
@@ -58,6 +60,45 @@ class GroundedClaim(BaseModel):
     citation: Citation
 
 
+class Failure(StrEnum):
+    DRAFT = "INVALID_DRAFT"
+    STRUCTURE = "INVALID_STRUCTURED_OUTPUT"
+    CLAIM = "UNSUPPORTED_CLAIM"
+    MISSING = "MISSING_EVIDENCE_SELECTION"
+    CITATION = "CITATION_SELECTION_ERROR"
+    PROVIDER = "PROVIDER_UNAVAILABLE"
+    CONNECTION = "PROVIDER_CONNECTION_FAILED"
+    TIMEOUT = "PROVIDER_TIMEOUT"
+    MODEL = "MODEL_UNAVAILABLE"
+    EVIDENCE = "EVIDENCE_INTEGRITY_FAILURE"
+    INTERNAL = "INTERNAL_GENERATION_FAILURE"
+
+
+CORRECTABLE = frozenset({Failure.DRAFT, Failure.STRUCTURE, Failure.CLAIM, Failure.MISSING, Failure.CITATION})
+
+
+class GenerationError(ValueError):
+    def __init__(self, code: Failure, message: str):
+        self.code = code
+        super().__init__(message)
+
+
+def provider_error(exc: Exception) -> Failure:
+    if isinstance(exc, GenerationError):
+        return exc.code
+    if isinstance(exc, HTTPError):
+        return Failure.PROVIDER
+    if isinstance(exc, URLError):
+        return Failure.TIMEOUT if isinstance(exc.reason, TimeoutError) else Failure.CONNECTION
+    if isinstance(exc, TimeoutError):
+        return Failure.TIMEOUT
+    if isinstance(exc, ConnectionError):
+        return Failure.CONNECTION
+    if isinstance(exc, OSError):
+        return Failure.PROVIDER
+    return Failure.INTERNAL
+
+
 class GenerationResult(BaseModel):
     status: Literal["complete", "blocked"]
     method: Literal["extractive", "model_assisted"]
@@ -67,6 +108,12 @@ class GenerationResult(BaseModel):
     prompt_version: str = PROMPT_VERSION
     prompt_hash: str = PROMPT_HASH
     attempts: int
+    failure_code: Failure | None = None
+
+    @property
+    def correctable(self) -> bool:
+        return self.status == "blocked" and self.failure_code in CORRECTABLE and self.attempts < 2
+
     claims: list[GroundedClaim] = Field(default_factory=list)
     validation_errors: list[str] = Field(default_factory=list)
     limitation: str = "Statements reproduce retrieved evidence notes in their original matrix; they do not validate the requested recipe or dose."
@@ -118,9 +165,9 @@ class OllamaProvider:
             models = json.loads(response.read(1_000_000))["models"]
         match = next((m for m in models if m["name"] == self.model), None)
         if match is None:
-            raise ValueError("Configured Ollama model is not installed")
+            raise GenerationError(Failure.MODEL, "Configured Ollama model is not installed")
         if self.model_digest is not None and self.model_digest != match["digest"]:
-            raise ValueError("Model changed during generation retries")
+            raise GenerationError(Failure.MODEL, "Model changed during generation retries")
         self.model_digest = match["digest"]
         body = {"model": self.model, "stream": False, "format": "json",
                 "messages": [{"role": "system", "content": SYSTEM_PROMPT},
@@ -131,37 +178,40 @@ class OllamaProvider:
         with self._opener.open(request, timeout=25) as response:
             raw = response.read(256_001)
         if len(raw) > 256_000:
-            raise ValueError("Generation response exceeds size limit")
+            raise GenerationError(Failure.PROVIDER, "Generation response exceeds size limit")
         result = json.loads(raw)
         if result.get("done") is not True:
-            raise ValueError("Generation did not complete")
-        return json.loads(result["message"]["content"])
+            raise GenerationError(Failure.PROVIDER, "Generation did not complete")
+        try:
+            return json.loads(result["message"]["content"])
+        except (json.JSONDecodeError, TypeError) as exc:
+            raise GenerationError(Failure.STRUCTURE, "Invalid generated JSON") from exc
 
 
 def validate_draft(draft: DraftExplanation, evidence: list[EvidenceHit], dataset_hash: str) -> list[GroundedClaim]:
     by_id = {hit.chunk_id: hit for hit in evidence}
     if len(by_id) != len(evidence):
-        raise ValueError("Duplicate evidence IDs")
+        raise GenerationError(Failure.EVIDENCE, "Duplicate evidence IDs")
     if not draft.claims:
-        raise ValueError("No supported claims were generated")
+        raise GenerationError(Failure.MISSING, "No supported claims were generated")
     if len({c.chunk_id for c in draft.claims}) != len(draft.claims):
-        raise ValueError("Duplicate claim citations")
+        raise GenerationError(Failure.DRAFT, "Duplicate claim citations")
     claims = []
     for i, claim in enumerate(draft.claims, 1):
         hit = by_id.get(claim.chunk_id)
         if hit is None:
-            raise ValueError("Citation is outside this run's retrieved context")
+            raise GenerationError(Failure.CITATION, "Citation is outside this run's retrieved context")
         if claim.text != hit.claim_summary:
-            raise ValueError("Claim text differs from the cited evidence note")
+            raise GenerationError(Failure.CLAIM, "Claim text differs from the cited evidence note")
         if hit.chunk_tag not in {"diagnosis", "intervention"}:
-            raise ValueError("Invalid evidence section")
+            raise GenerationError(Failure.EVIDENCE, "Invalid evidence section")
         citation = Citation(**{key: getattr(hit, key) for key in Citation.model_fields if key != "dataset_hash"}, dataset_hash=dataset_hash)
         claims.append(GroundedClaim(claim_id=f"C{i}", section=hit.chunk_tag, text=claim.text, citation=citation))
     expected = {hit.chunk_tag for hit in evidence}
     if not expected.issubset({c.section for c in claims}):
-        raise ValueError("Explanation omitted a retrieved evidence family")
+        raise GenerationError(Failure.MISSING, "Explanation omitted a retrieved evidence family")
     if "CHK-NO-MASK" in by_id and not any(c.citation.chunk_id == "CHK-NO-MASK" for c in claims):
-        raise ValueError("Explanation omitted the masking evidence limitation")
+        raise GenerationError(Failure.MISSING, "Explanation omitted the masking evidence limitation")
     return claims
 
 
@@ -169,24 +219,47 @@ def generate_explanation(request: dict, rows: list[dict], dataset_hash: str,
                          provider: GenerationProvider | None = None, *,
                          single_step=False, previous: GenerationResult | None = None) -> GenerationResult:
     provider = provider or ExtractiveProvider()
+    if previous is not None and not previous.correctable:
+        return previous
     errors = list(previous.validation_errors) if previous else []
     claims = []
-    first = 2 if previous else 1
-    for attempt in range(first, first + 1 if single_step else 3):
+    code = None
+    attempt = previous.attempts if previous else 0
+    while attempt < 2:
         try:
             hits = [EvidenceHit.model_validate(row) for row in rows]
-            payload = {"request": request, "evidence": [h.model_dump() for h in hits]}
-            if errors:
-                payload["correction"] = "Previous output failed validation. Return only exact supplied evidence notes and valid supplied chunk IDs."
-            draft = DraftExplanation.model_validate(provider.generate(payload))
-            claims = validate_draft(draft, hits, dataset_hash)
+        except (ValueError, TypeError):
+            code = Failure.EVIDENCE
+            errors.append(code.value)
             break
-        except (ValueError, OSError, RuntimeError, KeyError, TypeError) as exc:
-            # Do not export provider response bodies, URLs with secrets, or credentials.
-            errors.append(f"Attempt {attempt}: {type(exc).__name__}; generation or grounding validation failed")
+        payload = {"request": request, "evidence": [h.model_dump() for h in hits]}
+        if errors:
+            payload["correction"] = "Previous output failed validation. Return only exact supplied evidence notes and valid supplied chunk IDs."
+        attempt += 1
+        try:
+            raw = provider.generate(payload)
+        except Exception as exc:
+            # Never expose remote payloads, credentials or exception messages.
+            code = provider_error(exc)
+        else:
+            try:
+                draft = DraftExplanation.model_validate(raw)
+            except ValueError:
+                code = Failure.STRUCTURE
+            else:
+                try:
+                    claims = validate_draft(draft, hits, dataset_hash)
+                except GenerationError as exc:
+                    code = exc.code
+                else:
+                    code = None
+                    break
+        errors.append(f"Attempt {attempt}: {code.value}")
+        if single_step or code not in CORRECTABLE:
+            break
     return GenerationResult(status="complete" if claims else "blocked", method=provider.method,
                             provider=provider.name, model=provider.model, model_digest=provider.model_digest,
-                            attempts=attempt, claims=claims, validation_errors=errors)
+                            attempts=attempt, failure_code=code, claims=claims, validation_errors=errors)
 
 
 def critique_explanation(result: GenerationResult, rows: list[dict], dataset_hash: str) -> list[str]:

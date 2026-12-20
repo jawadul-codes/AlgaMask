@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from time import perf_counter
 from typing import Any, TypedDict
@@ -9,6 +9,7 @@ from langgraph.runtime import Runtime
 
 from .. import formulation_engine
 from ..generation import GenerationResult
+from .evidence_seal import EvidenceSeal
 from ..optimizer import build_formula
 from ..schemas import (
     AgentEvent,
@@ -26,6 +27,7 @@ class Services:
     search: Any
     provider: Any
     version: str | None
+    seal: EvidenceSeal = field(default_factory=EvidenceSeal)
 
 
 class State(TypedDict, total=False):
@@ -47,6 +49,7 @@ class State(TypedDict, total=False):
     status: str
     route: str
     correction: str | None
+    integrity_error: bool
     provenance_error: bool
 
 
@@ -97,6 +100,8 @@ def lookup(state: State, runtime: Runtime[Services]):
             ):
                 raise ValueError("Evidence provenance mismatch")
         metadata["searches"] = searches
+        runtime.context.seal.capture(evidence, metadata)
+        evidence, metadata = runtime.context.seal.read()
         mode = "rag_development" if metadata["development_only"] else "rag"
         limitations = [
             "Cited explanations use local retrieval; sensory effects and flavour masking remain unmeasured.",
@@ -165,18 +170,26 @@ def explain(state: State, runtime: Runtime[Services]):
     search, generation_provider = runtime.context.search, runtime.context.provider
     generation = None
     grounding_errors = []
+    integrity_error = False
     provenance_error = False
     if search is not None:
+        working = runtime.context.seal.rows()
         generation = chemistry.explain(
-            request, evidence, metadata["dataset_hash"], generation_provider, previous=state.get("generation")
+            request, working, metadata["dataset_hash"], generation_provider, previous=state.get("generation")
         )
-        grounding_errors = critic.check_grounding(generation, evidence, metadata["dataset_hash"])
+        original, provenance = runtime.context.seal.read()
+        integrity_error = not runtime.context.seal.unchanged(working)
+        grounding_errors = critic.check_grounding(generation, original, provenance["dataset_hash"])
+        if integrity_error:
+            provenance_error = True
+            grounding_errors = ["EVIDENCE_INTEGRITY_MISMATCH"]
         if grounding_errors and generation.status == "complete":
             provenance_error = True
             generation = generation.model_copy(update={"claims": [], "status": "blocked"})
         entry = step(
             "Chemistry",
             "EXPLANATION_GENERATED" if not grounding_errors else "GENERATION_BLOCKED",
+            "Generation stopped without a validated explanation." if grounding_errors else
             "Selected source-scoped evidence statements and validated their citations.",
             generation.model_dump(),
             "complete" if not grounding_errors else "blocked",
@@ -194,6 +207,7 @@ def explain(state: State, runtime: Runtime[Services]):
     return dict(
         generation=generation,
         provenance_error=provenance_error,
+        integrity_error=integrity_error,
         candidates=candidates,
         trace=state["trace"] + [entry],
         status="generation_failed" if grounding_errors else "insufficient_data",
@@ -254,19 +268,22 @@ def correct(state, target):
 def review(state: State, runtime: Runtime[Services]):
     request, search = state["request"], runtime.context.search
     if state["status"] == "generation_failed":
-        if not state.get("correction") and not state["provenance_error"]:
+        if not state.get("correction") and not state["provenance_error"] and state["generation"].correctable:
             return correct(state, "Chemistry")
         entry = step(
             "Critic",
             "BLOCKED",
-            "Generation failed grounding checks.",
+            "Generation stopped before a validated explanation was available.",
             {"grounding_errors": ["Unvalidated explanation"]},
             "blocked",
         )
         return dict(trace=state["trace"] + [entry], route=END)
     formulas, controls, audit = state["formulas"], state["controls"], state["audit"]
     if search is not None:
-        if critic.check_grounding(state["generation"], state["evidence"], state["metadata"]["dataset_hash"]):
+        original, provenance = runtime.context.seal.read()
+        if not runtime.context.seal.matches(state["evidence"], state["metadata"]):
+            raise ValueError("EVIDENCE_INTEGRITY_MISMATCH")
+        if critic.check_grounding(state["generation"], original, provenance["dataset_hash"]):
             raise ValueError("Changed scientific output")
         policy_version = audit.get("search_version")
         ids = [f.id for f in formulas]
@@ -392,7 +409,7 @@ class WorkflowFailure(RuntimeError):
     def __init__(self, agent, timeline):
         self.timeline = timeline
         self.agent = agent
-        self.code = agent.lower() + "_failed"
+        self.code = "final_validation_failed" if agent == "Finalization" else agent.lower() + "_failed"
         super().__init__(self.code)
 
 
@@ -424,6 +441,13 @@ def guarded(name, node):
             reasons = [row.output["reason_code"]]
         elif name == "Critic" and decision == "BLOCKED" and state.get("correction"):
             reasons = ["CORRECTION_EXHAUSTED"]
+        generation = update.get("generation", state.get("generation"))
+        if generation and generation.failure_code and name in ("Chemistry", "Critic") and not failure:
+            reasons = [generation.failure_code.value]
+            if name == "Critic" and decision == "BLOCKED" and state.get("correction"):
+                reasons.append("CORRECTION_EXHAUSTED")
+        if name in ("Chemistry", "Critic") and update.get("integrity_error", state.get("integrity_error")):
+            reasons = ["EVIDENCE_INTEGRITY_MISMATCH"]
         event = AgentEvent(
             run_id=state["run_id"],
             agent=name,
@@ -467,8 +491,6 @@ WORKFLOW = compile_graph()
 def run_workflow(
     request: RunRequest, search=None, generation_provider=None, search_version=None
 ) -> RunResult:
-    from ..report_interpretation import interpret
-
     request = RunRequest.model_validate(request.model_dump())
     if search is None and request.protein_source != "auto":
         raise ValueError(
@@ -476,11 +498,50 @@ def run_workflow(
         )
     if request.experiment != "engineering_grid" and search is None:
         raise ValueError("Fixed experiment requires development retrieval; mock execution is not supported.")
+    services = Services(search, generation_provider, search_version)
+    run_id = str(uuid4())
     state = WORKFLOW.invoke(
-        {"run_id": str(uuid4()), "timeline": [], "request": request, "status": "insufficient_data"},
+        {"run_id": run_id, "timeline": [], "request": request, "status": "insufficient_data"},
         config={"recursion_limit": 12},
-        context=Services(search, generation_provider, search_version),
+        context=services,
     )
+    started, clock = datetime.now(timezone.utc), perf_counter()
+    try:
+        result = assemble_result(state, request)
+        if result.run_id != run_id or result.request != request:
+            raise ValueError("Result identity mismatch")
+        services.seal.validate_result(result)
+        if (result.status == "report_ready") != bool(result.formulations):
+            raise ValueError("Inconsistent final status")
+        if search is not None and state["timeline"][-1].agent == "Impact":
+            expected = formulation_engine.impact(result.formulations, result.controls, search.snapshot)
+            if any(result.impact[k] != v for k, v in expected.items()):
+                raise ValueError("Inconsistent final composition")
+        return result
+    except Exception as exc:
+        raise final_failure(run_id, state["timeline"], started, clock) from exc
+
+
+def final_failure(run_id, timeline, started, clock):
+    """Record a terminal validation event without registering a seventh graph node."""
+    code = "FINAL_VALIDATION_FAILED"
+    event = AgentEvent(
+        run_id=run_id, agent="Finalization", status="failed", sequence=len(timeline) + 1,
+        started_at=started.isoformat(), finished_at=datetime.now(timezone.utc).isoformat(),
+        duration_ms=round((perf_counter() - clock) * 1000, 3), attempt=1,
+        input_summary="Screening output", output_summary="Report could not be validated.",
+        decision=code, error_code=code, reason_codes=[code],
+        evidence_count=timeline[-1].evidence_count if timeline else 0,
+        candidate_count=timeline[-1].candidate_count if timeline else 0,
+        correction_attempt=timeline[-1].correction_attempt if timeline else 0,
+        correction_target=timeline[-1].correction_target if timeline else None,
+    )
+    return WorkflowFailure("Finalization", [*timeline, event])
+
+
+def assemble_result(state, request):
+    from ..report_interpretation import interpret
+
     latest = {row.agent: row for row in state["trace"]}
     trace = [
         latest.get(name) or step(name, "BLOCKED", "Upstream checks blocked execution.", {}, "blocked")
@@ -503,4 +564,7 @@ def run_workflow(
         impact=state.get("impact") or impact_agent.run(request, []),
         limitations=state["limitations"],
     )
-    return result.model_copy(update={"interpretation": interpret(result)})
+    # Nested models may have been modified in place after their original validation.
+    result = RunResult.model_validate(result.model_dump(warnings="error"))
+    result.interpretation = interpret(result)
+    return RunResult.model_validate_json(result.model_dump_json(warnings="error"))

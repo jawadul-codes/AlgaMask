@@ -35,7 +35,7 @@ def probe(name, expected, *, fault=None, missing=False, unavailable=False, **opt
         else:
             assert not result.formulations
         if fault:
-            assert provider.calls == 2
+            assert provider.calls == (1 if fault == "offline" else 2)
         if missing:
             assert result.generation is None
     assert [e.sequence for e in events] == list(range(1, len(events) + 1))

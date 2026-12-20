@@ -32,7 +32,7 @@ def test_critic_budget(fault):
     search = SearchDouble()
     result = supervisor.run_workflow(RunRequest(), search, provider)
     assert len(search.queries) == len(result.retrieval["searches"])
-    assert provider.calls == result.generation.attempts == 2
+    assert provider.calls == result.generation.attempts == (1 if fault == "offline" else 2)
     assert bool(result.formulations) == (fault == "recover")
     assert "private-provider-detail" not in result.model_dump_json()
     if fault != "recover":
