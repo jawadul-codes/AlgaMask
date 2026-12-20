@@ -16,7 +16,24 @@ def fail(*args, **kwargs):
     raise RuntimeError("private-failure")
 
 
+@pytest.mark.parametrize("field", ["label", "notes", "recipe_validated"])
+def test_untrusted_display_scope_is_rejected(monkeypatch, field):
+    assemble = supervisor.assemble_result
+
+    def corrupt(*args):
+        result = assemble(*args)
+        scope = next(iter(result.interpretation["evidence"].values()))
+        scope[field] = {"label": "Validated", "notes": ["Unverified override"], "recipe_validated": True}[field]
+        return result
+
+    monkeypatch.setattr(supervisor, "assemble_result", corrupt)
+    with pytest.raises(supervisor.WorkflowFailure, match="final_validation_failed"):
+        supervisor.run_workflow(RunRequest(), SearchDouble())
+
+
 @pytest.mark.parametrize("fault", [
+    lambda s: setattr(s["request"], "min_protein_g", 50),
+    lambda s: s["request"].exclusions.append("oats"),
     lambda s: setattr(s["formulas"][0], "total_g", 999),
     lambda s: setattr(s["formulas"][0].ingredients[0], "ingredient_id",
                       s["formulas"][0].ingredients[1].ingredient_id),
@@ -27,7 +44,7 @@ def fail(*args, **kwargs):
     lambda s: s["impact"].update(nutrition=None),
     lambda s: setattr(s["controls"][0], "total_g", 10),
     lambda s: s["metadata"].update(dataset_hash="fake"),
-], ids=["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F10", "F11"])
+], ids=["target", "exclusions", "F01", "F02", "F03", "F04", "F05", "F06", "F07", "F10", "F11"])
 def test_reject_invalid_final_state(monkeypatch, fault):
     invoke = supervisor.WORKFLOW.invoke
     original = []

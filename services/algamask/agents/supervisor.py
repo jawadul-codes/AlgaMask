@@ -501,16 +501,20 @@ def run_workflow(
     services = Services(search, generation_provider, search_version)
     run_id = str(uuid4())
     state = WORKFLOW.invoke(
-        {"run_id": run_id, "timeline": [], "request": request, "status": "insufficient_data"},
+        {"run_id": run_id, "timeline": [], "request": request.model_copy(deep=True), "status": "insufficient_data"},
         config={"recursion_limit": 12},
         context=services,
     )
     started, clock = datetime.now(timezone.utc), perf_counter()
     try:
         result = assemble_result(state, request)
-        if result.run_id != run_id or result.request != request:
+        if result.run_id != run_id or result.request != request or state["request"] != request:
             raise ValueError("Result identity mismatch")
         services.seal.validate_result(result)
+        from ..report_interpretation import evidence_scope
+        expected_scope = {e["chunk_id"]: evidence_scope(e, request) for e in result.evidence}
+        if result.interpretation.get("evidence") != expected_scope:
+            raise ValueError("Inconsistent evidence interpretation")
         if (result.status == "report_ready") != bool(result.formulations):
             raise ValueError("Inconsistent final status")
         if search is not None and state["timeline"][-1].agent == "Impact":

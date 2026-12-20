@@ -1,5 +1,10 @@
 # AlgaMask
 
+## Local MCP server
+
+The [AlgaMask Research MCP guide](docs/MCP.md) covers evidence search, preflight,
+screening and saved reports over Streamable HTTP at `http://127.0.0.1:8765/mcp`.
+
 ## Team preview in GitHub Codespaces
 
 1. In GitHub choose **Code → Codespaces → Create codespace** on the branch containing this setup.
