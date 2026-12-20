@@ -1,0 +1,3683 @@
+{
+  "os": "Windows-10-10.0.19045-SP0",
+  "cpu": "AMD64 Family 23 Model 113 Stepping 0, AuthenticAMD",
+  "python": "3.13.7",
+  "manifest": {
+    "content_hash": "4def7350defe9f827b2cfc2427bc7c8560b1d2b73d287aa2962c9df817726645",
+    "count": 60,
+    "dataset_hash": "0c10164b9fa0c1cfb747aeeae2f1f172e47a43351a003419c35489381b9b2e4a",
+    "dataset_version": "0.1.0-rc.12",
+    "development_only": true,
+    "embedding": {
+      "device": "cpu",
+      "dimensions": 384,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalized": true,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "files": {
+      "documents.json": "209cefdefd93077ce23b50268d93edb0883a2449b9d6469f8e5669e96c0ac653",
+      "vectors.faiss": "c2b4dc5ab88156c5c2b4e6dedf8f2287b63d50fb9c06f49fec61740d17d9d380"
+    },
+    "format_version": 1,
+    "index_type": "IndexFlatIP",
+    "index_version": "0.1.0-dev.11",
+    "metric": "cosine",
+    "text_version": "claim-source-location-matrix-species-v2"
+  },
+  "memory": {
+    "initial": [
+      24.922,
+      24.926
+    ],
+    "graph": [
+      77.734,
+      77.738
+    ],
+    "encoder": [
+      529.918,
+      530.871
+    ],
+    "index": [
+      530.707,
+      531.723
+    ],
+    "cold": [
+      537.715,
+      537.719
+    ],
+    "repeated": [
+      539.41,
+      539.609
+    ],
+    "final": [
+      540.262,
+      540.266
+    ]
+  },
+  "cold": {
+    "case": "valid",
+    "expected_ready": true,
+    "status": "report_ready",
+    "invalid_accepted": false,
+    "recoverable": false,
+    "recovered": null,
+    "corrections": 0,
+    "queries": 8,
+    "generation_calls": 1,
+    "ms": 230.154,
+    "trace": true,
+    "events": [
+      [
+        "Profile",
+        "UNMEASURED",
+        "completed",
+        [],
+        0.098
+      ],
+      [
+        "Retrieval",
+        "EVIDENCE_RETRIEVED",
+        "completed",
+        [],
+        185.653
+      ],
+      [
+        "Chemistry",
+        "EXPLANATION_GENERATED",
+        "completed",
+        [],
+        0.444
+      ],
+      [
+        "Recipe",
+        "RECIPES_SCREENED",
+        "completed",
+        [],
+        32.224
+      ],
+      [
+        "Critic",
+        "SCREENING_PASSED",
+        "completed",
+        [],
+        0.862
+      ],
+      [
+        "Impact",
+        "COMPOSITION_ESTIMATED",
+        "completed",
+        [],
+        1.571
+      ]
+    ],
+    "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+    "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+    "constraints": true,
+    "peak": 537.715,
+    "end": 537.715,
+    "process_peak": 537.719
+  },
+  "cold_ms": 18880.889,
+  "warm": [
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 232.574,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.056
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          187.348
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.595
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          36.412
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.12
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.398
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.324,
+      "end": 538.324,
+      "process_peak": 538.328
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 196.252,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.066
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          156.506
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.395
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          31.397
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.077
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.418
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.359,
+      "end": 538.359,
+      "process_peak": 538.363
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 193.853,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.053
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          160.978
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.402
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          26.399
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.785
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.503
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.359,
+      "end": 538.359,
+      "process_peak": 538.363
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 178.71,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.038
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          145.867
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.394
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          26.891
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.7
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.477
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.359,
+      "end": 538.359,
+      "process_peak": 538.363
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 205.491,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.038
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          164.236
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.407
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          33.296
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.217
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.018
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.367,
+      "end": 538.367,
+      "process_peak": 538.371
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 229.749,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.041
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          190.94
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.589
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          32.125
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.719
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.488
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.383,
+      "end": 538.383,
+      "process_peak": 538.387
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 209.728,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.05
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          175.23
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.432
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          28.278
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.716
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.502
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.422,
+      "end": 538.422,
+      "process_peak": 538.426
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 200.818,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.042
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          166.722
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.407
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          27.804
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.759
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.506
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.438,
+      "end": 538.438,
+      "process_peak": 538.441
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 201.133,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.041
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          162.993
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.405
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          29.891
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.08
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.379
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.438,
+      "end": 538.438,
+      "process_peak": 538.441
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 216.823,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.056
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          176.495
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.413
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          33.62
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.74
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.52
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.445,
+      "end": 538.445,
+      "process_peak": 538.449
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 225.273,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.04
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          188.822
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.398
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          28.792
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.865
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.296
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 538.75,
+      "end": 538.75,
+      "process_peak": 538.754
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 236.193,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.061
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          199.382
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.401
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          29.945
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.703
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.48
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.414,
+      "end": 539.414,
+      "process_peak": 539.418
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 234.519,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.062
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          174.865
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.411
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          39.347
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.095
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          13.988
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.438,
+      "end": 539.438,
+      "process_peak": 539.441
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 283.553,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.073
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          240.253
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.621
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          35.412
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.809
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.702
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.457,
+      "end": 539.457,
+      "process_peak": 539.461
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 220.343,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.045
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          184.582
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.399
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          29.279
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.799
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.522
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.52,
+      "end": 539.52,
+      "process_peak": 539.523
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 240.923,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.043
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          203.494
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.476
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          30.578
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.867
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.512
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.52,
+      "end": 539.52,
+      "process_peak": 539.523
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 252.825,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.072
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          190.356
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.544
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          52.766
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.299
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.314
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.52,
+      "end": 539.52,
+      "process_peak": 539.523
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 247.972,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.067
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          212.862
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.412
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          28.069
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.773
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.516
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.52,
+      "end": 539.52,
+      "process_peak": 539.523
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 210.166,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.047
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          174.948
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.401
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          28.631
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.71
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.76
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.582,
+      "end": 539.582,
+      "process_peak": 539.586
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 209.835,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.042
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          170.504
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.412
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          31.114
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.217
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.158
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.582,
+      "end": 539.582,
+      "process_peak": 539.586
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 209.366,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.053
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          174.452
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.421
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          27.875
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.745
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.778
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.582,
+      "end": 539.582,
+      "process_peak": 539.586
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 210.018,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.048
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          171.87
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.584
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          31.035
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.703
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.697
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.605,
+      "end": 539.605,
+      "process_peak": 539.609
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 214.4,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.041
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          181.215
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.406
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          27.045
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.716
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.5
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.605,
+      "end": 539.008,
+      "process_peak": 539.609
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 210.834,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.042
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          166.502
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.63
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          35.278
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.705
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.731
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.344,
+      "end": 539.344,
+      "process_peak": 539.609
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 226.634,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.079
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          191.303
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.423
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          28.54
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.755
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.51
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.41,
+      "end": 539.41,
+      "process_peak": 539.609
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 205.944,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.041
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          166.466
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.428
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          32.492
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.067
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.562
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.41,
+      "end": 539.41,
+      "process_peak": 539.609
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 217.23,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.068
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          175.386
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.438
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          32.638
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.152
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.652
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.41,
+      "end": 539.41,
+      "process_peak": 539.609
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 210.667,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.063
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          175.311
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.402
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          27.658
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.771
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.277
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.41,
+      "end": 539.41,
+      "process_peak": 539.609
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 210.759,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.046
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          177.151
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.407
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          27.44
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.721
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.491
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.41,
+      "end": 539.41,
+      "process_peak": 539.609
+    },
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 221.805,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.039
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          175.068
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.542
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          37.953
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.512
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.323
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.41,
+      "end": 539.41,
+      "process_peak": 539.609
+    }
+  ],
+  "faults": [
+    {
+      "case": "valid",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 270.49,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.068
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          223.89
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.626
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          38.76
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.167
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.537
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.473,
+      "end": 539.473,
+      "process_peak": 539.609
+    },
+    {
+      "case": "recover",
+      "expected_ready": true,
+      "status": "report_ready",
+      "invalid_accepted": false,
+      "recoverable": true,
+      "recovered": true,
+      "corrections": 1,
+      "queries": 8,
+      "generation_calls": 2,
+      "ms": 201.264,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.069
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          166.953
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.171
+        ],
+        [
+          "Critic",
+          "CORRECTION_REQUESTED",
+          "blocked",
+          [
+            "INVALID_DRAFT"
+          ],
+          0.025
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "corrected",
+          [],
+          0.367
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          26.812
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.719
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.513
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.473,
+      "end": 539.473,
+      "process_peak": 539.609
+    },
+    {
+      "case": "repeat",
+      "expected_ready": false,
+      "status": "generation_failed",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 1,
+      "queries": 8,
+      "generation_calls": 2,
+      "ms": 194.045,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.039
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          190.469
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.177
+        ],
+        [
+          "Critic",
+          "CORRECTION_REQUESTED",
+          "blocked",
+          [
+            "INVALID_DRAFT"
+          ],
+          0.025
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.136
+        ],
+        [
+          "Critic",
+          "BLOCKED",
+          "blocked",
+          [
+            "CORRECTION_EXHAUSTED"
+          ],
+          0.02
+        ]
+      ],
+      "peak": 539.652,
+      "end": 539.652,
+      "process_peak": 539.656
+    },
+    {
+      "case": "selection",
+      "expected_ready": false,
+      "status": "generation_failed",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 1,
+      "queries": 8,
+      "generation_calls": 2,
+      "ms": 194.119,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.046
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          189.697
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.205
+        ],
+        [
+          "Critic",
+          "CORRECTION_REQUESTED",
+          "blocked",
+          [
+            "INVALID_DRAFT"
+          ],
+          0.033
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.198
+        ],
+        [
+          "Critic",
+          "BLOCKED",
+          "blocked",
+          [
+            "CORRECTION_EXHAUSTED"
+          ],
+          0.032
+        ]
+      ],
+      "peak": 539.699,
+      "end": 539.699,
+      "process_peak": 539.703
+    },
+    {
+      "case": "missing",
+      "expected_ready": false,
+      "status": "insufficient_data",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 0,
+      "ms": 212.151,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.111
+        ],
+        [
+          "Retrieval",
+          "INSUFFICIENT_EVIDENCE",
+          "blocked",
+          [
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          208.897
+        ]
+      ],
+      "peak": 539.84,
+      "end": 539.84,
+      "process_peak": 539.844
+    },
+    {
+      "case": "unknown",
+      "expected_ready": false,
+      "status": "generation_failed",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 1,
+      "queries": 8,
+      "generation_calls": 2,
+      "ms": 184.43,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.061
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          180.302
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.175
+        ],
+        [
+          "Critic",
+          "CORRECTION_REQUESTED",
+          "blocked",
+          [
+            "INVALID_DRAFT"
+          ],
+          0.024
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.179
+        ],
+        [
+          "Critic",
+          "BLOCKED",
+          "blocked",
+          [
+            "CORRECTION_EXHAUSTED"
+          ],
+          0.02
+        ]
+      ],
+      "peak": 539.844,
+      "end": 539.844,
+      "process_peak": 539.848
+    },
+    {
+      "case": "citation",
+      "expected_ready": false,
+      "status": "generation_failed",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 215.077,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.039
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          211.789
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.436
+        ],
+        [
+          "Critic",
+          "BLOCKED",
+          "blocked",
+          [
+            "CITATION_PROVENANCE_MISMATCH"
+          ],
+          0.031
+        ]
+      ],
+      "peak": 539.844,
+      "end": 539.844,
+      "process_peak": 539.848
+    },
+    {
+      "case": "source_id",
+      "expected_ready": false,
+      "status": "report_ready",
+      "invalid_accepted": true,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 285.106,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.057
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          223.309
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.588
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          52.544
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.142
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.319
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.906,
+      "end": 539.906,
+      "process_peak": 539.91
+    },
+    {
+      "case": "source_url",
+      "expected_ready": false,
+      "status": "report_ready",
+      "invalid_accepted": true,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 310.17,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.107
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          255.122
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.682
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          45.157
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.208
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.71
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.906,
+      "end": 539.906,
+      "process_peak": 539.91
+    },
+    {
+      "case": "source_location",
+      "expected_ready": false,
+      "status": "report_ready",
+      "invalid_accepted": true,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 269.302,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.064
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          232.377
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.426
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          29.346
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.787
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.957
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.906,
+      "end": 539.906,
+      "process_peak": 539.91
+    },
+    {
+      "case": "claim_summary",
+      "expected_ready": false,
+      "status": "report_ready",
+      "invalid_accepted": true,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 237.805,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.101
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          197.423
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.485
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          31.717
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.719
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.455
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.906,
+      "end": 539.906,
+      "process_peak": 539.91
+    },
+    {
+      "case": "source_title",
+      "expected_ready": false,
+      "status": "report_ready",
+      "invalid_accepted": true,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 227.455,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.066
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          191.868
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.43
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          28.798
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.722
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.541
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.906,
+      "end": 539.906,
+      "process_peak": 539.91
+    },
+    {
+      "case": "chunk_id",
+      "expected_ready": false,
+      "status": "report_ready",
+      "invalid_accepted": true,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 184.909,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.041
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          151.96
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.4
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          26.87
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.711
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.522
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.906,
+      "end": 539.906,
+      "process_peak": 539.91
+    },
+    {
+      "case": "source_review_status",
+      "expected_ready": false,
+      "status": "report_ready",
+      "invalid_accepted": true,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 200.804,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.044
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          151.261
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.411
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          41.63
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          1.075
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          2.37
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 539.969,
+      "end": 539.969,
+      "process_peak": 539.973
+    },
+    {
+      "case": "nested",
+      "expected_ready": false,
+      "status": "report_ready",
+      "invalid_accepted": true,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 205.84,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.043
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          172.766
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.411
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          26.932
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.716
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.489
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 540.023,
+      "end": 540.023,
+      "process_peak": 540.027
+    },
+    {
+      "case": "during_correction",
+      "expected_ready": false,
+      "status": "report_ready",
+      "invalid_accepted": true,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 1,
+      "queries": 8,
+      "generation_calls": 2,
+      "ms": 211.735,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.045
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          175.48
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.222
+        ],
+        [
+          "Critic",
+          "CORRECTION_REQUESTED",
+          "blocked",
+          [
+            "INVALID_DRAFT"
+          ],
+          0.027
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "corrected",
+          [],
+          0.397
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          28.506
+        ],
+        [
+          "Critic",
+          "SCREENING_PASSED",
+          "completed",
+          [],
+          0.812
+        ],
+        [
+          "Impact",
+          "COMPOSITION_ESTIMATED",
+          "completed",
+          [],
+          1.503
+        ]
+      ],
+      "recipe": "d9765e2f3a25584db1811ff6aeeb3168355c53d9e1ab2143f9cdf0892147e583",
+      "nutrition": "ee9e1c95eb313beb77e15f5326f4dfe9473be486b643aab202ac491dd6c82154",
+      "constraints": true,
+      "peak": 540.133,
+      "end": 540.133,
+      "process_peak": 540.137
+    },
+    {
+      "case": "provenance",
+      "expected_ready": false,
+      "status": "retrieval_failed",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 0,
+      "ms": 166.685,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.052
+        ],
+        [
+          "Retrieval",
+          "RETRIEVAL_FAILED",
+          "failed",
+          [
+            "RETRIEVAL_FAILED"
+          ],
+          165.237
+        ]
+      ],
+      "peak": 540.133,
+      "end": 540.133,
+      "process_peak": 540.137
+    },
+    {
+      "case": "outage",
+      "expected_ready": false,
+      "status": "generation_failed",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 1,
+      "queries": 8,
+      "generation_calls": 2,
+      "ms": 164.398,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.057
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          160.748
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.139
+        ],
+        [
+          "Critic",
+          "CORRECTION_REQUESTED",
+          "blocked",
+          [
+            "INVALID_DRAFT"
+          ],
+          0.023
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.116
+        ],
+        [
+          "Critic",
+          "BLOCKED",
+          "blocked",
+          [
+            "CORRECTION_EXHAUSTED"
+          ],
+          0.02
+        ]
+      ],
+      "peak": 540.133,
+      "end": 540.133,
+      "process_peak": 540.137
+    },
+    {
+      "case": "timeout",
+      "expected_ready": false,
+      "status": "generation_failed",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 1,
+      "queries": 8,
+      "generation_calls": 2,
+      "ms": 164.775,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.037
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          161.243
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.14
+        ],
+        [
+          "Critic",
+          "CORRECTION_REQUESTED",
+          "blocked",
+          [
+            "INVALID_DRAFT"
+          ],
+          0.023
+        ],
+        [
+          "Chemistry",
+          "GENERATION_BLOCKED",
+          "blocked",
+          [
+            "GENERATION_BLOCKED"
+          ],
+          0.15
+        ],
+        [
+          "Critic",
+          "BLOCKED",
+          "blocked",
+          [
+            "CORRECTION_EXHAUSTED"
+          ],
+          0.02
+        ]
+      ],
+      "peak": 540.133,
+      "end": 540.133,
+      "process_peak": 540.137
+    },
+    {
+      "case": "retrieval",
+      "expected_ready": false,
+      "status": "retrieval_failed",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 1,
+      "generation_calls": 0,
+      "ms": 1.143,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.037
+        ],
+        [
+          "Retrieval",
+          "RETRIEVAL_FAILED",
+          "failed",
+          [
+            "RETRIEVAL_FAILED"
+          ],
+          0.053
+        ]
+      ],
+      "peak": 540.133,
+      "end": 540.133,
+      "process_peak": 540.137
+    },
+    {
+      "case": "formulation",
+      "expected_ready": false,
+      "status": "critic_failed",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 238.872,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.038
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          198.331
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.611
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "completed",
+          [],
+          36.496
+        ],
+        [
+          "Critic",
+          "CRITIC_FAILED",
+          "failed",
+          [
+            "CRITIC_FAILED"
+          ],
+          0.241
+        ]
+      ],
+      "peak": 540.199,
+      "end": 540.199,
+      "process_peak": 540.203
+    },
+    {
+      "case": "impossible",
+      "expected_ready": false,
+      "status": "insufficient_data",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 206.084,
+      "trace": true,
+      "events": [
+        [
+          "Profile",
+          "UNMEASURED",
+          "completed",
+          [],
+          0.065
+        ],
+        [
+          "Retrieval",
+          "EVIDENCE_RETRIEVED",
+          "completed",
+          [],
+          183.353
+        ],
+        [
+          "Chemistry",
+          "EXPLANATION_GENERATED",
+          "completed",
+          [],
+          0.636
+        ],
+        [
+          "Recipe",
+          "RECIPES_SCREENED",
+          "blocked",
+          [
+            "RECIPES_SCREENED"
+          ],
+          17.798
+        ],
+        [
+          "Critic",
+          "REJECTED",
+          "blocked",
+          [
+            "REJECTED"
+          ],
+          0.213
+        ],
+        [
+          "Impact",
+          "BLOCKED",
+          "blocked",
+          [
+            "BLOCKED"
+          ],
+          0.068
+        ]
+      ],
+      "peak": 540.199,
+      "end": 540.199,
+      "process_peak": 540.203
+    },
+    {
+      "case": "assembly",
+      "expected_ready": false,
+      "status": "ValueError",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 214.107,
+      "trace": false,
+      "events": [],
+      "peak": 540.199,
+      "end": 540.199,
+      "process_peak": 540.203
+    },
+    {
+      "case": "interpret",
+      "expected_ready": false,
+      "status": "RuntimeError",
+      "invalid_accepted": false,
+      "recoverable": false,
+      "recovered": null,
+      "corrections": 0,
+      "queries": 8,
+      "generation_calls": 1,
+      "ms": 223.265,
+      "trace": false,
+      "events": [],
+      "peak": 540.262,
+      "end": 540.262,
+      "process_peak": 540.266
+    }
+  ],
+  "claims": [
+    {
+      "case": "valid",
+      "expected": true,
+      "accepted": true,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "claim_summary",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "numeric",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "units",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "qualification",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "negative",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "species",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "invented",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "mechanism",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "unsupported",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "source_id",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "source_url",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "source_title",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "source_location",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "matrix",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "review_status",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "support_class",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "dataset_hash",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "chunk_id",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "duplicate",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": false
+    },
+    {
+      "case": "valid",
+      "expected": true,
+      "accepted": true,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "claim_summary",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "numeric",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "units",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "qualification",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "negative",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "species",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "invented",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "mechanism",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "unsupported",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "source_id",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "source_url",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "source_title",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "source_location",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "matrix",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "review_status",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "support_class",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "dataset_hash",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "chunk_id",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "duplicate",
+      "expected": false,
+      "accepted": false,
+      "size": 3,
+      "mixed": true
+    }
+  ],
+  "retrieval": {
+    "n": 56,
+    "first": 54,
+    "top3": 55,
+    "mrr": 0.9777,
+    "ndcg3": 0.9756,
+    "median_ms": 16.96,
+    "p95_ms": 30.51
+  }
+}

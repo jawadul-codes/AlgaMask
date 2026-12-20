@@ -1,3 +1,25 @@
+# Evidence integrity correction benchmarks
+
+See [complete measured tables](INTEGRITY_RESULTS.md), [before](../benchmarks/orchestration/integrity_before.json) and [after](../benchmarks/orchestration/integrity_after.json). These measurements supersede the initial memory limitation below.
+
+Run from the root using the existing rag environment and offline MiniLM cache. Use an empty var/base222 directory. No separate Git branch is required.
+
+```powershell
+git archive --format=zip --output=var/base222.zip e13b858 services
+Expand-Archive var/base222.zip var/base222
+.venv/Scripts/python.exe tools/benchmark_integrity.py before
+.venv/Scripts/python.exe tools/benchmark_integrity.py after
+.venv/Scripts/python.exe tools/summarize_integrity.py
+```
+
+Both fresh Python processes use the same local CPU, default screening request, development data, index, hybrid search, extractive provider and 30 uncached warm screenings. One cold measurement includes graph imports and encoder initialization. The benchmark bypasses API caching. No generative LLM is measured. Nearest-rank P95 uses the 29th observation after sorting 30 samples. Each fault has one run with controlled injection and real retrieval. Concurrent processes and filesystem caches can affect wall time. An initial baseline cold run took 51.59 s during parallel testing and was repeated to reduce contention. Single probe times cannot establish speedups.
+
+Windows GetProcessMemoryInfo measures current and peak process working set in MiB, including native libraries. Linux reproduction uses /proc/self/status. Memory pairs are current RSS and lifetime peak. Each run also samples RSS at entry, exit and approximately every 5 ms. Samples may miss short spikes. OS peaks are cumulative through each phase. These figures exclude hosted platform overhead and other processes. Measurements stop before separate retrieval accuracy checks. Warm growth includes retained benchmark rows.
+
+The independent mutation schedule in tools/benchmark_integrity.py uses reviewed development notes CHK-FST-2020-06719-SPI and CHK-NO-MASK with one targeted claim per trial. The suite tests 40 labelled sets containing 62 claim occurrences including repeats, 20 single-target trials and 20 with a valid companion. Two duplicate trials add a second copy. Labels follow explicit edits to values, qualifications, negative findings, units or citation fields. Raw claim validator fidelity stayed unchanged. The corrected graph now rejects changes to the evidence used for validation itself. These regression checks do not establish general scientific accuracy.
+
+The 24 workflow rows record fault name, expected readiness, outcome, recovery, execution time, calls and trace. Events contain agent, decision, status, reason codes and duration. Missing agents were skipped. During warm screening all six stages completed once in order. The sole recoverable case repairs the second draft. Persistent invalid drafts exhaust one correction. Mutation during correction injects corruption on that second attempt. Only Chemistry repeats under the injected draft scenarios, followed by Critic revalidation. Classification scores exact reason codes for eight predefined selection, draft, exhaustion, outage, citation and missing-evidence cases. Withheld results include valid no-match and raw baseline exceptions. Trace retention is scored separately. Percentages on fractions use percentage points.
+
 # Paired offline benchmark
 
 [Before](../benchmarks/orchestration/baseline.json) and [after](../benchmarks/orchestration/upgraded.json) include hardware, package versions, manifest hashes and raw timings. Same Windows CPU host, Python 3.13.7, Torch MiniLM CPU, BM25 + FAISS, rc.12 and dev.11, extractive generation. The optional cross-encoder was unavailable on both runs. The first screen includes model initialization and excludes module imports. Four repetitions of three requests then produce 12 warm observations. Nearest-rank p95 is their maximum. These are single process samples without HTTP or concurrency. Timing variation cannot establish a speedup.
