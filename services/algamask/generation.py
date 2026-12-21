@@ -9,7 +9,7 @@ import re
 from enum import StrEnum
 from http.client import HTTPException
 from urllib.error import HTTPError, URLError
-from typing import Literal, Protocol
+from typing import Annotated, Literal, Protocol
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
@@ -107,16 +107,32 @@ def provider_error(exc: Exception) -> Failure:
     return Failure.INTERNAL
 
 
+OPTIONS = {"temperature": 0, "seed": 42, "num_predict": 256, "num_ctx": 5120}
+Nanoseconds = Annotated[int, Field(ge=0, le=2**63 - 1)]
+
+
 class Inference(BaseModel):
     """Ollama durations in nanoseconds. Ignore message, reasoning and arbitrary fields."""
-    model_config = ConfigDict(strict=True)
-    total_duration: int | None = Field(default=None, ge=0)
-    load_duration: int | None = Field(default=None, ge=0)
-    prompt_eval_count: int | None = Field(default=None, ge=0)
-    prompt_eval_duration: int | None = Field(default=None, ge=0)
-    eval_count: int | None = Field(default=None, ge=0)
-    eval_duration: int | None = Field(default=None, ge=0)
-    tokens_per_second: float | None = None
+    model_config = ConfigDict(strict=True, allow_inf_nan=False)
+    total_duration: Nanoseconds | None = None
+    load_duration: Nanoseconds | None = None
+    prompt_eval_count: int | None = Field(default=None, ge=0, le=OPTIONS["num_ctx"])
+    prompt_eval_duration: Nanoseconds | None = None
+    eval_count: int | None = Field(default=None, ge=0, le=OPTIONS["num_predict"])
+    eval_duration: Nanoseconds | None = None
+    tokens_per_second: float | None = Field(default=None, ge=0, le=OPTIONS["num_predict"] * 1e9)
+
+    @classmethod
+    def from_response(cls, data):
+        try:
+            metrics = cls.model_validate(data)
+        except (ValueError, OverflowError):
+            raise GenerationError(Failure.TRANSPORT, "Invalid provider metrics") from None
+        # Never report a provider-supplied rate. Counts and durations are bounded above.
+        metrics.tokens_per_second = None
+        if metrics.eval_count is not None and metrics.eval_duration:
+            metrics.tokens_per_second = round(metrics.eval_count * 1e9 / metrics.eval_duration, 2)
+        return metrics
 
 
 class GenerationResult(BaseModel):
@@ -176,13 +192,12 @@ Never invent IDs, add prose, prescribe doses or claim recipe validation. Preserv
 negative findings and limitations. On correction, reconsider the failed selection.
 If no supported choice exists return an empty object."""
 SELECTION_HASH = hashlib.sha256(SELECTION_PROMPT.encode()).hexdigest()
-OPTIONS = {"temperature": 0, "seed": 42, "num_predict": 256, "num_ctx": 5120}
 
 
-def unique_selection(pairs):
+def unique_fields(pairs):
     values = dict(pairs)
     if len(values) != len(pairs):
-        raise ValueError("Duplicate selection field")
+        raise ValueError("Duplicate JSON field")
     return values
 
 
@@ -213,11 +228,15 @@ class OllamaProvider:
         try:
             with self._opener.open(request, timeout=timeout) as response:
                 raw = response.read(limit + 1)
+                if getattr(response, "length", None) and len(raw) <= limit:
+                    raise GenerationError(Failure.TRANSPORT, "Incomplete provider response")
             if len(raw) > limit:
                 raise GenerationError(Failure.SIZE, "Provider response exceeds size limit")
-            data = json.loads(raw)
+            data = json.loads(raw, object_pairs_hook=unique_fields)
             if not isinstance(data, dict):
                 raise TypeError
+            if "error" in data:
+                raise GenerationError(Failure.PROVIDER, "Local provider reported an error")
             return data
         except GenerationError:
             raise
@@ -230,15 +249,19 @@ class OllamaProvider:
 
     def _model(self, route):
         models = self._read(f"{self.base_url}/api/{route}", 5, 1_000_000).get("models")
-        if not isinstance(models, list) or any(not isinstance(m, dict) or not isinstance(m.get("name"), str) for m in models):
+        if not isinstance(models, list) or any(not isinstance(m, dict) or not isinstance(m.get("name"), str)
+                                               or not m["name"].strip() for m in models):
             raise GenerationError(Failure.TRANSPORT, "Invalid model inventory")
+        if sum(m["name"] == self.model for m in models) > 1:
+            raise GenerationError(Failure.TRANSPORT, "Ambiguous local model identity")
         match = next((m for m in models if m["name"] == self.model), None)
         if match is None:
             if route == "ps":
                 return None
             raise GenerationError(Failure.MODEL, "Configured Ollama model is not installed")
         digest = match.get("digest")
-        if not isinstance(digest, str) or not digest or match.get("remote_model") or match.get("remote_host"):
+        if (not isinstance(digest, str) or not digest or match.get("remote_model") or match.get("remote_host")
+                or match.get("model", self.model) != self.model):
             raise GenerationError(Failure.TRANSPORT, "Invalid local model identity")
         if self.model_digest is not None and self.model_digest != digest:
             raise GenerationError(Failure.IDENTITY, "Model changed during generation")
@@ -299,35 +322,34 @@ class OllamaProvider:
         request = Request(f"{self.base_url}/api/chat", data=json.dumps(body).encode(),
                           headers={"Content-Type": "application/json"}, method="POST")
         result = self._read(request, 45, 256_000)
-        if result.get("model", self.model) != self.model:
-            raise GenerationError(Failure.IDENTITY, "Unexpected response model")
         if result.get("done_reason") == "length":
             raise GenerationError(Failure.CONTEXT, "Generation reached token limit")
-        if result.get("done") is not True:
+        if result.get("done") is not True or result.get("done_reason", "stop") != "stop":
             raise GenerationError(Failure.PROVIDER, "Generation did not complete")
-        if (groups and "model" not in result) or not isinstance(result.get("message"), dict) or not isinstance(result["message"].get("content"), str):
-            raise GenerationError(Failure.TRANSPORT, "Missing provider message")
+        message = result.get("message")
+        if ("model" not in result or not isinstance(message, dict) or message.get("role") != "assistant"
+                or not isinstance(message.get("content"), str) or not message["content"].strip()
+                or message.get("tool_calls")):
+            raise GenerationError(Failure.TRANSPORT, "Invalid provider message")
+        if (result["model"] != self.model or result.get("digest", self.model_digest) != self.model_digest
+                or result.get("remote_model") or result.get("remote_host")):
+            raise GenerationError(Failure.IDENTITY, "Unexpected response model")
+        self.inference.append(Inference.from_response(result))
         try:
-            metrics = Inference.model_validate({k: result[k] for k in Inference.model_fields
-                                               if k in result and k != "tokens_per_second"})
-        except ValueError:
-            raise GenerationError(Failure.TRANSPORT, "Invalid provider metrics") from None
-        if metrics.eval_count is not None and metrics.eval_duration:
-            metrics.tokens_per_second = round(metrics.eval_count * 1e9 / metrics.eval_duration, 2)
-        self.inference.append(metrics)
-        try:
-            selection = json.loads(result["message"]["content"], object_pairs_hook=unique_selection)
+            selection = json.loads(message["content"], object_pairs_hook=unique_fields)
         except (ValueError, RecursionError) as exc:
             raise GenerationError(Failure.JSON, "Invalid generated JSON") from exc
-        if not groups:
-            return selection
-        if not isinstance(selection, dict) or selection.keys() - groups.keys() or not all(isinstance(v, str) for v in selection.values()):
-            raise GenerationError(Failure.STRUCTURE, "Invalid selection structure")
-        if selection.keys() != groups.keys():
-            raise GenerationError(Failure.MISSING, "Missing evidence selection")
-        if any(key not in groups[group] for group, key in selection.items()):
-            raise GenerationError(Failure.CITATION, "Unsupported evidence selection")
-        return {"claims": [{"chunk_id": selection[g], "text": by_id[selection[g]]} for g in groups]}
+        if groups:
+            if not isinstance(selection, dict) or selection.keys() - groups.keys() or not all(isinstance(v, str) for v in selection.values()):
+                raise GenerationError(Failure.STRUCTURE, "Invalid selection structure")
+            if selection.keys() != groups.keys():
+                raise GenerationError(Failure.MISSING, "Missing evidence selection")
+            if any(key not in groups[group] for group, key in selection.items()):
+                raise GenerationError(Failure.CITATION, "Unsupported evidence selection")
+            selection = {"claims": [{"chunk_id": selection[g], "text": by_id[selection[g]]} for g in groups]}
+        # Chat doesn't attest a digest. Reject tag replacement before releasing a draft.
+        self._model("tags")
+        return selection
 
 
 def validate_draft(draft: DraftExplanation, evidence: list[EvidenceHit], dataset_hash: str) -> list[GroundedClaim]:

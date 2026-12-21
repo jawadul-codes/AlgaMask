@@ -1,5 +1,6 @@
 """Summarize three benchmark logs, retaining failures in all latency statistics."""
 import argparse
+import hashlib
 import json
 from math import ceil
 from pathlib import Path
@@ -13,7 +14,8 @@ def summarize(rows, reference):
     warm = rows[1:]
     chats = [m for r in warm for m in r["transport"] if m["route"] == "chat"]
     successful = [(r, a) for r, a in zip(rows, reference) if r["grounded"]]
-    summary = dict(first_ms=rows[0]["chemistry_ms"], subsequent=len(warm),
+    summary = dict(first_ms=rows[0]["chemistry_ms"], first_screening_ms=rows[0]["screening_ms"],
+                   subsequent=len(warm), status_equal=sum(r["status"] == a["status"] for r, a in zip(rows, reference)),
                    grounded=len(successful), total=len(rows),
                    first_pass=sum(r["attempts"] == 1 and r["grounded"] for r in rows),
                    corrections=sum(r["attempts"] == 2 for r in rows),
@@ -38,11 +40,25 @@ def summarize(rows, reference):
     return summary
 
 
+def measurements(files, names):
+    """Keep reproducible per-run comparisons without duplicating full nutrition records."""
+    for name, (header, *rows) in zip(names, files):
+        yield dict(configuration=name, **header)
+        for sequence, row in enumerate(rows):
+            nutrition = json.dumps(row["nutrition"], sort_keys=True, allow_nan=False).encode()
+            yield dict(sequence=sequence, nutrition_sha256=hashlib.sha256(nutrition).hexdigest(),
+                       **{k: v for k, v in row.items() if k not in {"nutrition", "timeline", "limitations"}})
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("logs", type=Path, nargs=3, help="extractive, original, upgraded")
-    files = [[json.loads(line) for line in p.read_text(encoding="utf8").splitlines()]
-             for p in parser.parse_args().logs]
+    parser.add_argument("--matched", action="store_true", help="Require equal before/after sample counts")
+    parser.add_argument("--measurements", type=Path, help="Write a new compact JSONL archive")
+    args = parser.parse_args()
+    files = [[json.loads(line) for line in p.read_text(encoding="utf8").splitlines()] for p in args.logs]
+    if args.matched and len(set(map(len, files))) != 1:
+        parser.error("Different sample counts")
     if [f[0]["provider"] for f in files] != ["local_evidence_summary", "ollama", "ollama"]:
         parser.error("Expected extractive followed by two Ollama logs")
     if any(len(f) < 3 for f in files):
@@ -54,5 +70,13 @@ if __name__ == "__main__":
             parser.error("Different " + key)
     if len({r["digest"] for f in files[1:] for r in f[1:]}) != 1 or not files[1][1]["digest"]:
         parser.error("Missing or inconsistent model identity")
-    print(json.dumps({name: summarize(f[1:], files[0][1:])
-                      for name, f in zip(("extractive", "original", "upgraded"), files)}, indent=2))
+    names = ("extractive", "before_fix", "after_fix") if args.matched else ("extractive", "original", "upgraded")
+    result = {name: summarize(f[1:], files[0][1:]) for name, f in zip(names, files)}
+    if args.matched:
+        result["same_selection"] = sum(a["grounded"] and b["grounded"] and a["selected"] == b["selected"]
+                                       for a, b in zip(files[1][1:], files[2][1:]))
+    if args.measurements:
+        with args.measurements.open("x", encoding="utf8") as output:
+            for row in measurements(files, names):
+                print(json.dumps(row, allow_nan=False), file=output)
+    print(json.dumps(result, indent=2))

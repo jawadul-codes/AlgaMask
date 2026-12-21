@@ -1,0 +1,102 @@
+{
+  "extractive": {
+    "first_ms": 1.0,
+    "first_screening_ms": 2185.8,
+    "subsequent": 30,
+    "status_equal": 31,
+    "grounded": 31,
+    "total": 31,
+    "first_pass": 31,
+    "corrections": 0,
+    "recovered": 0,
+    "timeouts": 0,
+    "calls": 31,
+    "retrieval_calls": 235,
+    "peak_mib": 771.66,
+    "selected": 248,
+    "available": 248,
+    "recipes_equal": 31,
+    "nutrition_equal": 31,
+    "chemistry_ms": {
+      "median": 1.07,
+      "p95": 1.3
+    },
+    "screening_ms": {
+      "median": 518.33,
+      "p95": 2148.72
+    },
+    "prompt_eval_count": null,
+    "eval_count": null,
+    "load_duration": null,
+    "prompt_eval_duration": null,
+    "eval_duration": null,
+    "tokens_per_second": null
+  },
+  "before_fix": {
+    "first_ms": 27853.16,
+    "first_screening_ms": 32796.71,
+    "subsequent": 30,
+    "status_equal": 31,
+    "grounded": 31,
+    "total": 31,
+    "first_pass": 31,
+    "corrections": 0,
+    "recovered": 0,
+    "timeouts": 0,
+    "calls": 31,
+    "retrieval_calls": 235,
+    "peak_mib": 775.441,
+    "selected": 93,
+    "available": 248,
+    "recipes_equal": 31,
+    "nutrition_equal": 31,
+    "chemistry_ms": {
+      "median": 1894.79,
+      "p95": 5787.33
+    },
+    "screening_ms": {
+      "median": 3728.485,
+      "p95": 7169.9
+    },
+    "prompt_eval_count": 1067.5,
+    "eval_count": 45.0,
+    "load_duration": 2954300.0,
+    "prompt_eval_duration": 59368000.0,
+    "eval_duration": 1561302500.0,
+    "tokens_per_second": 28.92
+  },
+  "after_fix": {
+    "first_ms": 10773.18,
+    "first_screening_ms": 13315.1,
+    "subsequent": 30,
+    "status_equal": 31,
+    "grounded": 31,
+    "total": 31,
+    "first_pass": 31,
+    "corrections": 0,
+    "recovered": 0,
+    "timeouts": 0,
+    "calls": 31,
+    "retrieval_calls": 235,
+    "peak_mib": 776.156,
+    "selected": 93,
+    "available": 248,
+    "recipes_equal": 31,
+    "nutrition_equal": 31,
+    "chemistry_ms": {
+      "median": 1889.98,
+      "p95": 5772.85
+    },
+    "screening_ms": {
+      "median": 3793.0,
+      "p95": 7225.12
+    },
+    "prompt_eval_count": 1067.5,
+    "eval_count": 45.0,
+    "load_duration": 3126550.0,
+    "prompt_eval_duration": 70815500.0,
+    "eval_duration": 1578781500.0,
+    "tokens_per_second": 28.72
+  },
+  "same_selection": 31
+}

@@ -61,6 +61,12 @@ evidence/error history and blocked downstream steps. No formulations or controls
 returned. A configured model outage never silently switches to extractive mode.
 Local socket timeouts are 5 seconds for identity and 45 seconds for inference.
 
+The [provider response contract](LOCAL_LLM.md#provider-response-contract) is
+checked before scientific selection. An explicit error, abnormal termination,
+non-assistant response, malformed metric or changed model blocks the run.
+Only a valid provider envelope can reach the scientific correction path.
+See the [matched regression study](../benchmarks/local_llm/response_validation/README.md).
+
 HTML reports show the method and model, link claims to evidence entries, escape
 source content and preserve qualifications. SQLite stores the validated report.
 See the [local guide](LOCAL_LLM.md) for the schema, runtime checks and demonstration.

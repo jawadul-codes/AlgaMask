@@ -135,11 +135,12 @@ def test_ollama_transport_and_model_identity(monkeypatch):
         assert body["stream"] is False and body["format"] == "json"
         assert body["options"]["temperature"] == 0
         assert len(body["messages"]) == 2
-        return io.BytesIO(json.dumps({"done": True, "message": {"content": '{"claims":[]}'}}).encode())
+        return io.BytesIO(json.dumps({"done": True, "model": "model:tag",
+                                      "message": {"role": "assistant", "content": '{"claims":[]}'}}).encode())
     monkeypatch.setattr(provider._opener, "open", open_response)
     assert provider.generate({"evidence": []}) == {"claims": []}
     assert provider.model_digest == "sha256-test"
-    assert len(seen) == 2
+    assert len(seen) == 3
 
 
 def test_ollama_model_change_between_retries_is_rejected(monkeypatch):

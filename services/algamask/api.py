@@ -83,8 +83,11 @@ def generation_ready(request: Request):
         return {"status": "extractive", "provider": "extractive", "generation_ready": True}
     provider = runtime.generation_provider()
     info = provider.readiness()
-    if info.get("generation_ready") and provider.model_digest == runtime.verified_model_digest:
-        info["inference_verified"] = True
+    # Discovery cannot prove that a resident runner survived a restart.
+    verified = runtime.verified_model_digest
+    info["previously_verified"] = verified is not None
+    info["inference_verified"] = bool(verified and info.get("generation_ready")
+                                      and provider.model_digest == verified)
     return info
 
 

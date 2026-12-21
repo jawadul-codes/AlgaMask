@@ -91,7 +91,47 @@ To revert, stop Uvicorn, set `$env:ALGAMASK_GENERATION_PROVIDER='extractive'` an
 - Version evidence-selection-v2 uses temperature 0, seed 42, 5120 context, 256 predicted tokens and 5m keep-alive. A conservative input byte bound reserves output and template space. An over-budget input or length cutoff blocks generation. Socket timeouts are 5 s for discovery and 45 s for chat. The discovery and chat byte caps are 1,000,000 and 256,000. Cold starts can exceed the timeout. Warm the model explicitly before a demo, then repeat the real test. No retry occurs for provider, configuration, identity, capacity or transport faults.
 - Invalid generated JSON and invalid scientific selections can go through one Critic correction. Two failures end in generation_failed. Inspect generation.failure_code, validation_errors and timeline reason codes. No failed model run switches to extractive. Each completed message can contribute whitelisted inference counters. Durations are nanoseconds in inference, milliseconds in the timeline. The latter includes discovery and validation. Missing counters remain unavailable. The digest comes from discovery, since chat does not attest the weights independently.
 
+## Provider response contract
+
+The adapter uses non-streaming [Ollama chat](https://docs.ollama.com/api/chat).
+Treat any [error field](https://docs.ollama.com/api/errors) as a failed operation,
+including HTTP 200 with empty, null or malformed error values. Only boolean true
+can complete a response. A missing done_reason is tolerated for older envelopes
+when all other checks pass. If present it must be stop. Length means capacity
+exhaustion. Unknown reasons, cancellation and incomplete completion are terminal.
+The message must explicitly identify the assistant, contain nonblank text and
+have no tool calls. An omitted role cannot authenticate the speaker.
+
+|Failure|Examples|Action|
+|---|---|---|
+|PROVIDER_UNAVAILABLE|Error field, unsuccessful stop, HTTP 429 or server failure|Inspect local service and retry manually|
+|INVALID_PROVIDER_RESPONSE|Duplicate envelope keys, truncated body, invalid role, malformed inventory or counters|Check local API version and logs|
+|MODEL_UNAVAILABLE / MODEL_IDENTITY_CHANGED|Missing tag or HTTP 404, unexpected name, digest mismatch|Inspect local tags and running models before restart|
+|MODEL_CAPACITY_EXCEEDED|HTTP 413, length cutoff or input budget|Review evidence size without dropping mandatory groups|
+|PROVIDER_TIMEOUT / PROVIDER_CONNECTION_FAILED|Socket timeout, HTTP 408 or 504, refused connection|Check loopback service and loading time|
+|INVALID_GENERATED_JSON or invalid selection|Assistant content cannot be parsed or grounded|Critic may authorize one correction|
+
+No raw provider error or generated text is copied into a failure. Discovery
+checks the local tag before each attempt and again before accepting a selection.
+Digest changes or removal observed across the request block it. These two
+observations cannot detect a swap reversed between probes. The new
+`previously_verified` field records prior success in this backend runtime,
+even while disconnected. `inference_verified` additionally requires a ready
+probe matching that digest. Neither field asserts a new inference after an
+Ollama restart. Check model_loaded separately. A fresh backend forgets the
+in-memory verification but SQLite preserves older reports.
+
+Telemetry is optional. Missing or null counters are unknown. Integer durations
+must fit nonnegative signed 64-bit nanoseconds. Prompt and output counts are
+bounded by the configured context and prediction budgets. Numeric strings,
+bools, fractional counts, negative or nonfinite values fail closed. An optional
+rate must be finite and bounded. The stored rate always comes from count and
+duration. Zero elapsed time gives an unknown rate. Zero tokens over positive
+time gives zero. Counters never influence the evidence or formulation.
+
 ## Verification
+
+See [matched measurements and exact reproduction steps](../benchmarks/local_llm/response_validation/README.md).
 
 Use fresh output filenames. These commands assume the repository root, a running Ollama and the cached Torch assets. Set the local test flag only for intentional inference.
 
