@@ -1,0 +1,611 @@
+{
+  "commit": "526f24bfe2ed876f2151b9de498b49a041d3ae3f",
+  "python": "3.13.7",
+  "os": "Windows",
+  "cores": 12,
+  "input": {
+    "algae": "spirulina",
+    "inclusion_pct": 7,
+    "serving_g": 44,
+    "flavour": "citrus",
+    "protein_source": "auto",
+    "min_protein_g": 8,
+    "max_energy_kcal": 150,
+    "exclusions": []
+  },
+  "client_calls": 5,
+  "first": {
+    "ms": 1100.64,
+    "stages_ms": {
+      "health": 10.74,
+      "preflight": 228.22,
+      "submit": 843.29,
+      "result": 7.49,
+      "report": 6.66
+    },
+    "execution": null,
+    "run": "504c3674",
+    "trace_steps": 6,
+    "scientific": {
+      "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+      "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+      "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+      "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+    }
+  },
+  "warm": [
+    {
+      "ms": 1977.73,
+      "stages_ms": {
+        "health": 1.7,
+        "preflight": 247.48,
+        "submit": 1698.87,
+        "result": 13.96,
+        "report": 9.83
+      },
+      "execution": null,
+      "run": "c6dcada6",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2720.43,
+      "stages_ms": {
+        "health": 2.05,
+        "preflight": 371.55,
+        "submit": 2328.49,
+        "result": 8.95,
+        "report": 5.67
+      },
+      "execution": null,
+      "run": "3974428d",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 6813.49,
+      "stages_ms": {
+        "health": 1.29,
+        "preflight": 188.76,
+        "submit": 6601.33,
+        "result": 10.28,
+        "report": 6.73
+      },
+      "execution": null,
+      "run": "dd0ec32d",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2978.56,
+      "stages_ms": {
+        "health": 1.73,
+        "preflight": 239.61,
+        "submit": 2716.97,
+        "result": 9.08,
+        "report": 6.48
+      },
+      "execution": null,
+      "run": "7a76f387",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2746.21,
+      "stages_ms": {
+        "health": 2.33,
+        "preflight": 242.41,
+        "submit": 2484.1,
+        "result": 7.13,
+        "report": 6.1
+      },
+      "execution": null,
+      "run": "4fcfb8f6",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2907.2,
+      "stages_ms": {
+        "health": 1.51,
+        "preflight": 232.14,
+        "submit": 2648.19,
+        "result": 9.34,
+        "report": 10.17
+      },
+      "execution": null,
+      "run": "58a2eab0",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 4498.06,
+      "stages_ms": {
+        "health": 1.62,
+        "preflight": 215.43,
+        "submit": 4242.13,
+        "result": 27.02,
+        "report": 7.28
+      },
+      "execution": null,
+      "run": "994b8c79",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2676.9,
+      "stages_ms": {
+        "health": 2.33,
+        "preflight": 203.63,
+        "submit": 2454.03,
+        "result": 6.81,
+        "report": 6.11
+      },
+      "execution": null,
+      "run": "36f7f059",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2985.06,
+      "stages_ms": {
+        "health": 1.43,
+        "preflight": 176.55,
+        "submit": 2788.76,
+        "result": 8.09,
+        "report": 5.52
+      },
+      "execution": null,
+      "run": "0e56e660",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2678.04,
+      "stages_ms": {
+        "health": 1.45,
+        "preflight": 198.43,
+        "submit": 2361.57,
+        "result": 106.85,
+        "report": 5.58
+      },
+      "execution": null,
+      "run": "86c8af72",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2425.19,
+      "stages_ms": {
+        "health": 1.27,
+        "preflight": 178.26,
+        "submit": 2229.04,
+        "result": 6.68,
+        "report": 5.97
+      },
+      "execution": null,
+      "run": "9495f6ac",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2623.98,
+      "stages_ms": {
+        "health": 1.27,
+        "preflight": 175.62,
+        "submit": 2430.63,
+        "result": 6.75,
+        "report": 5.51
+      },
+      "execution": null,
+      "run": "25b7ecb0",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 3423.31,
+      "stages_ms": {
+        "health": 1.51,
+        "preflight": 201.07,
+        "submit": 3205.02,
+        "result": 6.58,
+        "report": 5.28
+      },
+      "execution": null,
+      "run": "3940ff2a",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2625.68,
+      "stages_ms": {
+        "health": 1.49,
+        "preflight": 173.88,
+        "submit": 2433.35,
+        "result": 7.47,
+        "report": 5.63
+      },
+      "execution": null,
+      "run": "fb622201",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2515.23,
+      "stages_ms": {
+        "health": 1.45,
+        "preflight": 184.89,
+        "submit": 2310.47,
+        "result": 7.61,
+        "report": 6.06
+      },
+      "execution": null,
+      "run": "db5501bd",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 3149.28,
+      "stages_ms": {
+        "health": 2.11,
+        "preflight": 233.66,
+        "submit": 2897.19,
+        "result": 6.74,
+        "report": 5.65
+      },
+      "execution": null,
+      "run": "7812cbe9",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 3357.88,
+      "stages_ms": {
+        "health": 1.39,
+        "preflight": 184.68,
+        "submit": 3151.95,
+        "result": 9.1,
+        "report": 5.96
+      },
+      "execution": null,
+      "run": "a20ae724",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2940.32,
+      "stages_ms": {
+        "health": 1.58,
+        "preflight": 207.19,
+        "submit": 2704.71,
+        "result": 17.82,
+        "report": 5.06
+      },
+      "execution": null,
+      "run": "6b97bbc1",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 5139.06,
+      "stages_ms": {
+        "health": 1.75,
+        "preflight": 196.65,
+        "submit": 4917.55,
+        "result": 9.86,
+        "report": 7.53
+      },
+      "execution": null,
+      "run": "6018df79",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 3475.63,
+      "stages_ms": {
+        "health": 1.66,
+        "preflight": 195.07,
+        "submit": 3260.47,
+        "result": 8.19,
+        "report": 5.86
+      },
+      "execution": null,
+      "run": "c686884a",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 3112.11,
+      "stages_ms": {
+        "health": 1.55,
+        "preflight": 186.74,
+        "submit": 2907.02,
+        "result": 7.07,
+        "report": 5.71
+      },
+      "execution": null,
+      "run": "030451a0",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 2202.91,
+      "stages_ms": {
+        "health": 1.4,
+        "preflight": 196.19,
+        "submit": 1988.41,
+        "result": 7.22,
+        "report": 5.67
+      },
+      "execution": null,
+      "run": "93c6db7f",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 3100.24,
+      "stages_ms": {
+        "health": 1.19,
+        "preflight": 174.05,
+        "submit": 2907.63,
+        "result": 7.48,
+        "report": 5.93
+      },
+      "execution": null,
+      "run": "4583e732",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 12934.58,
+      "stages_ms": {
+        "health": 1.45,
+        "preflight": 195.23,
+        "submit": 12719.11,
+        "result": 7.65,
+        "report": 6.75
+      },
+      "execution": null,
+      "run": "08fbe97f",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 4576.16,
+      "stages_ms": {
+        "health": 2.18,
+        "preflight": 239.54,
+        "submit": 4316.56,
+        "result": 7.95,
+        "report": 5.48
+      },
+      "execution": null,
+      "run": "9208deb8",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 6343.85,
+      "stages_ms": {
+        "health": 1.84,
+        "preflight": 234.47,
+        "submit": 6086.82,
+        "result": 9.17,
+        "report": 6.69
+      },
+      "execution": null,
+      "run": "df452294",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 5376.89,
+      "stages_ms": {
+        "health": 1.7,
+        "preflight": 208.23,
+        "submit": 5045.56,
+        "result": 110.31,
+        "report": 6.47
+      },
+      "execution": null,
+      "run": "cf0aa992",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 5001.17,
+      "stages_ms": {
+        "health": 1.85,
+        "preflight": 226.15,
+        "submit": 4732.75,
+        "result": 26.89,
+        "report": 7.92
+      },
+      "execution": null,
+      "run": "6c44e91b",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 3982.05,
+      "stages_ms": {
+        "health": 2.05,
+        "preflight": 240.23,
+        "submit": 3715.91,
+        "result": 10.15,
+        "report": 8.29
+      },
+      "execution": null,
+      "run": "f3371006",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    },
+    {
+      "ms": 4698.95,
+      "stages_ms": {
+        "health": 1.82,
+        "preflight": 181.13,
+        "submit": 4493.52,
+        "result": 9.97,
+        "report": 6.79
+      },
+      "execution": null,
+      "run": "a0920317",
+      "trace_steps": 6,
+      "scientific": {
+        "request": "7b115a0f09fa5a2e7d6d16d08d2c84a1edf7c7d8359a8838d04bd7d9fd240ddc",
+        "formulations": "ac6c494a4993b68999a9e37b8797ab68ddec6e25a2298cccb56ed9b3e64f5720",
+        "evidence": "8ef08734219ff71557325b738c3bc80ac2898844c43552d35dea8f4f3ce2ecdc",
+        "controls": "e25fbeec4bc00343f2195f0cd2a35ce6202656fb2c55ad289c7eaf19263cdbd5"
+      }
+    }
+  ],
+  "median_ms": 3106.175,
+  "p95_ms": 6813.49,
+  "replay_same_run": true
+}

@@ -184,8 +184,16 @@ def execute(job, token, request, runtime=None):
             worker.join(timeout=6)
 
 
+SubmissionKey = Annotated[str | None, Header(pattern=r'^[A-Za-z0-9_-]{16,128}$')]
+
+
 @app.post('/runs/preflight')
-def preflight(payload: RunRequest, request: Request):
+def preflight(payload: RunRequest, request: Request, idempotency_key: SubmissionKey = None):
+    if idempotency_key is not None:
+        try:
+            storage(request.app.state.run_store.check_submission, idempotency_key, payload)
+        except SubmissionConflict as exc:
+            raise HTTPException(409, detail={'code': 'submission_conflict', 'message': str(exc)}) from exc
     return preflight_with_runtime(payload, request.app.state.retrieval_runtime)
 
 
@@ -226,8 +234,7 @@ def require_feasible(payload, request, runtime=None, version=None):
 
 
 @app.post("/runs", response_model=RunResult)
-def create_run(payload: RunRequest, request: Request,
-               idempotency_key: Annotated[str | None, Header(pattern=r'^[A-Za-z0-9_-]{16,128}$')] = None):
+def create_run(payload: RunRequest, request: Request, idempotency_key: SubmissionKey = None):
     try:
         job, token = storage(request.app.state.run_store.reserve, idempotency_key or str(uuid4()), payload, execution_context(request),
                              lambda: require_feasible(payload, request))

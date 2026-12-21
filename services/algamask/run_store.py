@@ -101,7 +101,8 @@ class RunStore:
             self._expire(db)
             return self._job(db, job_id)
 
-    def reserve(self, key: str, request: RunRequest, context: dict, validate_new=None):
+    @staticmethod
+    def _submission_payload(request: RunRequest):
         values = request.model_dump(mode='json')
         if values['protein_source'] == 'auto':
             values.pop('protein_source')
@@ -112,15 +113,30 @@ class RunStore:
             values.pop('exclusion_mode')
         values['exclusions'] = sorted(set(values['exclusions']))
         payload = json.dumps(values, sort_keys=True, separators=(',', ':'))
-        digest = hashlib.sha256(payload.encode()).hexdigest()
+        return payload, hashlib.sha256(payload.encode()).hexdigest()
+
+    @staticmethod
+    def _check_key(db, key, digest):
+        row = db.execute("SELECT job_id, request_hash FROM jobs WHERE submission_key=?", (key,)).fetchone()
+        if row is None:
+            return None
+        if row[1] != digest:
+            raise SubmissionConflict('Submission key already belongs to different inputs.')
+        return row[0]
+
+    def check_submission(self, key: str, request: RunRequest):
+        """Detect conflicting replays without reserving a job for a preflight."""
+        _, digest = self._submission_payload(request)
+        with self.connection() as db:
+            self._check_key(db, key, digest)
+
+    def reserve(self, key: str, request: RunRequest, context: dict, validate_new=None):
+        payload, digest = self._submission_payload(request)
+
         def existing(db):
             self._expire(db)
-            row = db.execute("SELECT job_id, request_hash FROM jobs WHERE submission_key=?", (key,)).fetchone()
-            if row is None:
-                return None
-            if row[1] != digest:
-                raise SubmissionConflict('Submission key already belongs to different inputs.')
-            return self._job(db, row[0])
+            job_id = self._check_key(db, key, digest)
+            return self._job(db, job_id) if job_id else None
 
         if validate_new is not None:
             with self.connection() as db:

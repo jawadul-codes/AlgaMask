@@ -1,0 +1,605 @@
+{
+  "id": "AlgaMaskScreen01",
+  "name": "AlgaMask — Automated Formulation Screening",
+  "nodes": [
+    {
+      "id": "45f2864c-d802-5d70-98d4-391d4a36351f",
+      "name": "Authenticated webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -900,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "algamask/screen",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "d15be0b8-eeab-4830-87c8-0e039b4ff4ba",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "AlgaMaskHeader01",
+          "name": "AlgaMask Header"
+        }
+      }
+    },
+    {
+      "id": "f12ea4aa-127c-532e-b966-c137dd116926",
+      "name": "Validate envelope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const { body, headers } = $input.first().json;\nconst object = value => value !== null && typeof value === 'object' && !Array.isArray(value);\nconst uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;\nconst id = typeof body?.request_id === 'string' && uuid.test(body.request_id) ? body.request_id : null;\nconst valid = object(body) && id && object(body.formulation)\n  && Object.keys(body).every(k => ['request_id', 'include_report', 'formulation'].includes(k))\n  && (body.include_report === undefined || typeof body.include_report === 'boolean');\nconst jsonType = /^application\\/json(\\s*;|$)/i.test(headers['content-type'] || '');\nconst large = Number(headers['content-length']) > 16384 || JSON.stringify(body ?? '').length > 16384;\nconst state = {\n  request_id: id, start: Date.now(), stages: [], durations: {},\n  polls: 0, retries: 0, attempt: 0, screening_submitted: false,\n};\nif (!valid || !jsonType || large) {\n  return [{json: {...state, stage: 'validation', status: 'failed', code: 'INVALID_REQUEST',\n    http: large ? 413 : !jsonType ? 415 : 422}}];\n}\nreturn [{json: {...state, stage: 'health', formulation: body.formulation,\n  include_report: body.include_report ?? true}}];\n"
+      }
+    },
+    {
+      "id": "9ec21d48-3554-5aae-906f-558b7aa79daf",
+      "name": "Continue or respond",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -410,
+        0
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 3,
+        "output": "={{ $json.status ? 2 : $json.delay ? 1 : 0 }}"
+      }
+    },
+    {
+      "id": "84725013-af69-5f03-84ab-98d1f66b9a53",
+      "name": "Bounded wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -180,
+        260
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": "={{ $json.delay }}",
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "91e5c618-13e2-5a72-93ca-8cd1bdf4f327",
+      "name": "Dispatch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -150,
+        -120
+      ],
+      "parameters": {
+        "jsCode": "\nconst s = {...$input.first().json, sent:Date.now(), delay:0};\nif (s.stage === 'screening') s.screening_submitted = true;\nif (s.stage === 'poll') s.polls++;\nreturn [{json:s}];\n"
+      }
+    },
+    {
+      "id": "d96ba5b5-5e05-52cd-b650-bcf358de51c4",
+      "name": "Route stage",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        90,
+        -180
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 7,
+        "output": "={{ [\"health\", \"storage\", \"preflight\", \"screening\", \"poll\", \"result\", \"report\"].indexOf($json.stage) }}"
+      }
+    },
+    {
+      "id": "3eaf8dd5-bd52-5f0b-869b-1ea8754dcbf5",
+      "name": "Check development backend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        -630
+      ],
+      "parameters": {
+        "url": "http://127.0.0.1:8000/health",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "2ff9871f-bd0f-5866-a5cd-c194b3fba0b8",
+      "name": "Check storage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        -450
+      ],
+      "parameters": {
+        "url": "http://127.0.0.1:8000/storage/ready",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "4db5925d-19e0-574f-9bc8-afed75785db3",
+      "name": "Preflight formulation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        -270
+      ],
+      "parameters": {
+        "url": "http://127.0.0.1:8000/runs/preflight",
+        "options": {
+          "timeout": 60000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.formulation }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.request_id }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "58c9ca32-8af9-532b-8330-83483c2c38b4",
+      "name": "Submit with original key",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        -90
+      ],
+      "parameters": {
+        "url": "http://127.0.0.1:8000/runs",
+        "options": {
+          "timeout": 120000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        },
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.formulation }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.request_id }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "88e7793e-2584-5654-ab15-8539b2daf268",
+      "name": "Read pending job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        90
+      ],
+      "parameters": {
+        "url": "=http://127.0.0.1:8000/jobs/{{$json.job_id}}",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "54ee2cfb-e03c-5b96-a61d-1925136efbfe",
+      "name": "Retrieve saved result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        270
+      ],
+      "parameters": {
+        "url": "=http://127.0.0.1:8000/runs/{{$json.run_id}}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "34fbfcff-38df-522f-99b4-b6e977f4a02e",
+      "name": "Verify HTML report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        450
+      ],
+      "parameters": {
+        "url": "=http://127.0.0.1:8000/runs/{{$json.run_id}}/report",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7ed75fd2-bd73-5387-9dd6-ad2a129440c3",
+      "name": "Inspect outcome and feasibility",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "// Each HTTP attempt passes through Dispatch once. Explicit run indices avoid\n// following item links across multiple loop iterations or different branches.\nconst s = JSON.parse(JSON.stringify($('Dispatch').all(0, $runIndex)[0].json));\nconst {statusCode: http, headers = {}, body} = $input.first().json;\nconst stage = s.stage;\nconst now = Date.now();\ns.durations[stage] = (s.durations[stage] || 0) + now - s.sent;\nconst uuid = id => typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);\nconst output = fields => [{json: {...s, ...fields}}];\nfunction fail(code, status = 503, retryable = false) {\n  if (stage === 'report') return output({status:'partial', code:'REPORT_RETRIEVAL_FAILED', http:200, retryable});\n  return output({status:'failed', code, http:status, retryable});\n}\nfunction next(target) {\n  if (!s.stages.includes(stage)) s.stages.push(stage);\n  return output(target ? {stage:target, attempt:0} : {status:'completed', http:200});\n}\nfunction wait(target, minimum) {\n  const raw = headers['retry-after'];\n  const seconds = raw && !Number.isFinite(Number(raw)) ? (Date.parse(raw)-now)/1000 : Number(raw);\n  const delay = Math.max(minimum, Math.ceil(seconds || 0));\n  if (target === 'poll' && (s.polls >= 40 || now + delay*1000 >= s.deadline)) {\n    return output({status:'pending', http:202, code:'JOB_POLLING_TIMEOUT', retryable:true});\n  }\n  if (delay > 30) return fail('BACKEND_UNAVAILABLE', 503, true);\n  return output({stage:target, delay});\n}\nif (!http || [429,502,504].includes(http)) {\n  if (s.attempt < (['screening','preflight'].includes(stage) ? 1 : 2)) {\n    s.attempt++;\n    s.retries++;\n    return wait(stage, s.attempt);\n  }\n  return fail(({screening:'SCREENING_TIMEOUT',preflight:'PREFLIGHT_TIMEOUT',\n    result:'RESULT_RETRIEVAL_FAILED'})[stage] || 'BACKEND_UNAVAILABLE',503,true);\n}\nif (stage === 'report') {\n  if (http !== 200 || !/^text\\/html\\b/i.test(headers['content-type']) ||\n      typeof body !== 'string' || !body.includes('Run '+s.run_id) ||\n      !body.includes('<h2>Limitations</h2>') || !body.includes('Experimental screening only')) {\n    return fail('REPORT_RETRIEVAL_FAILED');\n  }\n  s.report = {available:true, content_type:'text/html', path:'/runs/'+s.run_id+'/report'};\n  return next();\n}\nlet data = body;\ntry {\n  if (typeof body === 'string') data = JSON.parse(body);\n} catch {\n  return fail('INVALID_BACKEND_RESPONSE',502);\n}\nif (http === 409) return fail('SUBMISSION_CONFLICT',409);\nif (http === 400 || http === 422) {\n  if (Array.isArray(data?.detail)) {\n    s.validation = data.detail.map(e => ({field:e?.loc?.slice?.(0,2), type:e?.type}));\n  }\n  if (data?.detail?.preflight) s.preflight = data.detail.preflight;\n  return fail('INVALID_REQUEST',422);\n}\nif (http !== 200 && !(stage === 'screening' && http === 202)) {\n  if (uuid(data?.detail?.job?.job_id)) s.job_id = data.detail.job.job_id;\n  if (data?.detail?.code === 'retrieval_unavailable') return fail('RETRIEVAL_UNAVAILABLE');\n  return fail(({storage:'STORAGE_UNAVAILABLE', screening:'SCREENING_FAILED',\n    poll:'SCREENING_FAILED', result:'RESULT_RETRIEVAL_FAILED'})[stage] || 'BACKEND_UNAVAILABLE');\n}\nconst invalid = () => fail('INVALID_BACKEND_RESPONSE',502);\nif (!data || typeof data !== 'object') return invalid();\nswitch (stage) {\n  case 'health':\n    if (data.status !== 'ok') return invalid();\n    if (data.mode !== 'development') return fail('UNSUPPORTED_RUNTIME');\n    if (!['ready','not_loaded'].includes(data.retrieval)) return fail('RETRIEVAL_UNAVAILABLE');\n    return next('storage');\n  case 'storage':\n    return data.status === 'ready' ? next('preflight') : fail('STORAGE_UNAVAILABLE');\n  case 'preflight':\n    if (typeof data.can_run !== 'boolean' || !Array.isArray(data.messages)) return invalid();\n    s.preflight = data;\n    if (!data.can_run) return output({http:200,status:'blocked',code:'PREFLIGHT_BLOCKED'});\n    return next('screening');\n  case 'screening':\n    if (http === 202) {\n      if (!uuid(data.job?.job_id) || !['running','queued'].includes(data.job.state)) return invalid();\n      s.job_id = data.job.job_id;\n      s.deadline = now + 120000;\n      s.attempt = 0;\n      s.stages.push(stage);\n      return wait('poll',3);\n    }\n    if (!uuid(data.run_id)) return invalid();\n    s.run_id = data.run_id;\n    s.expected = data.request;\n    s.screening_status = data.status;\n    return next('result');\n  case 'poll':\n    if (data.job_id !== s.job_id) return invalid();\n    if (['running','queued'].includes(data.state)) {\n      s.attempt = 0;\n      return wait('poll',3);\n    }\n    if (['interrupted','failed'].includes(data.state)) return fail('SCREENING_FAILED');\n    if (data.state !== 'completed') return invalid();\n    s.run_id = s.job_id;\n    s.expected = data.request;\n    return next('result');\n  case 'result': {\n    const request = data.request;\n    if (!request || !s.expected || data.run_id !== s.run_id || !['rag','rag_development'].includes(data.mode)\n      || !['report_ready','generation_failed','insufficient_data'].includes(data.status)\n      || (s.screening_status && s.screening_status !== data.status)\n      || Object.keys(s.expected).some(k => JSON.stringify(s.expected[k]) !== JSON.stringify(request[k]))\n      || Object.keys(s.formulation).some(k => JSON.stringify(s.formulation[k]) !== JSON.stringify(request[k])\n         && !(typeof request[k] === 'number' && Number(s.formulation[k]) === request[k]))\n      || !['formulations','timeline','limitations','evidence'].every(k => Array.isArray(data[k]))\n      || !data.impact || !data.interpretation || data.timeline.some(t => t?.run_id !== data.run_id)\n      || data.formulations.some(f => !f?.id || !Array.isArray(f.ingredients) || !data.impact.nutrition?.[f.id])) return invalid();\n    s.result = data;\n    s.screening_status = data.status;\n    return next(s.include_report && data.status === 'report_ready' ? 'report' : null);\n  }\n  default: return invalid();\n}\n"
+      }
+    },
+    {
+      "id": "24f2d97c-75ac-5f6c-825a-f89f494c1690",
+      "name": "Build response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -360,
+        660
+      ],
+      "parameters": {
+        "jsCode": "\nconst s = $input.first().json;\nconst end = Date.now();\nconst automation = {\n  execution_id:String($execution.id), workflow:$workflow.name, version:'1.0',\n  started_at:new Date(s.start).toISOString(), completed_at:new Date(end).toISOString(),\n  duration_ms:end-s.start, stage_ms:s.durations, retry_count:s.retries,\n  polling_count:s.polls, completed_stages:s.stages\n};\nconst response = {\n  request_id:s.request_id, automation_status:s.status, screening_status:s.screening_status ?? null,\n  screening_submitted:s.screening_submitted, run_id:s.run_id ?? null, job_id:s.job_id ?? null,\n  preflight:s.preflight, messages:s.preflight?.messages, can_run:s.preflight?.can_run,\n  validation:s.validation, result:s.result, report:s.report ?? {available:false}, automation\n};\nif (s.code) Object.assign(response, {\n  error_code:s.code, failed_stage:s.stage, retryable:s.retryable ?? false,\n  message:s.code.toLowerCase().replace(/_/g,' '), retry_count:s.retries\n});\n// Only store an allowlist of metadata. The incoming webhook item includes\n// authentication headers, so ordinary full execution storage is disabled.\nconst store = $getWorkflowStaticData('global');\nconst record = {\n  ...automation, request_id:s.request_id, run_id:response.run_id, job_id:response.job_id,\n  automation_status:s.status, screening_status:response.screening_status,\n  failed_stage:response.failed_stage, error_code:s.code, report_available:response.report.available\n};\nstore.history = [record, ...(store.history || [])].slice(0,50);\nreturn [{json:{http:s.http,response}}];\n"
+      }
+    },
+    {
+      "id": "967a5273-5552-55cc-b62d-1a0d33bef4b5",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -90,
+        660
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.response }}",
+        "options": {
+          "responseCode": "={{ $json.http }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Authenticated webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate envelope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate envelope": {
+      "main": [
+        [
+          {
+            "node": "Continue or respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue or respond": {
+      "main": [
+        [
+          {
+            "node": "Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bounded wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bounded wait": {
+      "main": [
+        [
+          {
+            "node": "Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch": {
+      "main": [
+        [
+          {
+            "node": "Route stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route stage": {
+      "main": [
+        [
+          {
+            "node": "Check development backend",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check storage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preflight formulation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Submit with original key",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read pending job",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Retrieve saved result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Verify HTML report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check development backend": {
+      "main": [
+        [
+          {
+            "node": "Inspect outcome and feasibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check storage": {
+      "main": [
+        [
+          {
+            "node": "Inspect outcome and feasibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preflight formulation": {
+      "main": [
+        [
+          {
+            "node": "Inspect outcome and feasibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit with original key": {
+      "main": [
+        [
+          {
+            "node": "Inspect outcome and feasibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read pending job": {
+      "main": [
+        [
+          {
+            "node": "Inspect outcome and feasibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve saved result": {
+      "main": [
+        [
+          {
+            "node": "Inspect outcome and feasibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify HTML report": {
+      "main": [
+        [
+          {
+            "node": "Inspect outcome and feasibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inspect outcome and feasibility": {
+      "main": [
+        [
+          {
+            "node": "Continue or respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build response": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "executionTimeout": 720
+  }
+}
