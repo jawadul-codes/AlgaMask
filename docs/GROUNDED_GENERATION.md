@@ -19,7 +19,7 @@ calculation remain Step 6; the explanation does not supply citations to mock dos
 
 - `extractive` is the default. It selects up to four diagnosis and four intervention
   notes deterministically. It requires no model server and is labelled `extractive`.
-- `ollama` uses a locally installed model to select and reproduce notes. It is labelled
+- `ollama` uses local Llama 3.2 to select IDs. Python reproduces the notes. It is labelled
   `model_assisted`. Only loopback HTTP endpoints are supported; proxies and redirects
   are disabled. No model is downloaded automatically.
 
@@ -48,7 +48,7 @@ restart. Mock mode keeps its original fixture workflow and does not invoke gener
 `RunResult.generation` records method, provider, model/digest, prompt version/hash,
 attempt count, validated claims and sanitized failure history. The model digest is
 read from the local installation and must remain stable across retries. The prompt
-version is `evidence-selection-v1`; temperature is 0 and seed is 42. These parameters
+version for Ollama is `evidence-selection-v2`. Temperature is 0 and seed is 42. These parameters
 improve reproducibility but do not promise bit-identical model responses.
 
 The generation boundary rejects invented citations, changed text/numbers, omitted
@@ -59,13 +59,13 @@ rechecks text, section and citation metadata against the retrieved snapshot.
 If generation fails, the run is stored with `status=generation_failed`, retained
 evidence/error history and blocked downstream steps. No formulations or controls are
 returned. A configured model outage never silently switches to extractive mode.
-Each local request has a timeout: 5 seconds for model identity, 25 seconds for inference.
+Local socket timeouts are 5 seconds for identity and 45 seconds for inference.
 
 HTML reports show the method and model, link claims to evidence entries, escape
-source content and preserve qualifications. Current run storage is still in memory;
-durability remains Step 8. Flutter remains unchanged until Step 7.
+source content and preserve qualifications. SQLite stores the validated report.
+See the [local guide](LOCAL_LLM.md) for the schema, runtime checks and demonstration.
 
-## Verification
+## Historical v1 verification
 
 - Regression tests cover false citations, changed numbers, stripped caveats, duplicate
   context, absent evidence families, metadata tampering, instruction-injection attempts,

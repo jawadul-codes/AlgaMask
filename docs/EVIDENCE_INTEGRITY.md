@@ -35,3 +35,11 @@ Final assembly revalidates nested models and serialized JSON, checks identity, s
 This protects against unintended downstream mutation within a trusted Python process. It cannot certify the truth of source documents, isolate hostile executable code, or authenticate a database edited outside the application. The timeline records stage decisions and sanitized errors. It cannot recover from a process loss before persistence. Physical sensory outcomes remain unknown.
 
 See [correction report](ORCHESTRATION_CORRECTION_REPORT.md) and [paired measurements](INTEGRITY_RESULTS.md).
+
+## Local selection boundary
+
+The [Ollama adapter](LOCAL_LLM.md) derives its JSON schema from detached evidence.
+It requires one identifier per available group. The masking limitation has its
+own group. The adapter rejects unexpected keys, duplicate fields, missing groups
+and IDs from the wrong group before rebuilding exact claims. The existing Critic
+and final seal still check the result against the independent snapshot.

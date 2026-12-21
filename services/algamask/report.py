@@ -56,7 +56,12 @@ def render_report(result: RunResult) -> str:
                          for c in generated.claims)
         explanation = (f"<h2>Evidence context and limits</h2><p>Method: {escape(generated.method)}; "
                        f"provider: {escape(generated.provider)}; model: {escape(generated.model or 'none')}; "
-                       f"status: {escape(generated.status)}</p><p>{escape(generated.limitation)}</p><ul>{claims}</ul>")
+                       f"status: {escape(generated.status)} · {generated.attempts} attempt(s) · "
+                       f"{len(generated.claims)} verified citations"
+                       + (f"<br>Digest <code>{escape(generated.model_digest)}</code>" if generated.model_digest else "")
+                       + (f"<br>Ollama {sum(m.total_duration for m in generated.inference) / 1e9:.2f} s"
+                          if generated.inference and all(m.total_duration is not None for m in generated.inference) else "")
+                       + f"</p><p>{escape(generated.limitation)}</p><ul>{claims}</ul>")
     nutrition = ""
     def number(value):
         return "unknown" if value is None else f"{value:.3f}"

@@ -1,0 +1,44 @@
+[
+  {
+    "algae": "spirulina",
+    "inclusion_pct": 7,
+    "serving_g": 44,
+    "flavour": "citrus",
+    "min_protein_g": 8,
+    "max_energy_kcal": 150
+  },
+  {
+    "algae": "spirulina"
+  },
+  {
+    "algae": "chlorella"
+  },
+  {
+    "algae": "blend"
+  },
+  {
+    "flavour": "vanilla",
+    "serving_g": 50
+  },
+  {
+    "min_protein_g": 12
+  },
+  {
+    "max_energy_kcal": 150,
+    "serving_g": 40
+  },
+  {
+    "max_sugar_g": 5
+  },
+  {
+    "exclusions": [
+      "milk"
+    ],
+    "exclusion_mode": "ingredient_preference"
+  },
+  {
+    "experiment": "spirulina-proof-v1",
+    "algae": "spirulina",
+    "inclusion_pct": 2
+  }
+]

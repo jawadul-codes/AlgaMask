@@ -91,6 +91,9 @@ ALGAMASK_MODE=development uv run --extra rag uvicorn algamask.api:app --host 127
 Omitting `ALGAMASK_MODE` selects the explicit mock workflow. No hosted API key is
 needed for default extractive explanations. Optional local Ollama generation is
 documented in [Grounded generation](docs/GROUNDED_GENERATION.md).
+See [local Llama 3.2 setup and demonstration](docs/LOCAL_LLM.md) and
+[measured results](docs/LOCAL_LLM_RESULTS.md). Check `GET /generation/ready`
+separately from retrieval health.
 
 In another terminal:
 

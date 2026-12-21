@@ -1,0 +1,95 @@
+{
+  "extractive": {
+    "first_ms": 1.67,
+    "subsequent": 30,
+    "grounded": 31,
+    "total": 31,
+    "first_pass": 31,
+    "corrections": 0,
+    "recovered": 0,
+    "timeouts": 0,
+    "calls": 31,
+    "retrieval_calls": 235,
+    "peak_mib": 769.336,
+    "selected": 248,
+    "available": 248,
+    "recipes_equal": 31,
+    "nutrition_equal": 31,
+    "chemistry_ms": {
+      "median": 1.11,
+      "p95": 1.63
+    },
+    "screening_ms": {
+      "median": 575.01,
+      "p95": 2326.21
+    },
+    "prompt_eval_count": null,
+    "eval_count": null,
+    "load_duration": null,
+    "prompt_eval_duration": null,
+    "eval_duration": null,
+    "tokens_per_second": null
+  },
+  "original": {
+    "first_ms": 27984.34,
+    "subsequent": 10,
+    "grounded": 0,
+    "total": 11,
+    "first_pass": 0,
+    "corrections": 6,
+    "recovered": 0,
+    "timeouts": 8,
+    "calls": 17,
+    "retrieval_calls": 83,
+    "peak_mib": 769.578,
+    "selected": 0,
+    "available": 88,
+    "recipes_equal": 0,
+    "nutrition_equal": 0,
+    "chemistry_ms": {
+      "median": 25029.535,
+      "p95": 43940.01
+    },
+    "screening_ms": {
+      "median": 25589.62,
+      "p95": 46171.21
+    },
+    "prompt_eval_count": 2677,
+    "eval_count": 53,
+    "load_duration": 3334500,
+    "prompt_eval_duration": 12455184000,
+    "eval_duration": 3963351000,
+    "tokens_per_second": 13.37
+  },
+  "upgraded": {
+    "first_ms": 13734.18,
+    "subsequent": 30,
+    "grounded": 31,
+    "total": 31,
+    "first_pass": 31,
+    "corrections": 0,
+    "recovered": 0,
+    "timeouts": 0,
+    "calls": 31,
+    "retrieval_calls": 235,
+    "peak_mib": 774.109,
+    "selected": 93,
+    "available": 248,
+    "recipes_equal": 31,
+    "nutrition_equal": 31,
+    "chemistry_ms": {
+      "median": 2148.25,
+      "p95": 6547.64
+    },
+    "screening_ms": {
+      "median": 3866.145,
+      "p95": 7717.34
+    },
+    "prompt_eval_count": 1067.5,
+    "eval_count": 45.0,
+    "load_duration": 3138700.0,
+    "prompt_eval_duration": 69302000.0,
+    "eval_duration": 1702799500.0,
+    "tokens_per_second": 26.21
+  }
+}

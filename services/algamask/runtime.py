@@ -1,6 +1,7 @@
 """Explicit retrieval configuration and one offline model/index instance per process."""
 import logging
 import os
+import re
 from pathlib import Path
 from threading import Lock
 from typing import Literal
@@ -41,14 +42,22 @@ class RetrievalRuntime:
     def __init__(self, settings: Settings):
         self.settings = settings
         self._search = None
+        self.verified_model_digest = None
         self._lock = Lock()
         self.status = "disabled" if settings.mode == "mock" else "not_loaded"
 
     def generation_provider(self):
-        from .generation import ExtractiveProvider, OllamaProvider
+        from .generation import ExtractiveProvider, OllamaProvider, InvalidConfiguration
         if self.settings.generation_provider == "extractive":
             return ExtractiveProvider()
-        return OllamaProvider(self.settings.generation_model, self.settings.ollama_url)
+        if not re.fullmatch(r"llama3\.2:(?:latest|[13]b(?:-instruct(?:-q[0-9a-z_]+|-fp16)?)?)", self.settings.generation_model):
+            return InvalidConfiguration()
+        try:
+            provider = OllamaProvider(self.settings.generation_model, self.settings.ollama_url)
+            provider.model_digest = self.verified_model_digest
+            return provider
+        except ValueError:
+            return InvalidConfiguration()
 
     def get_search(self):
         if self.settings.mode == "mock":

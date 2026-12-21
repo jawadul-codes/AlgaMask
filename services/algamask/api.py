@@ -74,6 +74,20 @@ def configured_search(request: Request):
         raise HTTPException(503, detail={"code": "retrieval_unavailable", "message": str(exc)}) from exc
 
 
+@app.get("/generation/ready")
+def generation_ready(request: Request):
+    runtime = request.app.state.retrieval_runtime
+    if runtime.settings.mode == "mock":
+        return {"status": "disabled", "generation_ready": False}
+    if runtime.settings.generation_provider == "extractive":
+        return {"status": "extractive", "provider": "extractive", "generation_ready": True}
+    provider = runtime.generation_provider()
+    info = provider.readiness()
+    if info.get("generation_ready") and provider.model_digest == runtime.verified_model_digest:
+        info["inference_verified"] = True
+    return info
+
+
 @app.get("/rag/ready")
 def rag_ready(request: Request):
     search = configured_search(request)
@@ -159,6 +173,8 @@ def execute(job, token, request, runtime=None):
             # Render before committing so serialization errors cannot leave a completed job.
             response = JSONResponse(content=result.model_dump(mode='json', warnings='error'))
             storage(store.finish, job_id, token, result)
+            if result.generation and result.generation.provider == "ollama" and result.generation.status == "complete":
+                runtime.verified_model_digest = result.generation.model_digest
         except LeaseLost:
             raise
         except Exception as exc:

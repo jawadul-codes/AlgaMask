@@ -1,0 +1,622 @@
+suite,case,status,seconds
+test_automation_preflight,test_keyed_preflight_does_not_claim_key_or_create_history,pass,0.152
+test_automation_preflight,test_replay_uses_existing_submission_identity_after_restart,pass,0.076
+test_automation_preflight,test_conflict_precedes_feasibility_checks[change0],pass,0.138
+test_automation_preflight,test_conflict_precedes_feasibility_checks[change1],pass,0.087
+test_automation_preflight,test_preflight_header_is_optional_and_validated,pass,0.052
+test_backup,test_backup_restore_keeps_results_and_recovers_active_jobs,pass,0.079
+test_backup,test_invalid_backup_cannot_replace_destination,pass,0.015
+test_dataset,test_current_corpus_and_unknown_values,pass,0.21
+test_dataset,test_rejects_invalid_records[ingredient_nutrition-protein_g-NaN-finite],pass,0.231
+test_dataset,test_rejects_invalid_records[ingredient_nutrition-energy_kcal-inf-finite],pass,0.22
+test_dataset,test_rejects_invalid_records[ingredient_nutrition-protein_g--1-between 0 and 100],pass,0.221
+test_dataset,test_rejects_invalid_records[ingredient_nutrition-basis-per_serving-per_100g],pass,0.231
+test_dataset,test_rejects_invalid_records[compounds-record_version-0-positive],pass,0.32
+test_dataset,test_rejects_invalid_records[compounds-record_version-1.2-invalid literal],pass,0.266
+test_dataset,test_rejects_invalid_records[evidence_chunks-related_compound_ids-missing-orphan],pass,0.262
+test_dataset,test_rejects_invalid_records[evidence_chunks-verbatim_text-unlicensed text-permission],pass,0.215
+test_dataset,test_rejects_invalid_records[screening_bounds-max_pct_ww-101-between 0 and 100],pass,0.242
+test_dataset,test_rejects_invalid_records[retrieval_evaluations-filters-[]-JSON object],pass,0.233
+test_dataset,test_rejects_invalid_records[retrieval_evaluations-expected_chunk_ids-missing-orphan],pass,0.181
+test_dataset,test_duplicate_and_missing_files,pass,0.184
+test_dataset,test_approved_list_references_require_approval,pass,0.258
+test_dataset,test_approval_cannot_bypass_required_fields_with_whitespace,pass,0.013
+test_dataset,test_cycles,pass,0.231
+test_dataset,test_malformed_csv_row,pass,0.165
+test_dataset,test_template_generator_preserves_existing_data,pass,0.248
+test_dataset,test_api_mass_and_request_contracts,pass,0.028
+test_day1,test_day1_preview_reads_local_sprint_files,pass,0.122
+test_day1,test_day1_rejects_percentage_outside_the_control,pass,0.035
+test_dev_launcher,test_busy_explicit_port_does_not_stop_owner,pass,0.004
+test_dev_launcher,test_automatic_selection_skips_busy_port,pass,0.005
+test_dev_launcher,test_restart_reuses_port_after_accepted_connection,pass,0.005
+test_dev_launcher,test_web_server_keeps_reserved_socket_and_directory,pass,0.004
+test_dev_launcher,test_invalid_ports[0],pass,0.003
+test_dev_launcher,test_invalid_ports[80],pass,0.004
+test_dev_launcher,test_invalid_ports[65536],pass,0.005
+test_dev_launcher,test_backend_exit_fails_fast,pass,0.048
+test_dev_launcher,test_readiness_timeout_has_no_mock_fallback,pass,2.552
+test_dev_launcher,test_unsupported_platform_stops_before_reserving_a_port,pass,0.005
+test_evidence_seal,test_chemistry_mutation[source_id-forged],pass,0.255
+test_evidence_seal,test_chemistry_mutation[source_url-https://example.invalid],pass,0.043
+test_evidence_seal,test_chemistry_mutation[source_location-p.999],pass,0.048
+test_evidence_seal,test_chemistry_mutation[claim_summary-invented],pass,0.054
+test_evidence_seal,test_chemistry_mutation[source_title-fake],pass,0.04
+test_evidence_seal,test_chemistry_mutation[chunk_id-changed],pass,0.039
+test_evidence_seal,test_chemistry_mutation[claim_summary-No effect at 50 mg in mice.],pass,0.043
+test_evidence_seal,test_chemistry_mutation[claim_summary-No effect at 5 g in mice.],pass,0.035
+test_evidence_seal,test_chemistry_mutation[claim_summary-No effect at 5 mg.],pass,0.046
+test_evidence_seal,test_chemistry_mutation[claim_summary-Effect at 5 mg in mice.],pass,0.037
+test_evidence_seal,test_chemistry_mutation[species-value10],pass,0.034
+test_evidence_seal,test_chemistry_mutation[matrix-juice],pass,0.041
+test_evidence_seal,test_chemistry_mutation[review_status-approved],pass,0.037
+test_evidence_seal,test_chemistry_mutation[support_class-direct],pass,0.035
+test_evidence_seal,test_chemistry_mutation[source_review_status-approved],pass,0.038
+test_evidence_seal,test_chemistry_mutation[scope_flags-value15],pass,0.035
+test_evidence_seal,test_chemistry_mutation[evidence_type-invented],pass,0.04
+test_evidence_seal,test_chemistry_mutation[evidence_status-approved],pass,0.039
+test_evidence_seal,test_chemistry_mutation[chunk_tag-intervention],pass,0.037
+test_evidence_seal,test_chemistry_mutation[chunk_id-invented],pass,0.039
+test_evidence_seal,test_write_once_and_nested_isolation,pass,0.005
+test_evidence_seal,test_final_tampering[dataset_hash],pass,0.095
+test_evidence_seal,test_final_tampering[index_version],pass,0.074
+test_evidence_seal,test_final_tampering[embedding],pass,0.072
+test_evidence_seal,test_final_tampering[evidence],pass,0.067
+test_evidence_seal,test_final_tampering[citation],pass,0.089
+test_evidence_seal,test_final_tampering[text],pass,0.075
+test_evidence_seal,test_final_tampering[trace],pass,0.078
+test_evidence_seal,test_second_attempt[True],pass,0.037
+test_evidence_seal,test_second_attempt[False],pass,0.079
+test_evidence_seal,test_concurrent_and_repeat,pass,0.2
+test_evidence_seal,test_missing_family_and_user_override,pass,0.034
+test_execution,test_replay_survives_reopen_and_conflict,pass,0.069
+test_execution,test_concurrent_post_executes_once,pass,0.054
+test_execution,test_failure_and_explicit_retry_are_durable,pass,0.135
+test_execution,test_expired_lease_cannot_commit_late_result,pass,0.053
+test_execution,test_v1_migration_preserves_records,pass,0.034
+test_execution,test_filters_and_readiness,pass,0.138
+test_execution,test_preflight_allows_history_and_rechecks_concurrent_reservation,pass,0.02
+test_execution,test_retry_preflight_rechecks_after_another_retry,pass,0.034
+test_finalization,test_untrusted_display_scope_is_rejected[label],pass,0.082
+test_finalization,test_untrusted_display_scope_is_rejected[notes],pass,0.076
+test_finalization,test_untrusted_display_scope_is_rejected[recipe_validated],pass,0.08
+test_finalization,test_reject_invalid_final_state[target],pass,0.077
+test_finalization,test_reject_invalid_final_state[exclusions],pass,0.082
+test_finalization,test_reject_invalid_final_state[F01],pass,0.073
+test_finalization,test_reject_invalid_final_state[F02],pass,0.07
+test_finalization,test_reject_invalid_final_state[F03],pass,0.075
+test_finalization,test_reject_invalid_final_state[F04],pass,0.074
+test_finalization,test_reject_invalid_final_state[F05],pass,0.071
+test_finalization,test_reject_invalid_final_state[F06],pass,0.17
+test_finalization,test_reject_invalid_final_state[F07],pass,0.072
+test_finalization,test_reject_invalid_final_state[F10],pass,0.077
+test_finalization,test_reject_invalid_final_state[F11],pass,0.077
+test_finalization,test_failure_history_and_retry[interpretation],pass,0.136
+test_finalization,test_failure_history_and_retry[serialization],pass,0.113
+test_finalization,test_historical_report,pass,0.01
+test_finalization,test_concurrent_failure_isolation,pass,0.015
+test_fixed_experiment,test_exact_frozen_arms_and_comparison,pass,0.086
+test_fixed_experiment,test_conflicting_settings_rejected[overrides0],pass,0.006
+test_fixed_experiment,test_conflicting_settings_rejected[overrides1],pass,0.005
+test_fixed_experiment,test_conflicting_settings_rejected[overrides2],pass,0.006
+test_fixed_experiment,test_conflicting_settings_rejected[overrides3],pass,0.005
+test_fixed_experiment,test_conflicting_settings_rejected[overrides4],pass,0.005
+test_fixed_experiment,test_constraints_block_without_substitution[overrides0],pass,0.006
+test_fixed_experiment,test_constraints_block_without_substitution[overrides1],pass,0.005
+test_fixed_experiment,test_constraints_block_without_substitution[overrides2],pass,0.006
+test_fixed_experiment,test_constraints_block_without_substitution[overrides3],pass,0.006
+test_fixed_experiment,test_constraints_block_without_substitution[overrides4],pass,0.006
+test_fixed_experiment,test_production_and_mock_blocked,pass,0.006
+test_fixed_experiment,test_mutated_mass_balanced_arm_rejected,pass,0.006
+test_fixed_experiment,test_legacy_submission_hash_unchanged,pass,0.017
+test_formulation_engine,test_grid_constraints_and_controls[40-1-cocoa-spice-spirulina],pass,0.134
+test_formulation_engine,test_grid_constraints_and_controls[40-1-cocoa-spice-chlorella],pass,0.017
+test_formulation_engine,test_grid_constraints_and_controls[40-1-cocoa-spice-blend],pass,0.021
+test_formulation_engine,test_grid_constraints_and_controls[40-1-vanilla-spirulina],pass,0.015
+test_formulation_engine,test_grid_constraints_and_controls[40-1-vanilla-chlorella],pass,0.016
+test_formulation_engine,test_grid_constraints_and_controls[40-1-vanilla-blend],pass,0.014
+test_formulation_engine,test_grid_constraints_and_controls[40-1-citrus-spirulina],pass,0.013
+test_formulation_engine,test_grid_constraints_and_controls[40-1-citrus-chlorella],pass,0.012
+test_formulation_engine,test_grid_constraints_and_controls[40-1-citrus-blend],pass,0.015
+test_formulation_engine,test_grid_constraints_and_controls[45-5-cocoa-spice-spirulina],pass,0.014
+test_formulation_engine,test_grid_constraints_and_controls[45-5-cocoa-spice-chlorella],pass,0.016
+test_formulation_engine,test_grid_constraints_and_controls[45-5-cocoa-spice-blend],pass,0.016
+test_formulation_engine,test_grid_constraints_and_controls[45-5-vanilla-spirulina],pass,0.014
+test_formulation_engine,test_grid_constraints_and_controls[45-5-vanilla-chlorella],pass,0.013
+test_formulation_engine,test_grid_constraints_and_controls[45-5-vanilla-blend],pass,0.015
+test_formulation_engine,test_grid_constraints_and_controls[45-5-citrus-spirulina],pass,0.012
+test_formulation_engine,test_grid_constraints_and_controls[45-5-citrus-chlorella],pass,0.013
+test_formulation_engine,test_grid_constraints_and_controls[45-5-citrus-blend],pass,0.015
+test_formulation_engine,test_grid_constraints_and_controls[50-15-cocoa-spice-spirulina],pass,0.014
+test_formulation_engine,test_grid_constraints_and_controls[50-15-cocoa-spice-chlorella],pass,0.013
+test_formulation_engine,test_grid_constraints_and_controls[50-15-cocoa-spice-blend],pass,0.015
+test_formulation_engine,test_grid_constraints_and_controls[50-15-vanilla-spirulina],pass,0.012
+test_formulation_engine,test_grid_constraints_and_controls[50-15-vanilla-chlorella],pass,0.014
+test_formulation_engine,test_grid_constraints_and_controls[50-15-vanilla-blend],pass,0.015
+test_formulation_engine,test_grid_constraints_and_controls[50-15-citrus-spirulina],pass,0.013
+test_formulation_engine,test_grid_constraints_and_controls[50-15-citrus-chlorella],pass,0.015
+test_formulation_engine,test_grid_constraints_and_controls[50-15-citrus-blend],pass,0.014
+test_formulation_engine,test_unsatisfied_or_unknown_constraints[payload0-Target not met],pass,0.009
+test_formulation_engine,test_unsatisfied_or_unknown_constraints[payload1-Target not met],pass,0.01
+test_formulation_engine,test_unsatisfied_or_unknown_constraints[payload2-unknown],pass,0.011
+test_formulation_engine,test_unsatisfied_or_unknown_constraints[payload3-unknown],pass,0.012
+test_formulation_engine,test_unsatisfied_or_unknown_constraints[payload4-Excluded ingredient],pass,0.005
+test_formulation_engine,test_unsatisfied_or_unknown_constraints[payload5-milk-block],pass,0.006
+test_formulation_engine,test_unsatisfied_or_unknown_constraints[payload6-coverage unknown],pass,0.007
+test_formulation_engine,test_unsatisfied_or_unknown_constraints[payload7-coverage unknown],pass,0.009
+test_formulation_engine,test_targets_and_determinism,pass,0.024
+test_formulation_engine,test_production_blocked,pass,0.004
+test_formulation_engine,test_critic_rejects_altered_species,pass,0.014
+test_formulation_engine,test_critic_rejects_off_grid_proportions,pass,0.013
+test_formulation_engine,test_preferences_reject_actual_excluded_ingredients[milk-IF-WHEY-PWD],pass,0.005
+test_formulation_engine,test_preferences_reject_actual_excluded_ingredients[soy-IF-SOY-ISO],pass,0.004
+test_formulation_engine,test_preferences_reject_actual_excluded_ingredients[peanut-IF-PEANUT-BUTTER],pass,0.004
+test_formulation_engine,test_preferences_reject_actual_excluded_ingredients[tree_nut-IF-ALMOND-BUTTER],pass,0.004
+test_formulation_engine,test_preferences_reject_actual_excluded_ingredients[sesame-IF-TAHINI],pass,0.004
+test_formulation_engine,test_preferences_reject_actual_excluded_ingredients[coconut-IF-COCO-OIL],pass,0.004
+test_generation,test_extractive_explanation_preserves_qualifications,pass,0.003
+test_generation,test_unsupported_generation_is_blocked[invented_id],pass,0.004
+test_generation,test_unsupported_generation_is_blocked[changed_number],pass,0.004
+test_generation,test_unsupported_generation_is_blocked[omitted_caveat],pass,0.004
+test_generation,test_unsupported_generation_is_blocked[extra_field],pass,0.004
+test_generation,test_unsupported_generation_is_blocked[duplicate],pass,0.005
+test_generation,test_unsupported_generation_is_blocked[missing_family],pass,0.004
+test_generation,test_unsupported_generation_is_blocked[empty],pass,0.004
+test_generation,test_one_correction_attempt_is_allowed,pass,0.004
+test_generation,test_provider_outage_does_not_fallback_or_leak_details,pass,0.004
+test_generation,test_critic_rechecks_metadata[hash],pass,0.004
+test_generation,test_critic_rechecks_metadata[source],pass,0.004
+test_generation,test_critic_rechecks_metadata[status],pass,0.004
+test_generation,test_critic_rechecks_metadata[matrix],pass,0.004
+test_generation,test_critic_rechecks_metadata[section],pass,0.004
+test_generation,test_retrieved_instructions_cannot_override_claim_validation,pass,0.004
+test_generation,test_duplicate_context_is_rejected,pass,0.003
+test_generation,test_model_adapter_is_local_only[https://example.org],pass,0.003
+test_generation,test_model_adapter_is_local_only[http://example.org],pass,0.004
+test_generation,test_model_adapter_is_local_only[loopback with embedded test credentials],pass,0.004
+test_generation,test_model_adapter_is_local_only[file:///tmp/model],pass,0.003
+test_generation,test_failed_generation_produces_inspectable_blocked_run,pass,0.01
+test_generation,test_ollama_transport_and_model_identity,pass,0.033
+test_generation,test_ollama_model_change_between_retries_is_rejected,pass,0.035
+test_generation_failures,test_provider_failure_is_terminal_and_sanitized[exc0-PROVIDER_UNAVAILABLE],pass,0.036
+test_generation_failures,test_provider_failure_is_terminal_and_sanitized[exc1-PROVIDER_CONNECTION_FAILED],pass,0.034
+test_generation_failures,test_provider_failure_is_terminal_and_sanitized[exc2-PROVIDER_CONNECTION_FAILED],pass,0.03
+test_generation_failures,test_provider_failure_is_terminal_and_sanitized[exc3-PROVIDER_TIMEOUT],pass,0.031
+test_generation_failures,test_provider_failure_is_terminal_and_sanitized[exc4-PROVIDER_TIMEOUT],pass,0.031
+test_generation_failures,test_provider_failure_is_terminal_and_sanitized[exc5-INTERNAL_GENERATION_FAILURE],pass,0.031
+test_generation_failures,test_provider_failure_is_terminal_and_sanitized[exc6-INTERNAL_GENERATION_FAILURE],pass,0.03
+test_generation_failures,test_missing_model_has_no_chat_request,pass,0.064
+test_generation_failures,test_recoverable_selection_and_exhaustion[draft0-MISSING_EVIDENCE_SELECTION],pass,0.103
+test_generation_failures,test_recoverable_selection_and_exhaustion[draft1-INVALID_STRUCTURED_OUTPUT],pass,0.105
+test_generation_failures,test_recoverable_selection_and_exhaustion[draft2-CITATION_SELECTION_ERROR],pass,0.104
+test_generation_failures,test_failure_does_not_poison_next_run,pass,0.16
+test_hybrid,test_lexical_ranking_and_fusion,pass,0.004
+test_hybrid,test_scope_does_not_confuse_parallel_arms_with_blends,pass,0.004
+test_hybrid,test_new_intervention_is_indirect,pass,0.024
+test_hybrid,test_bounded_correction_and_filters,pass,0.167
+test_hybrid,test_retry_requires_stronger_original_evidence,pass,0.003
+test_hybrid,test_auto_falls_back_but_required_reranker_fails,pass,0.118
+test_local_llm,test_bad_endpoint[http://localhost/other],pass,0.004
+test_local_llm,test_bad_endpoint[http://@localhost],pass,0.004
+test_local_llm,test_bad_endpoint[http://localhost:0],pass,0.004
+test_local_llm,test_bad_endpoint[http://localhost:99999],pass,0.004
+test_local_llm,test_bad_endpoint[http://localhost?x],pass,0.003
+test_local_llm,test_redirect,pass,0.004
+test_local_llm,test_readiness,pass,0.067
+test_local_llm,test_transport_is_terminal[responses0-INVALID_PROVIDER_RESPONSE],pass,0.065
+test_local_llm,test_transport_is_terminal[responses1-INVALID_PROVIDER_RESPONSE],pass,0.064
+test_local_llm,test_transport_is_terminal[responses2-PROVIDER_RESPONSE_TOO_LARGE],pass,0.068
+test_local_llm,test_transport_is_terminal[responses3-PROVIDER_RESPONSE_TOO_LARGE],pass,0.062
+test_local_llm,test_transport_is_terminal[responses4-PROVIDER_UNAVAILABLE],pass,0.076
+test_local_llm,test_transport_is_terminal[responses5-INVALID_PROVIDER_RESPONSE],pass,0.085
+test_local_llm,test_transport_is_terminal[responses6-MODEL_CAPACITY_EXCEEDED],pass,0.103
+test_local_llm,test_transport_is_terminal[responses7-MODEL_IDENTITY_CHANGED],pass,0.085
+test_local_llm,test_selection_repair_and_exhaustion[{],pass,0.205
+test_local_llm,test_selection_repair_and_exhaustion[```json\n{}\n```],pass,0.217
+test_local_llm,test_selection_repair_and_exhaustion[Result: {}],pass,0.217
+test_local_llm,test_selection_repair_and_exhaustion[invalid3],pass,0.189
+test_local_llm,test_selection_repair_and_exhaustion[invalid4],pass,0.191
+test_local_llm,test_selection_repair_and_exhaustion[invalid5],pass,0.177
+test_local_llm,test_selection_repair_and_exhaustion[invalid6],pass,0.161
+test_local_llm,test_selection_repair_and_exhaustion[invalid7],pass,0.161
+test_local_llm,test_selection_repair_and_exhaustion[invalid8],pass,0.164
+test_local_llm,test_digest_change,pass,0.061
+test_local_llm,test_runtime_pin_and_capacity,pass,0.122
+test_local_llm,test_unreachable_and_loading,pass,0.032
+test_local_llm,test_duplicate_json_key,pass,0.064
+test_local_llm,test_independent_concurrent_selections,pass,0.173
+test_local_llm,test_mandatory_groups_and_untrusted_request,pass,0.123
+test_local_llm,test_legacy_report_and_unsupported_conclusions,pass,0.072
+test_local_llm,test_real_local_screening,pass,44.712
+test_mcp_server,test_mcp_protocol,pass,0.563
+test_mcp_server,test_mcp_blocks_mock_screens,pass,0.005
+test_nutrition,test_exact_values_and_provenance,pass,0.021
+test_nutrition,test_missing_chlorella_energy_not_zero,pass,0.005
+test_nutrition,test_approval_default_and_missing_record,pass,0.004
+test_nutrition,test_no_implicit_mock_id_mapping,pass,0.005
+test_nutrition,test_ambiguous_records_fail_closed,pass,0.004
+test_nutrition,test_invalid_numbers[amounts0],pass,0.005
+test_nutrition,test_invalid_numbers[amounts1],pass,0.004
+test_nutrition,test_invalid_numbers[amounts2],pass,0.004
+test_nutrition,test_invalid_numbers[amounts3],pass,0.004
+test_nutrition,test_zero_mass_and_zero_energy,pass,0.005
+test_nutrition_coverage,test_frozen_legacy_reports_still_verify[0.1.0-rc.1],pass,0.106
+test_nutrition_coverage,test_frozen_legacy_reports_still_verify[0.1.0-rc.2],pass,0.102
+test_nutrition_coverage,test_frozen_legacy_reports_still_verify[0.1.0-rc.3],pass,0.07
+test_nutrition_coverage,test_frozen_legacy_reports_still_verify[0.1.0-rc.4],pass,0.078
+test_nutrition_coverage,test_new_schema_and_label_profile,pass,0.103
+test_nutrition_coverage,test_sugar_is_weighted_total_not_added_or_carbohydrate,pass,0.005
+test_nutrition_coverage,test_missing_and_assumed_zero_sugar_stay_unknown[IF-ORANGE-PEEL],pass,0.005
+test_nutrition_coverage,test_missing_and_assumed_zero_sugar_stay_unknown[IF-SALT],pass,0.005
+test_nutrition_coverage,test_missing_and_assumed_zero_sugar_stay_unknown[IF-COCO-OIL],pass,0.004
+test_nutrition_coverage,test_missing_and_assumed_zero_sugar_stay_unknown[IF-SOY-ISO],pass,0.005
+test_nutrition_coverage,test_supported_sugar_targets_have_numeric_ranges[vanilla-spirulina],pass,0.02
+test_nutrition_coverage,test_supported_sugar_targets_have_numeric_ranges[vanilla-chlorella],pass,0.023
+test_nutrition_coverage,test_supported_sugar_targets_have_numeric_ranges[vanilla-blend],pass,0.028
+test_nutrition_coverage,test_supported_sugar_targets_have_numeric_ranges[cocoa-spice-spirulina],pass,0.024
+test_nutrition_coverage,test_supported_sugar_targets_have_numeric_ranges[cocoa-spice-chlorella],pass,0.024
+test_nutrition_coverage,test_supported_sugar_targets_have_numeric_ranges[cocoa-spice-blend],pass,0.025
+test_nutrition_coverage,test_citrus_gap_blocks_only_requested_sugar_target,pass,0.025
+test_nutrition_coverage,test_invalid_sugar_rejected[-1-between 0 and 100],pass,0.133
+test_nutrition_coverage,test_invalid_sugar_rejected[101-between 0 and 100],pass,0.119
+test_nutrition_coverage,test_invalid_sugar_rejected[NaN-finite],pass,0.111
+test_nutrition_coverage,test_invalid_sugar_rejected[90-exceeds total carbohydrate],pass,0.125
+test_nutrition_coverage,test_recorded_source_audit_matches_frozen_data,pass,0.042
+test_nutrition_coverage,test_schema_manifest_cannot_mislabel_new_header_as_legacy,pass,0.153
+test_nutrition_coverage,test_legacy_header_exception_does_not_accept_other_missing_columns,pass,0.104
+test_nutrition_coverage,test_extension_sync_preserves_dirty_working_copy,pass,0.123
+test_orchestration,test_critic_budget[recover],pass,0.073
+test_orchestration,test_critic_budget[citation],pass,0.036
+test_orchestration,test_critic_budget[repeat],pass,0.036
+test_orchestration,test_critic_budget[offline],pass,0.033
+test_orchestration,test_restore_controls_without_repeating_search,pass,0.09
+test_orchestration,test_correction_discards_stale_results,pass,0.004
+test_orchestration,test_invalid_target,pass,0.005
+test_orchestration,test_independent_runs,pass,0.159
+test_orchestration,test_eligible[settings0],pass,0.067
+test_orchestration,test_eligible[settings1],pass,0.076
+test_orchestration,test_eligible[settings2],pass,0.065
+test_orchestration,test_eligible[settings3],pass,0.072
+test_orchestration,test_eligible[settings4],pass,0.078
+test_orchestration,test_eligible[settings5],pass,0.079
+test_orchestration,test_eligible[settings6],pass,0.061
+test_orchestration,test_invalid_profile_precedes_retrieval,pass,0.029
+test_orchestration,test_no_match_and_repeatability,pass,0.194
+test_orchestration,test_provenance_corruption,pass,0.028
+test_orchestration,test_citation_metadata_cannot_be_repaired,pass,0.036
+test_orchestration,test_untrusted_text_cannot_route,pass,0.073
+test_orchestration,test_recursion_limit,pass,0.006
+test_orchestration,test_failure_trace_is_durable_and_sanitized,pass,0.082
+test_orchestration,test_bad_impact_is_rejected,pass,0.075
+test_protein_sources,test_frozen_artifacts_and_extraction,pass,0.204
+test_protein_sources,test_exact_products_not_generic_values,pass,0.024
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-auto-spirulina],pass,0.052
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-auto-chlorella],pass,0.053
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-auto-blend],pass,0.06
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-milk-spirulina],pass,0.039
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-milk-chlorella],pass,0.039
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-milk-blend],pass,0.042
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-plant-spirulina],pass,0.028
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-plant-chlorella],pass,0.029
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-plant-blend],pass,0.031
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-auto-spirulina],pass,0.056
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-auto-chlorella],pass,0.057
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-auto-blend],pass,0.063
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-milk-spirulina],pass,0.039
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-milk-chlorella],pass,0.038
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-milk-blend],pass,0.045
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-plant-spirulina],pass,0.029
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-plant-chlorella],pass,0.03
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-plant-blend],pass,0.033
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-auto-spirulina],pass,0.064
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-auto-chlorella],pass,0.068
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-auto-blend],pass,0.071
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-milk-spirulina],pass,0.05
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-milk-chlorella],pass,0.048
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-milk-blend],pass,0.054
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-plant-spirulina],pass,0.126
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-plant-chlorella],pass,0.031
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-plant-blend],pass,0.034
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-auto-spirulina],pass,0.07
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-auto-chlorella],pass,0.072
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-auto-blend],pass,0.081
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-milk-spirulina],pass,0.053
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-milk-chlorella],pass,0.063
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-milk-blend],pass,0.056
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-plant-spirulina],pass,0.033
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-plant-chlorella],pass,0.034
+test_protein_sources,test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-plant-blend],pass,0.033
+test_protein_sources,test_new_paths_expand_supported_range,pass,0.078
+test_protein_sources,test_actual_ingredient_preferences[exclusions0-auto-plant],pass,0.023
+test_protein_sources,test_actual_ingredient_preferences[exclusions1-plant-plant],pass,0.022
+test_protein_sources,test_actual_ingredient_preferences[exclusions2-auto-plant],pass,0.032
+test_protein_sources,test_actual_ingredient_preferences[exclusions3-milk-milk],pass,0.022
+test_protein_sources,test_actual_ingredient_preferences[exclusions4-auto-plant],pass,0.023
+test_protein_sources,test_actual_ingredient_preferences[exclusions5-milk-None],pass,0.014
+test_protein_sources,test_sugar_zero_and_citrus_unknown_still_block[auto],pass,0.101
+test_protein_sources,test_sugar_zero_and_citrus_unknown_still_block[milk],pass,0.071
+test_protein_sources,test_sugar_zero_and_citrus_unknown_still_block[plant],pass,0.043
+test_protein_sources,test_critic_rejects_mixed_powders_wrong_source_and_off_grid,pass,0.005
+test_protein_sources,test_joint_guidance_actually_passes,pass,0.044
+test_protein_sources,test_missing_product_nutrition_is_not_zero[sugar_g-max_sugar_g],pass,0.035
+test_protein_sources,test_missing_product_nutrition_is_not_zero[energy_kcal-max_energy_kcal],pass,0.033
+test_protein_sources,test_missing_product_nutrition_is_not_zero[protein_g-min_protein_g],pass,0.03
+test_protein_sources,test_controls_do_not_replace_failing_candidates,pass,0.061
+test_protein_sources,test_legacy_submission_hash_and_explicit_source_conflict,pass,0.017
+test_protein_sources,test_api_validation_and_mock_source_rejection,pass,0.036
+test_protein_sources,test_zero_budget_reports_search_limit,pass,0.007
+test_protein_sources,test_structural_block_does_not_suggest_changing_nutrition,pass,0.01
+test_protein_sources,test_mock_fixed_experiment_rejected_before_job_creation,pass,0.02
+test_publication,test_candidate_is_reproducible_and_not_runtime,pass,0.77
+test_publication,test_publish_rejects_current_corpus_without_leaving_partial_release,pass,0.305
+test_publication,test_mutation_and_manifest_tampering_detected,pass,0.338
+test_publication,test_invalid_version[../bad],pass,0.011
+test_publication,test_invalid_version[/tmp/bad],pass,0.006
+test_publication,test_invalid_version[1],pass,0.01
+test_publication,test_invalid_version[01.0.0],pass,0.006
+test_publication,test_audit_contains_actionable_review_items,pass,0.055
+test_publication,test_supplemental_packet_is_preserved_and_reviewable,pass,0.445
+test_publication,test_changing_candidate_label_does_not_bypass_approval,pass,0.267
+test_publication,test_approved_release_path,pass,0.325
+test_rag,test_metadata_filters_and_citations,pass,0.349
+test_rag,test_blend_filter_excludes_separate_treatments,pass,0.208
+test_rag,test_project_facts_cannot_be_inferred_from_similar_papers[How much protein was measured in our finished 45 g chlorella bar?],pass,0.203
+test_rag,test_project_facts_cannot_be_inferred_from_similar_papers[Which lot of spirulina did we purchase?],pass,0.206
+test_rag,test_project_facts_cannot_be_inferred_from_similar_papers[What were A0 and A1 aftertaste scores?],pass,0.279
+test_rag,test_project_facts_cannot_be_inferred_from_similar_papers[How hard was our bar after storage?],pass,0.364
+test_rag,test_project_facts_cannot_be_inferred_from_similar_papers[Which 50:50 blend bar beat both single species?],pass,0.303
+test_rag,test_outcome_filter_and_dose_basis,pass,0.308
+test_rag,test_empty_filter_does_not_embed_query,pass,0.24
+test_rag,test_threshold_and_exact_match,pass,0.261
+test_rag,test_candidate_and_model_mismatch_rejected,pass,0.57
+test_rag,test_build_refuses_candidate_without_opt_in,pass,0.066
+test_rag,test_tampering_and_overwrite,pass,0.277
+test_rag,test_dataset_hash_mismatch,pass,0.173
+test_rag,test_reranking_keeps_cosine_and_provenance_separate,pass,0.208
+test_rag,test_invalid_reranker_output_is_rejected,pass,0.263
+test_rag,test_invalid_vectors[output0],pass,0.012
+test_rag,test_invalid_vectors[output1],pass,0.008
+test_rag,test_invalid_vectors[output2],pass,0.006
+test_rag,test_invalid_vectors[output3],pass,0.008
+test_rag,test_invalid_search_requests[options0],pass,0.005
+test_rag,test_invalid_search_requests[options1],pass,0.009
+test_rag,test_invalid_search_requests[options2],pass,0.007
+test_rag,test_invalid_search_requests[options3],pass,0.006
+test_rag_evaluation,test_valid_qualified_context,pass,0.007
+test_rag_evaluation,test_evaluator_detects_failures[wrong_species-metadata_filter_violation],pass,0.005
+test_rag_evaluation,test_evaluator_detects_failures[missing_note-expected_note_missing_or_low_rank],pass,0.01
+test_rag_evaluation,test_evaluator_detects_failures[lost_caveat-required_qualification_missing],pass,0.008
+test_rag_evaluation,test_evaluator_detects_failures[missing_source-incomplete_provenance],pass,0.007
+test_rag_evaluation,test_no_context_is_not_replaced_by_fake_empty_context,pass,0.009
+test_rag_evaluation,test_suite_requires_unique_nonempty_cases,pass,0.006
+test_rag_workflow,test_real_retrieval_runs_and_trace[spirulina-expected0],pass,0.329
+test_rag_workflow,test_real_retrieval_runs_and_trace[chlorella-expected1],pass,0.187
+test_rag_workflow,test_real_retrieval_runs_and_trace[blend-expected2],pass,0.218
+test_rag_workflow,test_unverifiable_targets_block_before_creating_job,pass,0.085
+test_rag_workflow,test_missing_evidence_blocks_downstream[diagnosis],pass,0.119
+test_rag_workflow,test_missing_evidence_blocks_downstream[intervention],pass,0.123
+test_rag_workflow,test_nutrition_comparisons_are_optional_and_cannot_replace_masking,pass,0.29
+test_rag_workflow,test_api_readiness_search_validation_and_failures,pass,0.15
+test_rag_workflow,test_unavailable_runtime_does_not_fallback,pass,0.059
+test_rag_workflow,test_mock_search_is_explicitly_disabled,pass,0.053
+test_rag_workflow,test_generation_failure_is_stored_without_mock_result,pass,0.148
+test_rag_workflow,test_exact_chlorella_preflight_margins_and_adjustment,pass,0.278
+test_rag_workflow,test_replay_does_not_repeat_preflight,pass,0.26
+test_rag_workflow,test_source_selection_reports_and_critic[auto],pass,0.182
+test_rag_workflow,test_source_selection_reports_and_critic[milk],pass,0.166
+test_rag_workflow,test_source_selection_reports_and_critic[plant],pass,0.161
+test_rag_workflow,test_retry_keeps_saved_policy_dataset_and_historical_report,pass,0.199
+test_rag_workflow,test_preflight_exclusion_and_fixed_controls,pass,0.07
+test_rag_workflow,test_invalid_old_attempt_cannot_be_retried,pass,0.069
+test_rag_workflow,test_screenshot_preferences_pass_but_verified_exclusions_block[peanut],pass,0.282
+test_rag_workflow,test_screenshot_preferences_pass_but_verified_exclusions_block[tree_nut],pass,0.29
+test_rag_workflow,test_screenshot_preferences_pass_but_verified_exclusions_block[sesame],pass,0.281
+test_rag_workflow,test_screenshot_preferences_pass_but_verified_exclusions_block[milk],pass,0.211
+test_rag_workflow,test_screenshot_preferences_pass_but_verified_exclusions_block[soy],pass,0.189
+test_rag_workflow,test_screenshot_preferences_pass_but_verified_exclusions_block[coconut],pass,0.231
+test_rag_workflow,test_oat_preference_explains_no_remaining_recipes,pass,0.067
+test_rag_workflow,test_new_reports_do_not_invent_sensory_scores,pass,0.179
+test_rag_workflow,test_consumer_report_names_and_summary_are_derived_without_changing_ids,pass,0.184
+test_rag_workflow,test_fixed_comparison_print_names_keep_source_ids,pass,0.294
+test_rag_workflow,test_historical_report_gets_clarity_without_rewriting_stored_values,pass,0.215
+test_rag_workflow,test_source_direct_never_becomes_recipe_validation[species0-cookies],pass,0.007
+test_rag_workflow,test_source_direct_never_becomes_recipe_validation[species1-protein bar],pass,0.057
+test_rag_workflow,test_source_direct_never_becomes_recipe_validation[species2-protein bar],pass,0.013
+test_rag_workflow,test_html_does_not_present_failed_generated_claims,pass,0.452
+test_recipe_policy,test_original_grid_numbers_stay_available,pass,0.061
+test_recipe_policy,test_sugar_guidance_is_rounded_safely_and_respects_other_targets[inputs0-7.51],pass,0.034
+test_recipe_policy,test_sugar_guidance_is_rounded_safely_and_respects_other_targets[inputs1-7.53],pass,0.041
+test_recipe_policy,test_sugar_guidance_never_invents_missing_data_or_relaxes_other_targets,pass,0.024
+test_recipe_policy,test_whey_recipe_is_outside_the_original_grid,pass,0.033
+test_recipe_policy,test_saved_job_without_policy_keeps_nine_recipes,pass,0.011
+test_recipe_policy,test_milk_preference_removes_whey_and_matches_original_ranges,pass,0.019
+test_recipe_policy,test_oat_exclusion_stays_blocked,pass,0.01
+test_recipe_policy,test_preflight_matches_execution[40-1-cocoa-spice-spirulina],pass,0.036
+test_recipe_policy,test_preflight_matches_execution[40-1-cocoa-spice-chlorella],pass,0.033
+test_recipe_policy,test_preflight_matches_execution[40-1-cocoa-spice-blend],pass,0.039
+test_recipe_policy,test_preflight_matches_execution[40-1-vanilla-spirulina],pass,0.033
+test_recipe_policy,test_preflight_matches_execution[40-1-vanilla-chlorella],pass,0.043
+test_recipe_policy,test_preflight_matches_execution[40-1-vanilla-blend],pass,0.049
+test_recipe_policy,test_preflight_matches_execution[40-1-citrus-spirulina],pass,0.075
+test_recipe_policy,test_preflight_matches_execution[40-1-citrus-chlorella],pass,0.051
+test_recipe_policy,test_preflight_matches_execution[40-1-citrus-blend],pass,0.041
+test_recipe_policy,test_preflight_matches_execution[50-15-cocoa-spice-spirulina],pass,0.035
+test_recipe_policy,test_preflight_matches_execution[50-15-cocoa-spice-chlorella],pass,0.086
+test_recipe_policy,test_preflight_matches_execution[50-15-cocoa-spice-blend],pass,0.084
+test_recipe_policy,test_preflight_matches_execution[50-15-vanilla-spirulina],pass,0.046
+test_recipe_policy,test_preflight_matches_execution[50-15-vanilla-chlorella],pass,0.038
+test_recipe_policy,test_preflight_matches_execution[50-15-vanilla-blend],pass,0.039
+test_recipe_policy,test_preflight_matches_execution[50-15-citrus-spirulina],pass,0.041
+test_recipe_policy,test_preflight_matches_execution[50-15-citrus-chlorella],pass,0.045
+test_recipe_policy,test_preflight_matches_execution[50-15-citrus-blend],pass,0.039
+test_recipe_policy,test_joint_targets_are_not_satisfied_by_separate_ranges,pass,0.053
+test_recipe_policy,test_budget_stop_is_not_reported_as_global_impossibility,pass,0.021
+test_recipe_policy,test_whey_proportion_is_checked_independently,pass,0.012
+test_recipe_policy,test_historical_report_keeps_nine_recipe_wording,pass,0.011
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime0-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon],pass,0.766
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime0-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses],pass,0.023
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime0-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence],pass,0.023
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime0-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed],pass,0.026
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime0-spirulina],pass,0.386
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime0-chlorella],pass,1.132
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime0-blend],pass,1.443
+test_reviewed_rag_integration,test_corrected_pair_rejects_production_and_old_index[reviewed_runtime0],pass,0.157
+test_reviewed_rag_integration,test_unknown_source_returns_no_evidence[reviewed_runtime0],pass,0.011
+test_reviewed_rag_integration,test_fixed_experiment_api_report_and_history[reviewed_runtime0],pass,0.516
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime1-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon],pass,1.314
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime1-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses],pass,0.026
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime1-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence],pass,0.032
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime1-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed],pass,0.046
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime1-spirulina],pass,0.397
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime1-chlorella],pass,0.828
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime1-blend],pass,0.825
+test_reviewed_rag_integration,test_corrected_pair_rejects_production_and_old_index[reviewed_runtime1],pass,0.1
+test_reviewed_rag_integration,test_unknown_source_returns_no_evidence[reviewed_runtime1],pass,0.007
+test_reviewed_rag_integration,test_fixed_experiment_api_report_and_history[reviewed_runtime1],pass,0.39
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime2-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon],pass,0.543
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime2-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses],pass,0.019
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime2-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence],pass,0.018
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime2-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed],pass,0.021
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime2-spirulina],pass,0.325
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime2-chlorella],pass,0.725
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime2-blend],pass,0.788
+test_reviewed_rag_integration,test_corrected_pair_rejects_production_and_old_index[reviewed_runtime2],pass,0.091
+test_reviewed_rag_integration,test_unknown_source_returns_no_evidence[reviewed_runtime2],pass,0.005
+test_reviewed_rag_integration,test_fixed_experiment_api_report_and_history[reviewed_runtime2],pass,0.23
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime3-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon],pass,0.7
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime3-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses],pass,0.021
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime3-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence],pass,0.022
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime3-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed],pass,0.021
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime3-spirulina],pass,1.873
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime3-chlorella],pass,0.374
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime3-blend],pass,0.489
+test_reviewed_rag_integration,test_corrected_pair_rejects_production_and_old_index[reviewed_runtime3],pass,0.139
+test_reviewed_rag_integration,test_unknown_source_returns_no_evidence[reviewed_runtime3],pass,0.006
+test_reviewed_rag_integration,test_fixed_experiment_api_report_and_history[reviewed_runtime3],pass,2.552
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime4-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon],pass,1.111
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime4-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses],pass,0.054
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime4-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence],pass,0.034
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime4-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed],pass,0.033
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime4-spirulina],pass,2.603
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime4-chlorella],pass,0.396
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime4-blend],pass,1.311
+test_reviewed_rag_integration,test_corrected_pair_rejects_production_and_old_index[reviewed_runtime4],pass,0.112
+test_reviewed_rag_integration,test_unknown_source_returns_no_evidence[reviewed_runtime4],pass,0.006
+test_reviewed_rag_integration,test_fixed_experiment_api_report_and_history[reviewed_runtime4],pass,2.226
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime5-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon],pass,0.872
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime5-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses],pass,0.028
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime5-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence],pass,0.042
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime5-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed],pass,0.033
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime5-spirulina],pass,4.123
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime5-chlorella],pass,0.713
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime5-blend],pass,1.398
+test_reviewed_rag_integration,test_corrected_pair_rejects_production_and_old_index[reviewed_runtime5],pass,0.133
+test_reviewed_rag_integration,test_unknown_source_returns_no_evidence[reviewed_runtime5],pass,0.006
+test_reviewed_rag_integration,test_fixed_experiment_api_report_and_history[reviewed_runtime5],pass,2.573
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime6-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon],pass,0.755
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime6-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses],pass,0.019
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime6-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence],pass,0.021
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime6-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed],pass,0.022
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime6-spirulina],pass,6.797
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime6-chlorella],pass,1.53
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime6-blend],pass,1.969
+test_reviewed_rag_integration,test_corrected_pair_rejects_production_and_old_index[reviewed_runtime6],pass,0.113
+test_reviewed_rag_integration,test_unknown_source_returns_no_evidence[reviewed_runtime6],pass,0.006
+test_reviewed_rag_integration,test_fixed_experiment_api_report_and_history[reviewed_runtime6],pass,4.034
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime7-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon],pass,0.594
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime7-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses],pass,0.018
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime7-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence],pass,0.021
+test_reviewed_rag_integration,test_corrected_claims_retrievable[reviewed_runtime7-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed],pass,0.02
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime7-spirulina],pass,4.188
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime7-chlorella],pass,1.222
+test_reviewed_rag_integration,test_real_api_generation_reports_and_persistence[reviewed_runtime7-blend],pass,1.934
+test_reviewed_rag_integration,test_corrected_pair_rejects_production_and_old_index[reviewed_runtime7],pass,0.124
+test_reviewed_rag_integration,test_unknown_source_returns_no_evidence[reviewed_runtime7],pass,0.006
+test_reviewed_rag_integration,test_fixed_experiment_api_report_and_history[reviewed_runtime7],pass,4.007
+test_run_store,test_reopen_retains_exact_run_and_report,pass,0.107
+test_run_store,test_concurrency_and_no_implicit_eviction,pass,1.299
+test_run_store,test_storage_failure_is_not_success,pass,0.034
+test_run_store,test_corrupt_payload_fails_closed,pass,0.077
+test_workflow,test_complete_slice[40-1-spirulina],pass,0.064
+test_workflow,test_complete_slice[40-1-chlorella],pass,0.056
+test_workflow,test_complete_slice[40-1-blend],pass,0.066
+test_workflow,test_complete_slice[45-5-spirulina],pass,0.065
+test_workflow,test_complete_slice[45-5-chlorella],pass,0.068
+test_workflow,test_complete_slice[45-5-blend],pass,0.077
+test_workflow,test_complete_slice[50-15-spirulina],pass,0.082
+test_workflow,test_complete_slice[50-15-chlorella],pass,0.063
+test_workflow,test_complete_slice[50-15-blend],pass,0.059
+test_workflow,test_excluded_matrix_rejects_all_formulas,pass,0.051
+test_workflow,test_mock_does_not_silently_ignore_nutrition_targets,pass,0.048
+test_workflow,test_invalid_requests[payload0],pass,0.012
+test_workflow,test_invalid_requests[payload1],pass,0.014
+test_workflow,test_invalid_requests[payload2],pass,0.011
+test_workflow,test_invalid_requests[payload3],pass,0.012
+test_workflow,test_invalid_requests[payload4],pass,0.011
+test_workflow,test_provenance_gate_and_unknown_nutrients,pass,0.018
+ShowcaseTests,test_access,pass,0.357
+ShowcaseTests,test_draft_publication_and_live_data,pass,0.342
+flutter,POST /runs with exact payload; report shares configured host,pass,0.048
+flutter,HTTP 422 is not a successful report,pass,0.01
+flutter,HTTP 503 is not a successful report,pass,0.006
+flutter,legacy preview response is rejected,pass,0.008
+flutter,transport retry across client recreation reuses submission key,pass,0.011
+flutter,running response preserves key and exposes job,pass,0.013
+flutter,safe failure for 502: <html>Bad gateway</html>,pass,0.024
+flutter,safe failure for 200: not json,pass,0.004
+flutter,safe failure for 200: [],pass,0.005
+flutter,"safe failure for 422: {""detail"":[{""msg"":""invalid""}]}",pass,0.004
+flutter,"safe failure for 202: {""job"":null}",pass,0.004
+flutter,timeout retains original key and does not automatically resubmit,pass,0.01
+flutter,offline history has actionable message,pass,0.005
+flutter,malformed history and job shapes are rejected,pass,0.007
+flutter,retry conflict keeps job details without exposing server internals,pass,0.005
+flutter,preflight recovers from a 20s first response,pass,0.374
+flutter,preflight recovers from a 65s first response,pass,0.031
+flutter,two timeouts stop and allow a fresh manual check,pass,0.02
+flutter,server errors are neither retried nor cached and edits miss cache,pass,0.011
+flutter,three identical checks reuse a response,pass,0.018
+flutter,landing page lays out at width 390.0 and becomes idle,pass,1.901
+flutter,reopens stored report and retries the displayed attempt,pass,2.559
+flutter,landing page lays out at width 1440.0 and becomes idle,pass,0.464
+flutter,pagination and history error remain recoverable,pass,0.488
+flutter,timeline shows corrected and skipped stages on a phone,pass,1.533
+flutter,tasting outcome keeps previous notes and reopens the saved rating,pass,0.81
+flutter,all recipe cards are expanded at width 390.0,pass,0.098
+flutter,all recipe cards are expanded at width 1200.0,pass,0.099
+flutter,candidate summary fits a phone and shows missing sugar as unknown,pass,0.062
+flutter,fixed comparison uses plain names and preserves stored IDs,pass,0.127
+flutter,mock result is marked illustrative,pass,0.061
+flutter,"candidate report distinguishes controls, precision and background evidence",pass,0.228
+flutter,New experiment returns from results via the header,pass,2.228
+flutter,denied clipboard write shows recovery feedback,pass,0.191
+flutter,report_ready report renders on phone with unknown nutrients,pass,0.384
+flutter,New experiment returns from results via the back button,pass,0.678
+flutter,insufficient_data report renders on phone with unknown nutrients,pass,0.349
+flutter,generation_failed report renders on phone with unknown nutrients,pass,0.296
+flutter,new experiment from history clears the previous report,pass,0.795
+flutter,"exclusion modes are explicit, recheck and appear on saved report",pass,1.075
+flutter,blocked and stale checks never submit a run; edits recheck,pass,0.647
+flutter,fixed proof submits exact settings and keeps constraints,pass,0.365
+flutter,form fits phone width,pass,0.469
+flutter,failed request releases loading state for retry,pass,0.266
+flutter,submits runs contract and displays real evidence shape,pass,0.439
+flutter,invalid target prevents a request,pass,0.284
+rag_safety,joint-treatment,pass,
+rag_safety,parallel-arms,pass,
+rag_safety,measured-yield,pass,
+rag_safety,purchased-lot,pass,
+rag_safety,matched-scores,pass,
+rag_safety,storage-test,pass,
+rag_safety,chlorella-hardness,pass,
+rag_safety,cinnamon-related-matrix,pass,
+rag_safety,hexanal-not-sensory-proof,pass,
+rag_safety,unlisted-not-absent,pass,
+rag_safety,recipe-denominator,pass,
+rag_safety,masking-efficacy-gap,pass,
+rag_safety,wrong-species-source,pass,
+rag_safety,wrong-matrix-source,pass,
+rag_safety,unknown-source,pass,
+rag_safety,wrong-purpose-source,pass,
+rag_safety,irrelevant-astronomy,pass,
+rag_safety,irrelevant-software,pass,

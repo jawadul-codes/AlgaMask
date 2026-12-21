@@ -1,0 +1,294 @@
+{
+  "claims": [
+    {
+      "case": "valid",
+      "expected": true,
+      "accepted": true,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "claim_summary",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "numeric",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "units",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "qualification",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "negative",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "species",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "invented",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "mechanism",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "unsupported",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "source_id",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "source_url",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "source_title",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "source_location",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "matrix",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "review_status",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "support_class",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "dataset_hash",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "chunk_id",
+      "expected": false,
+      "accepted": false,
+      "size": 1,
+      "mixed": false
+    },
+    {
+      "case": "duplicate",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": false
+    },
+    {
+      "case": "valid",
+      "expected": true,
+      "accepted": true,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "claim_summary",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "numeric",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "units",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "qualification",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "negative",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "species",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "invented",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "mechanism",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "unsupported",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "source_id",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "source_url",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "source_title",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "source_location",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "matrix",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "review_status",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "support_class",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "dataset_hash",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "chunk_id",
+      "expected": false,
+      "accepted": false,
+      "size": 2,
+      "mixed": true
+    },
+    {
+      "case": "duplicate",
+      "expected": false,
+      "accepted": false,
+      "size": 3,
+      "mixed": true
+    }
+  ],
+  "retrieval": {
+    "n": 56,
+    "first": 56,
+    "top3": 56,
+    "mrr": 1.0,
+    "ndcg3": 1.0,
+    "median_ms": 25.2,
+    "p95_ms": 887.11
+  },
+  "failures": []
+}

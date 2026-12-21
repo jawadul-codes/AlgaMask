@@ -1,5 +1,8 @@
 # Orchestration verification
 
+For the opt-in Ollama test and paired real-model benchmark, see
+[local verification](LOCAL_LLM.md#verification) and [results](LOCAL_LLM_RESULTS.md).
+
 From the root after [setup](AGENT_WORKFLOW.md), run in PowerShell. Benchmark output goes under benchmarks/orchestration. Use a new filename to preserve the reference runs. The probe command refreshes probes.json with new timestamps and run IDs.
 
 ```powershell

@@ -29,6 +29,11 @@ async def check(url):
         inputs["idempotency_key"] = str(uuid4())
         run = (await call("screen_formulations", **inputs)).structuredContent
         assert run["status"] == "report_ready" and run["formulations"]
+        if os.getenv("ALGAMASK_TEST_LOCAL_LLM") == "1":
+            generation = run["generation"]
+            assert generation["provider"] == "ollama" and generation["model_digest"]
+            assert generation["inference"][-1]["eval_count"]
+            print("Verified local model:", generation["model"], generation["model_digest"])
         run_id = run["run_id"]
         assert (await call("screen_formulations", **inputs)).structuredContent["run_id"] == run_id
         saved = (await call("get_run", run_id=run_id)).structuredContent
@@ -39,7 +44,8 @@ async def check(url):
 
 async def main():
     with tempfile.TemporaryDirectory() as tmp, socket.socket() as sock:
-        os.environ.update(ALGAMASK_MODE="development", ALGAMASK_GENERATION_PROVIDER="extractive",
+        provider = "ollama" if os.getenv("ALGAMASK_TEST_LOCAL_LLM") == "1" else "extractive"
+        os.environ.update(ALGAMASK_MODE="development", ALGAMASK_GENERATION_PROVIDER=provider,
                           ALGAMASK_RUN_DB=str(Path(tmp) / "runs.sqlite3"))
         os.environ.setdefault("ALGAMASK_EMBEDDING_BACKEND", "onnx")
         from algamask.mcp_server import server

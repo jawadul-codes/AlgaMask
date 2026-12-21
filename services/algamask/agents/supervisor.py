@@ -189,8 +189,8 @@ def explain(state: State, runtime: Runtime[Services]):
         entry = step(
             "Chemistry",
             "EXPLANATION_GENERATED" if not grounding_errors else "GENERATION_BLOCKED",
-            "Generation stopped without a validated explanation." if grounding_errors else
-            "Selected source-scoped evidence statements and validated their citations.",
+            f"{generation.provider} ({generation.model or generation.method}) · "
+            + ("Validation blocked." if grounding_errors else f"{len(generation.claims)} evidence citations validated."),
             generation.model_dump(),
             "complete" if not grounding_errors else "blocked",
         )
