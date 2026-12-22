@@ -1,4 +1,67 @@
-# Field guide verification · 22 December 2026
+# Field guide reliability review · 22 December 2026
+
+**PARTIAL for public submission.** The local fixes are verified. The observed Vercel bundle is older than the source fix. No public team profiles were supplied. No production publication, deployment, visibility or credential change was made.
+
+## Comparison with 2e6ed26
+
+The clean main branch was fast-forwarded to 52a322f before implementation. The next Smart Sourcing commit 0486e51 was fast-forwarded before delivery. Both changes were confined to sourcing. A final fetch brought in 1ec076a through 32e4c36. The unpublished guide commit was rebased and synchronized with the new analytics implementation. This review supersedes the readiness assessment below, which is retained for historical comparison.
+
+| Check | Before | Current observation |
+|---|---|---|
+| Initially hidden | 0 data requests and 0 sections after activation. Stuck at “Opening field guide…” | 1 real request, 33 sections and the requested AI anchor after activation |
+| Recovery | First hidden load could never resume. Initial error screen had a reload link | Browser retried after offline, timeout, 403, 500 and 502 responses |
+| Route and query | Hosted /docs?view=guide#ai reached /docs#ai | Local release with production API base retained both. Hosted rollout pending |
+| Public content | 33 sections, 0 profiles on the hosted guide | 33 local defaults, 0 real profiles. Existing installations require draft review |
+| Status | Configuration and historic inference only | Cached local discovery, prior checks, unknowns, gateway configuration and analytics capability |
+| Refresh | 30 or 60 seconds, hidden suspend with faulty startup | Same cadence, no hidden polling. Revalidate on return and ignore superseded responses |
+| Sourcing | Brief overview | Reviewed through 0486e51, including price precision, availability, forms and incomplete baskets |
+| Analytics | Unknown | Implemented locally. The report and History views are documented and GET /analytics/summary is detected from route metadata |
+| PDF | 17 pages with dark cover. Two pages inspected in prior review | All 18 A4 pages rendered and visually inspected. Light cover, grouped diagrams and intact benchmark table |
+| Markdown | Download and benchmarks checked | All 33 titles and bodies, diagram alternatives, references, limitations, 14 API summaries, runtime context and isolated team data verified |
+| Responsive and accessibility | Eight widths and CSS zoom | Same widths, landscape, native Chrome zoom 100/125/150/200%, keyboard and automated axe checks |
+| Authentication and publishing | Two key roles, drafts, conflict handling, revisions and rollback | Existing HTTP checks passed. Added profile editing, private refresh, publish and restore in disposable storage |
+| Scheduling | On, off and exclusive end checked | Exact boundaries retained. Hidden expiry, manual disable, version changes and both export gates checked |
+| Documentation suite | 10 passed in Chrome. New hidden regression failed before correction | 14 passed with Chrome, including the center-crop pixel check and previous-seed upgrade. The earlier 13-test revision also passed with the Edge executable override |
+
+## Root causes and deployment handoff
+
+The original refresh skipped hidden documents, then visibilitychange required a model that could only be populated by that skipped request. The handler now requests data on activation regardless of initialization. A generation counter rejects responses from before suspension or closure. The reader hides the previous edition until the server checks it again. The request guard prevents overlap. An expired timer clears the page and access is always rechecked before app exports. Browser history restoration reloads the document.
+
+In a fresh Chrome session, [the public URL](https://algamask.vercel.app/docs?view=guide#ai) reached the Vercel shell with its query. The first request to Render already lacked the query. The resulting browser URL retained #ai. Both frontend responses were cache hits. Hosted main.dart.js reported a Last-Modified time of 07:49:36 UTC, before 2e6ed26 at 08:46:16 UTC. Its compiled redirect supplied one URI component. The new release passes both query and fragment. This isolates the discrepancy to the served frontend artifact. The observation cannot distinguish an old deployment from edge caching.
+
+The compiled release was exercised with local Vercel rewrite replay and the outbound API navigation mapped to disposable FastAPI. It preserved /docs, #ai, ?view=guide#ai, ?view=technical, /docs/admin, repeated keys, encoded spaces and slashes, empty values and trailing slash normalization. Reload, copy, back and forward were checked. Empty, relative invalid and loopback HTTP API bases were simulated in the compiled bundle under HTTPS. None navigated away. No Flutter or rewrite changes were needed.
+
+**Lead action.** Redeploy current main to Vercel with the intended HTTPS API_BASE_URL. Verify the production alias and bundle age, then open the public URL in a clean browser and confirm the first backend request contains the query. Deploy the matching API and showcase files together. Back up SQLite, refresh defaults in the private editor, review changes and approve separately. No hosted fix is claimed here.
+
+## Monitoring and team handoff
+
+- A temporary loopback Ollama instance reported the model available and unloaded. A stateless MCP test instance answered initialization and listed all five tools. Search stayed unloaded and no run database was created. No tool execution or generation was requested. The test used an ephemeral MCP port by substituting the test connection only.
+- Automated fixtures checked the fixed n8n readiness request, cached simultaneous visitors, sanitized outages and last success, model states, disabled access and analytics route presence and absence. A service check cannot prove webhook execution. No live n8n workflow or end-to-end gateway execution was performed in this review.
+- Duplicate ingredient IDs suppress the sourcing action, and the updated preview explicitly disclaims GPS collection and stock guarantees. Teammate 3’s latest catalogues use Shwapno, Meena Bazar and Agora as simulated examples only. The guide describes the checklist, incomplete basket rules and three fictional alternatives. The verification has no partnership or stock implications.
+- Teammate 4’s report visualizations and [History → Analytics](DATA_VISUALIZATION.md#run-and-demonstrate) use stored results and local aggregates. We reviewed the ingredient doughnut, nutrition and timing bars, target margins, evidence filters and UTC history grouping. The guide links to the walkthrough because the Flutter tab has no dedicated web route. The status adapter reads the registered operation without querying history. No parallel analytics implementation was created. Coordination with the two owners is documented here for handoff. No direct messages were sent.
+- The lead must supply an approved name, role, public email, contribution and display order per person. Include a consented portrait or select initials. Confirm the team label and permission to publish each profile. No profile details were inferred from repository history.
+
+## Verification record
+
+- Python with the Chrome suite enabled passed 504, failed 0 and skipped 82. The 82 opt-in tests require reviewed retrieval or live model fixtures. Their historical results below are separate from this run. No blocked core checks.
+- Node n8n tests passed 28/28. Flutter passed 115 tests before integration, 124 after 0486e51 and 140 after the analytics merge. The new saved-run test needs local files in var/smart-sourcing-review. Two development API screens using disposable storage produced eligible reports for that test. These ignored fixtures are excluded from Git. The release build succeeded. **FAIL** for clean Flutter analysis due to the existing curly_braces_in_flow_control_structures diagnostic in test/preflight_test.dart at line 21.
+- Simulated visibility covered five minutes hidden, repeated transitions, in-flight activation, a burst of refresh clicks, real HTTP data, scheduled closure and a persisted pageshow event. These are controlled browser events, not a guarantee of browser-specific cache admission. Normal load and actual hosted navigation were checked separately.
+- Browser checks used 320, 360, 390, 768, 1024, 1366, 1440 and 1920 px plus 844 × 390 landscape. Fresh temporary Chrome profiles reported device pixel ratios of 1, 1.25, 1.5 and 2. Viewport and scroll widths matched. Long names, emails, titles and unbroken technical text were tested. Axe reported no violations on desktop, mobile drawer, sign-in and editor after fixes. Search, Escape focus return and keyboard selection were exercised. Native dialogs remain browser managed. No screen-reader certification or exhaustive assistive-technology audit.
+- With an active search and closed sections, both app exports rechecked access. Chrome printed with disclosures expanded. All PDF headings were present, no extracted words fell outside page bounds and no private editor controls appeared. Page groups 1–6 cover the pitch and architecture, 7–12 cover the diagrams, technical guide and status, 13–18 cover benchmarks, governance, team, API and history. No blank, clipped or overlapping pages were observed. Markdown comparisons accounted for escaped angle brackets. Both export controls were blocked on closure, expiry and failed verification. A newer version caused a reload instead of exporting stale content.
+- Local QA artifacts live outside Git in the workspace sibling directory ../docs-check. Open review-comparison.html for before/after captures, hosted.png for the routing capture, and review-exports/ for guide.pdf, guide.md, three page contact sheets and section screenshots.
+
+## Changed files in this review
+
+- services/algamask/showcase_health.py and services/algamask/showcase_api.py implement monitoring and the publication recheck.
+- services/algamask/showcase/app.js, index.html and style.css cover activation, accessibility, monitoring and print.
+- services/algamask/showcase/sections.json and legacy.json update seed text and recognize untouched previous defaults. There is no schema migration.
+- tests/test_showcase.py and tests/showcase_browser.cjs add protocol, recovery, profile, export and access checks.
+- docs/SHOWCASE.md and docs/SHOWCASE_VERIFICATION.md contain the runbook and results.
+
+---
+
+## Historical review of 2e6ed26
+
 
 **PARTIAL — local release candidate.** Baseline main 9b456e6. No production deployment, publication or visibility change was attempted. The application has no verified public analytics service or supermarket inventory feed. Local browser measurements describe this machine only.
 

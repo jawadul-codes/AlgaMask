@@ -15,6 +15,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from . import formulation_engine as engine
+from .showcase_health import integrations, verified_at
 
 router = APIRouter(prefix="/docs", include_in_schema=False)
 DIR = Path(__file__).with_name("showcase")
@@ -83,7 +84,8 @@ DEFAULT = dict(headline="Better algae bars start with a better trial.",
                intro="Screen spirulina and chlorella recipes, check nutrition targets and trace flavour choices back to food science.",
                team="Team Triarchy", people=[], sections=json.loads((DIR / "sections.json").read_text("utf-8")))
 # Keep the original core contract so pre-upgrade drafts remain publishable.
-LEGACY = json.loads((DIR / "legacy.json").read_text("utf-8"))
+_seeds = json.loads((DIR / "legacy.json").read_text("utf-8"))
+LEGACY = _seeds["original"]
 REQUIRED = set(LEGACY)
 
 
@@ -94,7 +96,8 @@ def refreshed(page):
         key = section["id"]
         seed = defaults.pop(key, None)
         digest = hashlib.sha256(json.dumps(section, sort_keys=True).encode()).hexdigest()
-        merged.append(seed if seed and digest == LEGACY.get(key) else section)
+        untouched = digest in (LEGACY.get(key), _seeds["2e6ed26"].get(key))
+        merged.append(seed if seed and untouched else section)
     return Page.model_validate({**page, "sections": merged + list(defaults.values())})
 
 
@@ -267,12 +270,17 @@ def live(app):
                                responses=list(op["responses"]),
                                body=schema.get("$ref", "").split("/")[-1],
                                result=output.get("$ref", "").split("/")[-1] or ", ".join(response)))
+    gateway = any(getattr(getattr(r, "endpoint", None), "__name__", "") == "integrated_run"
+                  for r in app.routes)
     return dict(stats=stats, routes=routes, mode=getattr(settings, "mode", "Unknown"),
                 retrieval=getattr(runtime, "status", "Unknown"),
                 retrievalPolicy=getattr(settings, "retrieval_policy", "Unknown"),
                 verifiedPreviously=bool(getattr(runtime, "verified_model_digest", None)),
-                gateway=any(getattr(r.endpoint, "__name__", "") == "integrated_run"
-                            for r in app.routes if hasattr(r, "endpoint")),
+                gateway=gateway, integrations=integrations(runtime, gateway),
+                workflowVerified=verified_at("N8N"), gatewayVerified=verified_at("GATEWAY"),
+                analytics="Summary route registered" if any(
+                    item["method"] == "GET" and item["path"] == "/analytics/summary" for item in routes
+                ) else "Summary route unavailable",
                 provider=getattr(settings, "generation_provider", "Unknown"), api=app.version,
                 policy=engine.ACTIVE_SEARCH_VERSION, grid=sum(1 for _ in engine.grid_points(engine.ACTIVE_SEARCH_VERSION)),
                 notes=manifest.get("count"), dataset=manifest.get("dataset_version"), index=manifest.get("index_version"))
@@ -296,5 +304,13 @@ def snapshot(request: Request, version: int = 0):
             raise HTTPException(403, "Not Available", headers=HEADERS)
         if version != data["version"]:
             data["page"] = json.loads(db.execute("SELECT published FROM publication").fetchone()[0])
-    return JSONResponse({**data, "live": live(request.app)}, headers=HEADERS)
+    observations = live(request.app)
+    # A check may have crossed the schedule boundary or a concurrent access change.
+    with closing(database(request)) as db:
+        current = state(db)
+    if not current["visible"]:
+        raise HTTPException(403, "Not Available", headers=HEADERS)
+    if current["revision"] != data["revision"]:
+        raise HTTPException(409, "Publication changed. Refresh to retry.", headers=HEADERS)
+    return JSONResponse({**data, "live": observations}, headers=HEADERS)
 

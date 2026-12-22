@@ -7,7 +7,6 @@ header{height:72px;padding:0 4%;background:#fff;border-bottom:1px solid var(--li
 .subtitle{margin-left:12px;border-left:1px solid var(--line);padding-left:18px;color:var(--muted)}
 #actions{margin-left:auto}a{color:var(--sea)}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cdd9d1;border-radius:8px;background:white;padding:9px 13px;min-width:0}
 button{cursor:pointer;font-size:14px;font-weight:600;line-height:1.4}button:hover,nav a:hover{background:var(--soft)}.primary,.primary:hover{color:white;background:var(--sea)}
-:focus-visible{outline:3px solid #5aab94;outline-offset:2px}
 .layout{display:grid;grid-template-columns:238px minmax(0,1fr);max-width:1370px;margin:auto;padding:32px 4%;gap:5%}
 aside{position:sticky;top:96px;max-height:calc(100vh - 106px);overflow:auto;align-self:start;padding:4px 10px 25px 4px;scrollbar-width:thin}
 input,textarea,select{width:100%}input[type=search]{font-size:14px}nav a{display:block;text-decoration:none;padding:5px 10px;border-radius:6px;font-size:14px;color:#38544c}
@@ -110,7 +109,11 @@ body[data-mode=admin] #progress{display:none}
   .steps details{padding:6px}
   .steps p,details p,.bar,table{font-size:12px}
   .steps li+li:before{display:none}
-  .hero{padding:25px}
+  .hero{padding:0 0 12px;background:white;color:var(--ink)}
+  .hero p,.hero small{color:var(--ink);max-width:none}
+  .hero h1{max-width:none;font-size:34px}
+  .art{display:none}
+  .copy strong{break-after:avoid}
   @page{margin:16mm}
 }
 
@@ -119,3 +122,20 @@ body[data-mode=admin] #progress{display:none}
 .paths a{color:white;text-underline-offset:4px;font-size:14px}
 @media(min-width:761px){.paths{max-width:70%}}
 @media print{.paths{display:none}}
+
+nav summary,.bar>*,.card,.person{min-width:0;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #12624c;outline-offset:2px}
+.hero :focus-visible{outline-color:var(--lime)}
+
+.login h1,.edit>h1{font-size:35px;max-width:none}
+.edit span[contenteditable]{display:block}
+@media print{
+  .steps li+li{margin-top:8px}
+  #architecture,#flow,#ai,#automation,#llm,#mcp,#changes,#rag,#sourcing,#scale .plugin{break-inside:avoid}
+  .bar{padding:6px 0}
+  .steps{margin-bottom:0}
+  #api details p{line-height:1.4}
+  .copy{orphans:4;widows:4}
+  .copy,.extra{max-width:none}
+  .plugin>a{display:none}
+}

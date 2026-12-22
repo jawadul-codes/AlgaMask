@@ -3,14 +3,172 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const {chromium} = require('playwright-core');
 
+async function visibilityChecks(browser, url) {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(4500);
+  await page.clock.install();
+  await page.addInitScript(() => {
+    window.hiddenForTest = true;
+    Object.defineProperty(document, 'hidden', {get: () => window.hiddenForTest});
+  });
+  const visible = show => page.evaluate(show => {
+    window.hiddenForTest = !show;
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, show);
+  let calls = 0;
+  page.on('request', req => { if (req.url().includes('/docs/data?')) calls++; });
+  await page.goto(url + '?view=guide#ai');
+  await page.clock.fastForward(300000);
+  assert.equal(calls, 0);
+  await visible(true);
+  await page.waitForSelector('#ai');
+  assert.equal(await page.locator('main section').count(), 33);
+  assert.equal(calls, 1);
+  await visible(false);
+  await page.clock.fastForward(300000);
+  assert.equal(calls, 1);
+  await Promise.all([page.waitForResponse('**/docs/data?version=1'), visible(true)]);
+  await page.waitForSelector('#ai');
+  await page.setViewportSize({width: 360, height: 720});
+  await page.keyboard.press('/');
+  assert.equal(await page.evaluate(() => document.activeElement.type), 'search');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'menu');
+  await page.evaluate(() => {
+    document.querySelector('#ai h2').prepend('A'.repeat(100));
+    document.querySelector('#rag .copy').append('Z'.repeat(5000));
+    document.querySelector('#api').append('/' + 'path'.repeat(80));
+  });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360);
+  await page.close();
+}
+
+async function recoveryChecks(browser, url) {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(16000);
+  const pattern = '**/docs/data?*';
+  for (const failure of [500, 502, 403, 'offline', 'timeout']) {
+    await page.route(pattern, async route => {
+      if (failure === 'offline') return route.abort();
+      if (failure === 'timeout') {
+        await new Promise(resolve => setTimeout(resolve, 10500));
+        return route.abort().catch(() => {});
+      }
+      await route.fulfill({status: failure, json: {detail: 'Test failure'}});
+    }, {times: 1});
+    await page.goto(url + '?failure=' + failure + '#ai');
+    await page.waitForSelector('.loading a');
+    assert.equal(await page.locator('main section').count(), 0);
+    await page.click('.loading a');
+    await page.waitForSelector('#ai');
+  }
+  let calls = 0;
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route(pattern, async route => {
+    calls++;
+    await held;
+    await route.continue();
+  });
+  await Promise.all([
+    page.waitForRequest(pattern),
+    page.evaluate(() => {
+      for (let i = 0; i < 10; i++) document.querySelector('[data-action=refresh]').click();
+      document.dispatchEvent(new Event('visibilitychange'));
+    })
+  ]);
+  const response = page.waitForResponse(pattern);
+  release();
+  await response;
+  assert.equal(calls, 1);
+  await page.unroute(pattern);
+  await Promise.all([page.waitForEvent('load'), page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true})))]);
+  await page.waitForSelector('#ai');
+  await page.close();
+}
+
+async function accessChecks(browser, url, key) {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(7000);
+  const admin = async body => {
+    const response = await fetch(url + '/admin/state', {
+      method: body ? 'POST' : 'GET', headers: {Authorization: 'Bearer ' + key},
+      body: JSON.stringify(body)
+    });
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  let state = await admin();
+  const save = async update => { state = await admin({...update, revision: state.revision}); };
+  const visibility = visible => page.evaluate(visible => {
+    Object.defineProperty(document, 'hidden', {configurable: true, value: !visible});
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, visible);
+  const exports = ['pdf', 'markdown'];
+  let leaked = false;
+  page.on('download', () => { leaked = true; });
+  await page.exposeFunction('unexpectedPrint', () => { leaked = true; });
+  await page.addInitScript(() => { window.print = window.unexpectedPrint; });
+  for (const format of exports) {
+    const open = async () => {
+      await page.goto(url);
+      await page.waitForSelector('#ai');
+    };
+    const trigger = () => page.click('[data-action=' + format + ']');
+    await open();
+    await page.route('**/docs/access', route => route.abort(), {times: 1});
+    await trigger();
+    await page.waitForSelector('#message:not(:empty)');
+    const headline = 'Local edition ' + state.version;
+    await save({action: 'publish', page: {...state.page, headline}});
+    await trigger();
+    await page.waitForSelector('h1:has-text("' + headline + '")');
+    await save({action: 'access', access: {mode: 'off'}});
+    await trigger();
+    await page.waitForSelector('.loading a');
+    await save({action: 'access', access: {mode: 'on'}});
+    await open();
+    await save({action: 'access', access: {mode: 'scheduled',
+      start: '2020-01-01T00:00Z', end: '2020-01-02T00:00Z'}});
+    await trigger();
+    await page.waitForSelector('.loading a');
+    await save({action: 'access', access: {mode: 'on'}});
+  }
+  assert.equal(leaked, false);
+  await page.goto(url);
+  await page.waitForSelector('#ai');
+  await visibility(false);
+  await save({action: 'publish', page: {...state.page, headline: 'Updated while hidden'}});
+  await visibility(true);
+  await page.waitForSelector('h1:has-text("Updated while hidden")');
+  await visibility(false);
+  await save({action: 'access', access: {mode: 'off'}});
+  await visibility(true);
+  await page.waitForSelector('.loading a');
+  await save({action: 'access', access: {mode: 'scheduled',
+    start: new Date(Date.now()-60000), end: new Date(Date.now()+3500)}});
+  await page.reload();
+  await page.waitForSelector('#ai');
+  await visibility(false);
+  await page.waitForSelector('.loading a', {state: 'attached'});
+  await visibility(true);
+  await page.waitForSelector('.loading a');
+  assert.equal(await page.locator('#ai').count(), 0);
+  await page.close();
+}
+
 async function check() {
   const url = process.env.GUIDE_URL;
   assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/docs$/);
   const key = process.env.GUIDE_KEY;
   delete process.env.GUIDE_KEY;
   delete process.env.ALGAMASK_DOCS_ADMIN_TOKEN;
-  const browser = await chromium.launch({channel: 'chrome'});
+  const executablePath = process.env.ALGAMASK_TEST_CHROMIUM;
+  const browser = await chromium.launch(executablePath ? {executablePath} : {channel: 'chrome'});
   try {
+    await visibilityChecks(browser, url);
+    await recoveryChecks(browser, url);
     const page = await browser.newPage({reducedMotion: 'reduce'});
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -55,11 +213,34 @@ async function check() {
     await page.fill('.name', 'QA');
     await page.fill('.email', 'qa@example.org');
     await page.fill('.role', 'Test');
+    const sample = await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 320;
+      const context = canvas.getContext('2d');
+      context.fillStyle = 'red';
+      context.fillRect(0, 0, 960, 320);
+      context.fillStyle = 'lime';
+      context.fillRect(320, 0, 320, 320);
+      return canvas.toDataURL().split(',')[1];
+    });
     await page.setInputFiles('.person input[type=file]', {
-      name: 'sample.png', mimeType: 'image/png', buffer: await page.screenshot()
+      name: 'sample.png', mimeType: 'image/png', buffer: Buffer.from(sample, 'base64')
     });
     await page.waitForSelector('.person img');
     assert.equal(await page.locator('.person img').evaluate(img => img.naturalWidth), 320);
+    assert.ok(await page.locator('.person img').evaluate(img => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      const context = canvas.getContext('2d');
+      context.drawImage(img, 0, 0);
+      return [4, 315].every(x => context.getImageData(x, 10, 1, 1).data[1] > 240);
+    }));
+    const previous = await page.locator('.person img').getAttribute('src');
+    await page.setInputFiles('.person input[type=file]', {
+      name: 'replacement.png', mimeType: 'image/png', buffer: await page.screenshot()
+    });
+    await page.waitForFunction(src => document.querySelector('.person img').src !== src, previous);
     await action('unphoto');
     await page.setInputFiles('.person input[type=file]', {
       name: 'large.png', mimeType: 'image/png', buffer: Buffer.alloc(10_000_001)
@@ -80,9 +261,44 @@ async function check() {
     await page.waitForSelector('#message:has-text("Draft saved")');
     assert.ok(!(await (await fetch(url + '/data')).text()).includes('Private <script>'));
     page.on('dialog', dialog => dialog.accept());
+    await page.fill('.team', 'Temporary test team');
+    await page.fill('.name', 'Test ' + 'A'.repeat(90));
+    await page.fill('.email', 'a'.repeat(60) + '@example.org');
+    await page.fill('.contribution', 'Isolated QA');
+    await action('member');
+    await page.locator('.person [data-action=down]').first().click();
+    assert.equal(await page.locator('.role').last().inputValue(), 'Test');
+    await page.locator('.person [data-action=remove]').first().click();
+    await action('draft');
+    await page.waitForSelector('#message:has-text("Draft saved")');
+    await page.selectOption('#mode', 'on');
+    await action('access');
+    await page.waitForSelector('#message:has-text("Access updated")');
+    await action('defaults');
+    await page.waitForSelector('#message:has-text("Draft refreshed")');
+    assert.equal(await page.inputValue('.contribution'), 'Isolated QA');
+    await action('preview');
+    await page.setViewportSize({width: 320, height: 700});
+    await page.waitForSelector('#team .card');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    await action('back');
+    await action('publish');
+    await page.waitForSelector('#message:has-text("Edition published")');
+    const published = await (await fetch(url + '/data')).json();
+    assert.equal(published.page.people[0].contribution, 'Isolated QA');
+    const reader = await browser.newPage();
+    await reader.goto(url);
+    await reader.waitForSelector('#team .card');
+    const [teamFile] = await Promise.all([reader.waitForEvent('download'), reader.click('[data-action=markdown]')]);
+    assert.ok((await fs.readFile(await teamFile.path(), 'utf8')).includes('Isolated QA'));
+    await reader.close();
+    await action('restore');
+    await page.waitForSelector('#message:has-text("Edition restored")');
+    assert.equal((await (await fetch(url + '/data')).json()).page.people.length, 0);
     await action('logout');
     await page.waitForSelector('#key');
     assert.deepEqual(errors, []);
+    await accessChecks(browser, url, key);
   } finally {
     await browser.close();
   }

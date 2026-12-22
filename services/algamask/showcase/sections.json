@@ -95,14 +95,14 @@
     "nodes": [],
     "group": "Product",
     "title": "Smart Sourcing",
-    "body": "Concept preview. Select a formulation to compare ingredient quantities with simulated supermarket prices, stock and distances. Nearby-market recommendations and regional inventory APIs would require data partners. There is no live inventory, GPS or checkout. See docs/SMART_SOURCING.md."
+    "body": "**Find ingredients**\nChoose an eligible recipe in a screening report or reopened history. The action reads that candidate’s ingredient IDs, forms and grams without running another screen. Controls, duplicate ingredient IDs and incomplete formulations are excluded.\n\n**Compare sample baskets**\nSwitch between Shwapno, Meena Bazar and Agora. Each shop has its own interactive checklist. Recipe usage estimates price the fraction used. Purchase estimates round package counts up and sum whole packs. For example, using 20 g from a 500 g pack costs 4% of its illustrative price but requires buying the pack.\n\n**Read the gaps**\nPrices use integer poisha. Unknown prices stay unknown. Fully priced complete baskets take priority. Otherwise compare coverage and price completeness. A partial subtotal covers available items only. Raw orange peel is absent from all three catalogues. When an ingredient is missing everywhere, three fictional alternative markets illustrate possible next steps.\n\nAll stock, prices, distances and package sizes are simulated. Product examples establish no partnership, safety approval or confirmed equivalence. There is no live inventory, GPS or checkout. See docs/SMART_SOURCING.md."
   },
   {
     "id": "visualization",
     "nodes": [],
     "group": "Product",
-    "title": "Data visualization",
-    "body": "Saved reports expose candidate comparisons and stage events. This guide reads aggregate counts only. Availability of a separate analytics dashboard is unknown for this deployment."
+    "title": "Report and history analytics",
+    "body": "**Visual analytics in a report**\nSwitch between per-serving protein, energy and sugar bars. The protein margin subtracts the minimum from the estimate. Energy and sugar margins subtract the estimate from the maximum. Missing values stay unavailable. Select a recipe to explore ingredient shares in a doughnut and text list. Shares use input mass, not nutrient content.\n\nFilter evidence by category. Notes can share a source. Selected claims do not establish sensory effectiveness. Stage bars show stored event durations in milliseconds, excluding browser and network time. The screening audit summarizes recorded candidates.\n\n**History → Analytics**\nOn the trusted Flutter client, filter by algae, outcome or inclusive UTC dates, then refresh or reset. Bars summarize outcomes, species and activity by day, week or month. The local SQLite summary counts each experiment ID once across retries. Unknown species remain visible. Missing timestamps are disclosed and excluded from activity. Return to Experiments to reopen a report.\n\nThis guide checks whether GET /analytics/summary is registered without reading your history. See docs/DATA_VISUALIZATION.md."
   },
   {
     "id": "architecture",
@@ -204,7 +204,7 @@
   {
     "id": "analytics",
     "title": "System status",
-    "body": "Run totals come from saved records. Job states describe the latest attempt. Counts can include tests and retries. Unique users are unavailable because the application has no account registry.",
+    "body": "This API instance reports its configuration and recent checks. Saved runs can include tests. Job counts use the latest state per job. Unique users cannot be measured without an account registry.\n\nLocal discovery checks model inventory, MCP tool metadata and n8n runtime health when configured. They never execute a screening. An operator verification date describes a past test. Current workflow execution remains unknown until an actual run.",
     "group": "Live system status",
     "nodes": []
   },

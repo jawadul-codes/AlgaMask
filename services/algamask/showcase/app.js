@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const button=(label,action,cls='')=>'<button class="'+cls+'" data-action="'+action+'">'+esc(label)+'</button>';
-let accessDirty=false, refreshing=false, lastGood=0, interval=30000;
+let generation=0, accessDirty=false, refreshing=false, lastGood=0, interval=30000;
 let model, token='', timer, expiry, poll, busy=false, dirty=false;
 const app=$('#app'), actions=$('#actions'), admin=document.body.dataset.mode==='admin';
 function notify(text){
@@ -20,6 +20,8 @@ async function request(path,payload){
   return data;
 }
 function closePage(){
+  generation++;
+  app.hidden=actions.hidden=false;
   clearTimeout(poll); clearTimeout(expiry); model=null; actions.replaceChildren();
   $('#progress').value=0;
   app.innerHTML='<div class="loading"><h2>Not Available</h2>Publication closed or connection lost. <a href="/docs">Retry</a></div>';
@@ -78,19 +80,33 @@ function features(l){
     ['Tasting notes','Implemented · browser storage'],
     ['RAG and scientific evidence retrieval',l.retrieval],
     ['Citation checks and six-role orchestration','Implemented'],
-    ['Local LLM',l.provider==='ollama'?'Configured · readiness unknown':'Available when configured'],
-    ['MCP and n8n',l.gateway?'Gateway configured · reachability unknown':'Available when configured'],
+    ['Local LLM',l.integrations.ollama.status],
+    ['MCP',l.integrations.mcp.status],['n8n',l.integrations.n8n.status],
     ['Smart Sourcing','Concept preview'],
-    ['Analytics dashboard','Unknown'],
+    ['Analytics dashboard',l.analytics],
     ['Sensory panel validation','Planned']
-  ].map(([name,value])=>line(name,value,/unknown|preview|planned|unavailable/i.test(value))).join('');
+  ].map(([name,value])=>line(name,value,/unknown|preview|planned|unavailable|not configured|disabled|development/i.test(value))).join('');
 }
 function analytics(l){
   const stats=l.stats;
+  const date=value=>value?new Date(value).toLocaleString():'Unknown';
+  const {ollama,mcp,n8n}=l.integrations;
+  function observation(name,item){
+    const stale=item.checked&&Date.now()-Date.parse(item.checked)>90000;
+    const last=item.lastSuccess&&item.lastSuccess!==item.checked?' · Last success '+date(item.lastSuccess):'';
+    const stamp=item.checked?' · '+date(item.checked):'';
+    return line(name,(stale?'Stale · ':'')+item.status+stamp+last,
+      stale||/unknown|unavailable|unverified|not configured|incomplete|changed/i.test(item.status));
+  }
+  const reachable=mcp.status.includes('five tools')&&n8n.status==='Runtime reachable';
   return line('API '+l.api+' · last check','Responded · '+l.mode)+line('Retrieval policy',l.retrievalPolicy)+
-    line('Generation readiness',l.mode==='mock'?'Disabled':l.provider==='extractive'?'Extractive':'Unknown')+
-    line('Ollama inference',l.verifiedPreviously?'Previously verified · current state unknown':'Unknown')+
-    line('Screening gateway',l.gateway?'Configured':'Direct backend')+line('MCP / n8n reachability','Unknown',true)+line('Retrieval',l.retrieval)+line('Explanation provider',l.provider)+
+    line('Retrieval',l.retrieval)+line('Explanation provider',l.mode==='mock'?'Disabled in mock mode':l.provider)+
+    observation('Ollama',ollama)+line('Prior inference',l.verifiedPreviously?'Verified in this process':'Unknown',!l.verifiedPreviously)+
+    observation('MCP',mcp)+observation('n8n',n8n)+
+    line('Workflow execution',l.workflowVerified?'Unknown · Last verified '+date(l.workflowVerified):'Unknown',true)+
+    line('Screening gateway',l.gateway?'Configured · Execution unknown':'Direct backend',l.gateway)+
+    (l.gateway?line('MCP and n8n',reachable?'Both reachable':'Reachability unconfirmed',!reachable):'')+
+    line('Prior integrated verification',date(l.gatewayVerified),!l.gatewayVerified)+line('Analytics dashboard',l.analytics)+
     line('Screening policy',l.policy)+line('Configured dataset',l.dataset||'Unavailable')+line('Configured index',l.index||'Unavailable')+
     (stats?line('Saved runs',stats.runs)+Object.entries(stats.jobs).map(([s,n])=>line('Jobs · '+s,n)).join('')+
     line('Last job event',stats.latest?new Date(stats.latest).toLocaleString():'No jobs'):'<p>Run storage unavailable or uninitialized.</p>')+
@@ -115,6 +131,7 @@ const plugins={
     trace.map(([name,ms])=>'<div class="bar"><span>'+name+'</span><meter min="0" max="160" value="'+ms+'" aria-label="'+name+' milliseconds"></meter><span>'+ms+' ms</span></div>').join('')+
     '<p class="muted">benchmarks/orchestration/integrity_after.json · cold trace, CPU. Stage times exclude setup.</p>',
   team:()=>team(model.page),contributors:()=>'<a href="#team">View the team ↑</a>',
+  visualization:()=>'<a href="https://github.com/jawadul-codes/AlgaMask/blob/main/docs/DATA_VISUALIZATION.md#run-and-demonstrate" rel="noopener noreferrer">Open the Flutter analytics walkthrough ↗</a>',
   overview:()=>'<a href="#demo">See the demo steps</a>',
   traction:()=>'<a href="#analytics">Inspect live activity ↓</a>',
   features:()=>features(model.live),analytics:()=>analytics(model.live),api:()=>endpoints(model.live),
@@ -151,7 +168,14 @@ function render(){
 function drawer(open){
   $('aside')?.classList.toggle('open',open);
   $('#menu').setAttribute('aria-expanded',String(open));
+  $('aside').onfocusout=e=>{
+    if(e.relatedTarget&&!$('aside').contains(e.relatedTarget)&&e.relatedTarget.id!=='menu'){
+      $('aside').classList.remove('open');
+      $('#menu').setAttribute('aria-expanded','false');
+    }
+  };
   if(open)$('input[type=search]').focus();
+  else if(matchMedia('(max-width:760px)').matches)$('#menu').focus();
 }
 function filter(reset){
   const input=$('input[type=search]');
@@ -185,7 +209,7 @@ function filter(reset){
   $('#empty').hidden=!!count;
 }
 function highlight(){
-  if(!$('.top'))return;
+  if(!$('.top')||app.hidden)return;
   $('.top').hidden=scrollY<480;
   $('#progress').value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const current=all('main section').filter(x=>!x.hidden&&x.getBoundingClientRect().top<=140).at(-1);
@@ -209,24 +233,31 @@ function sync(){
 }
 async function refresh(){
   if(refreshing||document.hidden)return;
+  const cycle=generation, started=Date.now();
   refreshing=true;
   clearTimeout(poll);
   try{
     const data=await request('data?version='+(model?.version||0));
-    if(!model&&!data.page)return;
+    if(cycle!==generation||document.hidden)return;
+    if(!data.visible||(!model&&!data.page))return closePage();
     model={...model,...data};
     lastGood=Date.now();
     clearTimeout(expiry);
     if(data.expires){
-      const delay=Date.parse(data.expires)-Date.parse(data.now);
+      const delay=Date.parse(data.expires)-Date.parse(data.now)-(Date.now()-started);
+      if(!(delay>0))return closePage();
       if(delay<2147483647)expiry=setTimeout(closePage,Math.max(0,delay));
     }
+    app.hidden=actions.hidden=false;
     if(data.page)render();else sync();
   }catch{
+    if(cycle!==generation||document.hidden)return;
     if(model&&Date.now()-lastGood<120000){
       try{
         const access=await request('access');
-        if(model&&access.version===model.version&&!access.expires){
+        if(cycle!==generation||document.hidden)return;
+        if(model&&access.visible&&access.version===model.version&&!access.expires){
+          app.hidden=actions.hidden=false;
           sync();
           $('#sync').textContent+=' · Stale data. Refresh to retry.';
           return;
@@ -236,7 +267,10 @@ async function refresh(){
     closePage();
   }finally{
     refreshing=false;
-    if(model&&!document.hidden)poll=setTimeout(refresh,interval);
+    if(!document.hidden){
+      if(cycle!==generation&&app.hidden)refresh();
+      else if(model)poll=setTimeout(refresh,interval);
+    }
   }
 }
 function markdown(){
@@ -244,6 +278,7 @@ function markdown(){
   const parts=['# '+p.headline,p.intro,$('#sync').textContent];
   for(const s of p.sections){
     parts.push('## '+s.title,s.body,s.nodes.join(' → '));
+    if(s.id==='visualization')parts.push(document.querySelector('#visualization .plugin a').href);
     if(s.id==='scale')parts.push([results[0],results[0].map(()=>'---'),...results.slice(1)].map(row=>'| '+row.join(' | ')+' |').join('\n'),'Cold stage times · benchmarks/orchestration/integrity_after.json');
     if(s.id==='team')parts.push(p.team,...p.people.map(m=>'- '+m.name+' · '+m.role+' · '+m.email+' · '+(m.contribution||'')));
     else if(s.id==='api')parts.push(...model.live.routes.map(r=>'- '+r.method+' '+r.path+' — '+r.summary+' ('+[r.body,...r.inputs].filter(Boolean).join(', ')+') → '+r.result));
@@ -255,7 +290,7 @@ function markdown(){
 }
 function login(){
   token='';model=null;dirty=false;accessDirty=false;app.oninput=null;actions.replaceChildren();$('#menu').hidden=true;
-  app.innerHTML='<form class="panel login"><small>AlgaMask / Publishing</small><h2>Editor sign in</h2><label>Admin or super admin key<input id="key" type="password" required autocomplete="off"></label><button class="primary">Open editor</button></form>';
+  app.innerHTML='<main><form class="panel login"><small>AlgaMask / Publishing</small><h1>Editor sign in</h1><label>Admin or super admin key<input id="key" type="password" required autocomplete="off"></label><button class="primary">Open editor</button></form></main>';
   $('form').onsubmit=async e=>{
     e.preventDefault(); token=$('#key').value.trim();
     try{model=await request('admin/state');editor()}catch(err){token='';notify(err.message)}
@@ -266,14 +301,19 @@ const utc=value=>new Date(value+':00+06:00').toISOString();
 function editor(){
   const p=model.page,a=model.access;
   actions.innerHTML=button('Preview','preview')+button('Save draft','draft')+button('Publish','publish','primary')+button('Sign out','logout');
-  app.innerHTML='<main class="edit"><small>'+esc(model.role)+' / Publication studio</small><h2>Field guide editor</h2><p id="status"></p>'+
-    '<div class="panel"><h3>Public access</h3><label>Visibility<select id="mode"><option value="off">Off · close now</option><option value="on">On · always available</option><option value="scheduled">Scheduled</option></select></label>'+
+  app.innerHTML='<main class="edit"><small>'+esc(model.role)+' / Publication studio</small><h1>Field guide editor</h1><p id="status"></p>'+
+    '<div class="panel"><h2>Public access</h2><label>Visibility<select id="mode"><option value="off">Off · close now</option><option value="on">On · always available</option><option value="scheduled">Scheduled</option></select></label>'+
     '<div id="window"><p>Dhaka time (UTC+6). The end minute is included.</p><label>Start<input type="datetime-local" id="start" value="'+local(a.start)+'"></label><label>End<input type="datetime-local" id="end" value="'+local(new Date(Date.parse(a.end)-60000).toISOString())+'"></label>'+
     '<label>Or set duration in hours<input type="number" min="1" max="87600" id="duration" placeholder="From start time"></label></div>'+button('Apply access only','access','primary')+'</div>'+
-    '<div class="panel"><h3>Edition history</h3><div id="history"></div>'+button('Refresh default sections','defaults')+button('Discard unsaved edits','discard')+
+    '<div class="panel"><h2>Edition history</h2><div id="history"></div>'+button('Refresh default sections','defaults')+button('Discard unsaved edits','discard')+
     '<p>Refresh updates untouched original sections in the saved draft and adds missing topics. Review before publishing.</p></div>'+
     '<p>Use **bold** on a separate line for a subheading. For expandable steps, put a blank line between the introduction and each step description. Click text to edit it in place. Drag a section handle or use the arrows to reorder. Publishing replaces the public edition and keeps the current access settings.</p>'+
-    '<div class="hero"><h1 contenteditable="plaintext-only" id="headline">'+esc(p.headline)+'</h1><p contenteditable="plaintext-only" id="intro">'+esc(p.intro)+'</p></div><div id="blocks"></div>'+button('Add section','add')+'</main>';
+    '<div class="hero"><h2><span contenteditable="plaintext-only" id="headline">'+esc(p.headline)+'</span></h2><p contenteditable="plaintext-only" id="intro">'+esc(p.intro)+'</p></div><div id="blocks"></div>'+button('Add section','add')+'</main>';
+  for(const id of ['headline','intro']){
+    const field=$('#'+id);
+    field.setAttribute('role','textbox');
+    field.setAttribute('aria-label',id==='headline'?'Guide headline':'Introduction');
+  }
   $('#mode').value=a.mode;
   $('#mode').onchange=()=>$('#window').hidden=$('#mode').value!=='scheduled';
   $('#mode').onchange();
@@ -322,10 +362,15 @@ function person(p){
 let dragged;
 function block(s){
   const el=document.createElement('section');el.className='panel';el.dataset.id=s.id;
-  el.innerHTML='<div class="row"><button draggable="true" aria-label="Drag section">⠿ Move</button>'+button('↑','up')+button('↓','down')+(s.id.startsWith('extra-')?button('Remove','remove'):'')+'</div>'+
-    field('Navigation group','group',s.group)+'<h2 contenteditable="plaintext-only">'+esc(s.title)+'</h2><div class="copy" contenteditable="plaintext-only">'+esc(s.body)+'</div>'+
+  el.innerHTML='<div class="row"><button draggable="true" aria-label="Move section by dragging">⠿ Move</button>'+button('↑','up')+button('↓','down')+(s.id.startsWith('extra-')?button('Remove','remove'):'')+'</div>'+
+    field('Navigation group','group',s.group)+'<h2><span contenteditable="plaintext-only">'+esc(s.title)+'</span></h2><div class="copy" contenteditable="plaintext-only">'+esc(s.body)+'</div>'+
     (s.nodes.length?field('Steps separated by |','nodes',s.nodes.join(' | '))+'<div class="chart">'+diagram(s.nodes)+'</div>':'')+
     (s.id==='team'?field('Team name (optional)','team',model.page.team)+'<p>Only publish portraits and emails with permission.</p><div class="cards"></div>'+button('Add member','member'):'');
+  for(const field of el.querySelectorAll('[contenteditable]')){
+    field.setAttribute('role','textbox');
+    field.setAttribute('aria-label',field.matches('h2 span')?'Section title':'Section body');
+  }
+  for(const direction of ['up','down'])el.querySelector('[data-action='+direction+']').setAttribute('aria-label','Move section '+direction);
   $('#blocks').append(el);
   if(s.id==='team')model.page.people.forEach(person);
   if(s.nodes.length)el.querySelector('.nodes').oninput=e=>el.querySelector('.chart').innerHTML=diagram(e.target.value.split('|').map(n=>n.trim()).slice(0,12));
@@ -375,11 +420,13 @@ document.addEventListener('click',async e=>{
       actions.innerHTML=button('Back to editor','back','primary');
       $('#menu').hidden=false;
       window.scrollTo(0,0);
+      actions.querySelector('button').focus();
       actions.querySelector('button').onclick=()=>{
         model=original;
         app.replaceChildren(saved);
         $('#menu').hidden=true;
         actions.innerHTML=controls;
+        actions.querySelector('[data-action=preview]').focus({preventScroll:true});
         window.scrollTo(0,scroll);
       };
     }
@@ -415,8 +462,9 @@ document.addEventListener('click',async e=>{
     if(a==='demo'){filter('');location.hash='demo';$('#demo').scrollIntoView()}
     if(!admin&&a==='share'){try{await navigator.clipboard.writeText(location.href);notify('Link copied')}catch{prompt('Copy link',location.href)}}
     if(!admin&&(a==='markdown'||a==='pdf')){
+      const cycle=generation;
       const check=await request('access');
-      if(!model)return;
+      if(!model||cycle!==generation||document.hidden||!check.visible)return;
       if(check.version!==model.version){location.reload();return}
       if(a==='markdown')markdown();
       else{filter('');const closed=all('details:not([open])');closed.forEach(d=>d.open=true);window.print();closed.forEach(d=>d.open=false)}
@@ -427,11 +475,18 @@ if(admin){
   login();window.onbeforeunload=e=>{if(dirty||accessDirty){e.preventDefault();e.returnValue=true}};
 }else{
   refresh();window.onscroll=highlight;
-  document.onvisibilitychange=()=>{if(document.hidden)clearTimeout(poll);else if(model)refresh()};
+  matchMedia('(max-width:760px)').onchange=()=>{if($('aside'))drawer(false)};
+  document.onvisibilitychange=()=>{
+    if(!document.hidden)return refresh();
+    // Invalidate any response started before suspension. Recheck before showing cached content.
+    generation++;
+    clearTimeout(poll);
+    app.hidden=actions.hidden=true;
+  };
   window.onhashchange=()=>{if(model){if($('input[type=search]').value)filter('');document.getElementById(location.hash.slice(1))?.scrollIntoView()}};
   window.onpageshow=e=>{if(e.persisted)location.reload()};
   window.onkeydown=e=>{
-    if(!model)return;
+    if(!model||app.hidden)return;
     if(e.key==='/'&&e.target.tagName!=='INPUT'){e.preventDefault();drawer(true)}
     if(e.key==='Escape'){drawer(false);filter('')}
     if(e.key==='Enter'&&e.target.type==='search')$('nav a:not([hidden])')?.click();

@@ -45,7 +45,7 @@ python -c "import os,sqlite3,uuid,pathlib; p=pathlib.Path(os.environ['ALGAMASK_R
 ```
 
 2. Deploy the API and packaged showcase directory together. The only new table is editions. Creation is repeatable. Reading the guide does not change existing publication rows. The first publish archives the prior public JSON in the same transaction. History is local to this database and has no automatic deletion policy. Protect backups like private drafts.
-3. Save edits first. Choose **Refresh default sections** to update the private draft. The legacy.json digests identify untouched sections from 9b456e6. Edited sections, existing order, profiles and custom sections survive. Missing topics append at the end. Repeating refresh keeps the same content but advances the editor revision. Check for duplicate navigation groups, move additions into place, review team identity and preview before publishing. The original team label stays on existing installations. The 60-section limit still applies.
+3. Save edits first. Choose **Refresh default sections** to update the private draft. The legacy.json digests identify untouched original sections from 9b456e6 and revised sourcing, visualization and status defaults from 2e6ed26. Edited sections, existing order, profiles and custom sections survive. Missing topics append at the end. Repeating refresh keeps the same content but advances the editor revision. Check for duplicate navigation groups, move additions into place, review team identity and preview before publishing. The original team label stays on existing installations. The 60-section limit still applies.
 4. **Restore edition** republishes that archived page as a new version and leaves the saved draft and access controls alone. Verify contact approvals before restoring. Only published editions have history. For an earlier draft, stop the service, preserve the current files, verify the backup in a separate directory with SQLite integrity_check and start an isolated copy against the restored pair. Check both editor and public views before switching the service path. Never point an older build at the new format without checking compatibility.
 
 ## Operational checks
@@ -56,11 +56,29 @@ python -c "import os,sqlite3,uuid,pathlib; p=pathlib.Path(os.environ['ALGAMASK_R
 - In staging, use a durable API volume and the project Vercel build with an HTTPS API_BASE_URL. Check /docs?view=guide#architecture after navigation and reload, the JSON edition at /docs/data, private access at /docs/admin, Swagger at /api/docs and the schema at /openapi.json. A locked publication should return 403. Test window changes only against temporary data.
 - Keep the stable section IDs sourcing and visualization for the respective product teams. Change reviewed descriptions and feature labels together. For future metrics expose approved aggregate fields from live() only. Never forward experiment bodies, model addresses or webhook secrets.
 
+## Read-only system status
+
+The browser receives observations with the existing /docs/data response. The server checks publication visibility before reading metrics and rechecks after discovery. The editor can also review metrics while the public edition is closed. Three worker threads per process share in-flight requests and a 45-second cache. A snapshot waits at most 1.5 seconds for discovery. Slower checks remain pending in the background. The client flags observations over 90 seconds old. A timestamp records a check, not a successful experiment.
+
+| Integration | How to enable | Meaning |
+|---|---|---|
+| Ollama | Use the application's existing local Ollama provider configuration | Existing inventory and residency checks use the configured loopback service. Previous inference refers to this API process. No model loading, pulls or generation. |
+| MCP | Integrated gateway or `ALGAMASK_DOCS_CHECK_MCP=1` | Stateless local initialization and tool listing only. Discovery requires the five expected names. |
+| n8n | Integrated gateway or `ALGAMASK_DOCS_CHECK_N8N=1` | Local readiness endpoint only. Neither a webhook nor workflow credentials are used. |
+| Gateway | Existing browser-facing gateway deployment | Route registration means configured. Reachable dependencies cannot establish execution success. |
+| Analytics | Existing GET /analytics/summary registration | The guide reads OpenAPI metadata only. Use [History → Analytics](DATA_VISUALIZATION.md#run-and-demonstrate) in the trusted Flutter client. Never publish private history for a demo. |
+
+The two optional switches accept only the literal value 1. Destinations are fixed to the local stack in deploy/stack.sh. Do not enable them on a host where those ports belong to other applications. A service address or an error body is never included in the public status. After an independently verified workflow or integrated run the lead may supply `ALGAMASK_DOCS_N8N_VERIFIED_AT` or `ALGAMASK_DOCS_GATEWAY_VERIFIED_AT` as an ISO 8601 timestamp with offset. These are historical operator attestations. Leave them unset without evidence. Unknown does not mean a failed screening.
+
+## Team approval checklist
+
+Collect the team display name and each member’s approved public name, role, contribution, public contact email, display order and permission to publish. Ask for an approved portrait or explicit use of initials. Confirm the center crop and order in Preview, save the draft and obtain approval before publishing. Do not derive profiles from Git metadata. The original draft remains separate when restoring an earlier public edition.
+
 ## Regression checks
 
 Run the isolated HTTP regression tests with `python -m unittest discover -s tests -p test_showcase.py`.
 
-For the optional headless reader/editor check use Node 22+, Chrome and Playwright Core outside the project. Run in the activated environment. The test starts its own HTTP fixture.
+For the optional headless reader/editor check use Node 22+, Chrome and Playwright Core outside the project. Run in the activated environment. The test starts its own HTTP fixture. To use another installed Chromium browser, set ALGAMASK_TEST_CHROMIUM to its executable path. Chrome remains the default. Enable the browser flag below to run the browser suite. Missing prerequisites then fail the test.
 
 ```powershell
 $qa = Join-Path $env:TEMP ("guide-qa-" + [guid]::NewGuid())

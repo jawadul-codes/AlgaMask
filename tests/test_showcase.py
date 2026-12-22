@@ -1,4 +1,5 @@
 """Exercise the real HTTP boundary without loading a model or touching user runs."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 import json
 import os
@@ -10,7 +11,7 @@ from tempfile import TemporaryDirectory
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -18,6 +19,8 @@ from fastapi import FastAPI
 import uvicorn
 
 from algamask.api import app as source
+from algamask import showcase_health as health
+from algamask.runtime import Settings
 from algamask.run_store import RunStore
 from algamask.showcase_api import Access, LEGACY, live, router
 
@@ -239,3 +242,86 @@ class ShowcaseTests(unittest.TestCase):
         env = dict(os.environ, GUIDE_URL=self.url, GUIDE_KEY=self.key)
         subprocess.run(["node", str(Path(__file__).with_name("showcase_browser.cjs"))],
                        env=env, check=True, timeout=100)
+
+    def test_reviewed_defaults_only_replace_untouched_draft(self):
+        page = self.call()['page']
+        sourcing = next(item for item in page['sections'] if item['id'] == 'sourcing')
+        sourcing['body'] = ('Concept preview. Select a formulation to compare ingredient quantities with '
+                            'simulated supermarket prices, stock and distances. Nearby-market recommendations '
+                            'and regional inventory APIs would require data partners. There is no live inventory, '
+                            'GPS or checkout. See docs/SMART_SOURCING.md.')
+        edited = next(item for item in page['sections'] if item['id'] == 'visualization')
+        edited['body'] = 'Private editor text'
+        self.call(body=dict(revision=0, action='draft', page=page))
+        result = self.call(body=dict(revision=1, action='refresh'))
+        self.assertIn(edited, result['page']['sections'])
+        self.assertNotIn(sourcing, result['page']['sections'])
+        self.assertEqual(result['version'], 1)
+        self.assertNotIn('Private editor text', json.dumps(self.call('/data', admin=False)))
+
+    def test_health_protocol_allowlist_and_cache(self):
+        calls = []
+
+        def respond(port, path, message=None):
+            if port == 5678:
+                self.assertEqual((path, message), ("/healthz/readiness", None))
+                return {"status": "ok"}
+            self.assertEqual((port, path), (8765, "/mcp"))
+            calls.append(message["method"])
+            if message["method"] == "notifications/initialized":
+                return None
+            result = ({"protocolVersion": "2025-06-18", "capabilities": {"tools": {}}}
+                      if message["method"] == "initialize"
+                      else {"tools": [{"name": name} for name in health.TOOLS]})
+            return {"jsonrpc": "2.0", "id": message["id"], "result": result}
+
+        runtime = Mock(settings=Settings(mode="development", generation_provider="ollama"),
+                       verified_model_digest=None)
+        runtime.generation_provider.return_value.readiness.return_value = {
+            "status": "ready", "model_loaded": True, "private": "omit-this"}
+        with patch.object(health, "_CACHE", {}), patch.object(health, "_LAST_OK", {}), \
+                patch.object(health, "_request", side_effect=respond) as requests:
+            with ThreadPoolExecutor(max_workers=5) as pool:
+                observations = list(pool.map(lambda _: health.integrations(runtime, True), range(5)))
+            result = observations[0]
+            self.assertEqual(requests.call_count, 4)
+            self.assertEqual(calls, ["initialize", "notifications/initialized", "tools/list"])
+            self.assertEqual(result["ollama"]["status"], "Model loaded")
+            self.assertIn("five tools", result["mcp"]["status"])
+            self.assertEqual(result["n8n"]["status"], "Runtime reachable")
+            self.assertNotIn("omit-this", json.dumps(result))
+            runtime.generation_provider.return_value.generate.assert_not_called()
+            runtime.get_search.assert_not_called()
+            with patch.object(health, "TTL", 0):
+                requests.side_effect = OSError("private endpoint")
+                failed = health.integrations(runtime, True)
+                self.assertEqual(failed["mcp"]["status"], "Runtime unavailable")
+                self.assertEqual(failed["mcp"]["lastSuccess"], result["mcp"]["checked"])
+                self.assertNotIn("private", json.dumps(failed))
+
+    def test_health_fails_closed_and_does_not_trigger_probes(self):
+        with patch.dict(os.environ, ALGAMASK_DOCS_CHECK_MCP="0", ALGAMASK_DOCS_CHECK_N8N="0"), \
+                patch.object(health, "_request") as probe:
+            self.assertEqual(health.integrations(None, False)["mcp"]["status"], "Not configured")
+            self.call(body=dict(revision=0, action="access", access={"mode": "off"}))
+            with patch("algamask.showcase_api.integrations") as checks:
+                self.call("/data", admin=False, expected=403)
+                checks.assert_not_called()
+            probe.assert_not_called()
+
+    def test_model_states_and_approved_metadata(self):
+        runtime = Mock()
+        for status, label in [("model_missing", "Expected model unavailable"),
+                              ("unavailable", "Runtime unavailable"), ("loading", "Model loading"),
+                              ("ready", "Model available · not loaded"), ("degraded", "Unknown")]:
+            runtime.generation_provider.return_value.readiness.return_value = {"status": status}
+            self.assertEqual(health.ollama(runtime), label)
+        self.assertEqual(live(self.app)["analytics"], "Summary route unavailable")
+        with patch.dict(os.environ, ALGAMASK_DOCS_N8N_VERIFIED_AT="2025-01-01T00:00Z",
+                        ALGAMASK_DOCS_GATEWAY_VERIFIED_AT="sensitive text"):
+            with patch.object(source.state, "run_store", self.store):
+                info = live(source)
+            self.assertEqual(info["analytics"], "Summary route registered")
+            self.assertFalse(self.store.path.exists())
+            self.assertTrue(info["workflowVerified"])
+            self.assertIsNone(info["gatewayVerified"])
