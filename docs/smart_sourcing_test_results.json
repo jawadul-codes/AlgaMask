@@ -1,38 +1,106 @@
 {
-  "recorded_at": "2026-12-22T14:50:00+06:00",
+  "recorded_at": "2026-12-22T21:09:13+06:00",
   "timezone": "Asia/Dhaka",
   "flutter": "3.47.5",
   "dart": "3.13.4",
   "baseline_commit": "9b456e6053d1d7c5342ad18ce85ebfb9cc5b89a7",
+  "code_commit": "0486e517f9c3ad1cc55cddc04c47aaee08062629",
+  "head": "24c21157ea4e3e698a1885d7416298bc4946a19d",
   "review_fixes": {
     "unknown_price_recommendation": {
       "input": "IF-OAT-DRY 20 g, IF-DATE-DRIED 10 g, IF-ORANGE-PEEL 1 g; Shwapno oats price null",
+      "expected": "Fully priced partial basket preferred to unknown-price subtotal",
       "before": "Shwapno recommended with known subtotal BDT 280 and 1 unknown price",
       "after": "Meena Bazar recommended with fully priced known subtotal BDT 610",
       "result": "pass"
     },
     "decimal_price": {
       "input": "BDT 320.75",
+      "expected": "32075 poisha",
       "before": "32100 poisha",
       "after": "32075 poisha",
       "result": "pass"
     },
+    "decimal_basket_total": {
+      "input": "One 500 g oats pack at BDT 320.75; also 600 g requiring two packs",
+      "expected": "Purchase 32075 poisha; two packs 64150 poisha",
+      "before": "Would have used 32100 poisha",
+      "after": "32075 purchase, 1283 usage, 64150 for two packs, formatted ৳320.75 / BDT 320.75",
+      "result": "pass"
+    },
     "orange_peel_mapping": {
+      "input": "IF-ORANGE-PEEL",
+      "expected": "Raw orange peel / raw_orange_peel / raw",
       "before": "Dried orange peel / dried_orange_peel / dried",
       "after": "Raw orange peel / raw_orange_peel / raw",
       "result": "pass"
+    },
+    "ingredient_compatibility": {
+      "input": "Dried peel or citrus oil products declared for IF-ORANGE-PEEL",
+      "expected": "Rejected; original recipe unchanged",
+      "before": "Could match on identifier alone",
+      "after": "Declared form and family must match the raw-peel mapping",
+      "result": "pass"
     }
+  },
+  "ranking_determinism": {
+    "input": "Partial quotes A oats 900, B dates 100, C oats 100",
+    "expected": "Same winner in every permutation; A never outranks cheaper equivalent C",
+    "policy": "coverage, unknown-price count, canonical available ingredient set, comparable subtotal, name, ID",
+    "permutations_before": {
+      "ABC": "A",
+      "ACB": "C",
+      "BAC": "A",
+      "BCA": "B",
+      "CAB": "C",
+      "CBA": "B"
+    },
+    "permutations_after": {
+      "ABC": "B",
+      "ACB": "B",
+      "BAC": "B",
+      "BCA": "B",
+      "CAB": "B",
+      "CBA": "B"
+    },
+    "a_versus_c_after": "C",
+    "result": "pass"
+  },
+  "portable_fixtures": {
+    "replaced": "apps/flutter/test/tmp_actual_runs_test.dart",
+    "fixtures_dir": "apps/flutter/test/fixtures/smart_sourcing/",
+    "default_test": "apps/flutter/test/sourcing_recipe_compatibility_test.dart",
+    "optional_integration": "apps/flutter/test/sourcing_saved_runs_integration_test.dart",
+    "optional_env": "ALGAMASK_SOURCING_SAVED_RUNS=1"
   },
   "suites": [
     {"name": "before_fix_full_flutter", "total": 87, "passed": 87, "failed": 0, "skipped": 0},
     {"name": "sourcing_logic", "total": 20, "passed": 20, "failed": 0, "skipped": 0},
-    {"name": "sourcing_regression", "total": 25, "passed": 25, "failed": 0, "skipped": 0},
-    {"name": "smart_sourcing_widget", "total": 20, "passed": 20, "failed": 0, "skipped": 0},
-    {"name": "full_flutter", "total": 115, "passed": 115, "failed": 0, "skipped": 0},
-    {"name": "actual_recipe_compatibility", "total": 9, "passed": 9, "failed": 0, "skipped": 0}
+    {"name": "sourcing_regression", "total": 28, "passed": 28, "failed": 0, "skipped": 0},
+    {"name": "smart_sourcing_widget", "total": 21, "passed": 21, "failed": 0, "skipped": 0},
+    {"name": "sourcing_ranking", "total": 11, "passed": 11, "failed": 0, "skipped": 0},
+    {"name": "sourcing_recipe_compatibility", "total": 7, "passed": 7, "failed": 0, "skipped": 0},
+    {"name": "sourcing_web_decimal_vm", "total": 4, "passed": 4, "failed": 0, "skipped": 0},
+    {"name": "decimal_compiled_flutter_web", "total": 9, "passed": 9, "failed": 0, "skipped": 0, "note": "flutter test --platform chrome hung: CanvasKit 404 from the Flutter test server; killed after 45s on this pass"},
+    {"name": "full_flutter", "total": 158, "passed": 157, "failed": 0, "skipped": 1, "skip_reason": "optional saved-run integration unless ALGAMASK_SOURCING_SAVED_RUNS=1"},
+    {"name": "optional_saved_runs_integration", "total": 1, "passed": 1, "failed": 0, "skipped": 0, "note": "enabled locally with ALGAMASK_SOURCING_SAVED_RUNS=1"}
   ],
   "citrus_revalidation_run": "97a79367-9ce6-46f7-9d73-adca7d8bbaf0",
   "analyze": "One unrelated informational lint in test/preflight_test.dart from commit 23e9dda; no Smart Sourcing findings",
-  "release_web_bytes": 74621410,
-  "catalogue_asset_bytes": 13157
+  "release_web_bytes": 74753426,
+  "catalogue_asset_bytes": 13157,
+  "chrome_runner": "did_not_pass",
+  "committed": false,
+  "browser_verification": {
+    "run_id": "97a79367-9ce6-46f7-9d73-adca7d8bbaf0",
+    "find_ingredients": true,
+    "disclosures": ["simulated prices and stock", "no live inventory", "no GPS location collected", "suggested markets do not guarantee stock"],
+    "missing_peel": true,
+    "alternative_markets": 3,
+    "shopping_list": true,
+    "supermarket_switch": true,
+    "in_app_back": true,
+    "browser_back": true,
+    "widths_px": [320, 360, 390, 768, 1024, 1366, 1920]
+  }
 }

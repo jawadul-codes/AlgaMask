@@ -38,12 +38,12 @@ flowchart TD
 | Layer | Files | Responsibility |
 | --- | --- | --- |
 | Presentation | `smart_sourcing_screen.dart`, `widgets/` | Responsive comparison, shopping list, disclosures |
-| Extraction | `ingredient_extractor.dart` | Read structured recipe ingredients and display names |
+| Extraction | `ingredient_extractor.dart` | Read structured recipe ingredients and display names; reject duplicate IDs |
 | Mapping | `ingredient_mapper.dart` | Exact `IF-*` to canonical sourcing ingredient |
 | Catalogue | `sample_sourcing_repository.dart`, `assets/sourcing/catalogue.json` | Local simulated supermarkets, products and markets |
 | Abstraction | `sourcing_repository.dart` | Replaceable data source for a future authorized API |
 | Calculation | `sourcing_calculator.dart` | One-time BDT-to-poisha conversion, package counts, unit prices |
-| Recommendation | `supermarket_recommender.dart` | Complete-basket first ranking that does not reward unknown prices |
+| Recommendation | `supermarket_recommender.dart` | Complete-basket first ranking that does not reward unknown prices; partial baskets use a transitive total order (coverage, price completeness, canonical available set, comparable subtotal, name, ID) |
 | Markets | `market_suggestions.dart` | Distinct markets sorted by illustrative distance |
 
 `report_view.dart` only adds the **Find ingredients** action and navigation.
@@ -87,3 +87,5 @@ and do not currently exist as live services:
 - Scientific datasets, nutrition calculations and screening remain unchanged.
 - Simulated retail records stay in `assets/sourcing/`.
 - Opening Smart Sourcing adds no backend, RAG, LLM, map or supermarket calls.
+- Duplicate recipe ingredient identifiers return no recommendation and leave the original recipe unchanged.
+- Products that name an unknown supermarket are rejected when the catalogue is parsed.

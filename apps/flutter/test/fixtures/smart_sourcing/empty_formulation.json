@@ -1,0 +1,23 @@
+{
+  "run_id": "fixture-empty-formulation",
+  "status": "report_ready",
+  "request": {
+    "algae": "spirulina",
+    "flavour": "cocoa-spice",
+    "serving_g": 44,
+    "protein_source": "auto",
+    "exclusions": []
+  },
+  "interpretation": {
+    "ingredient_names": {},
+    "display_names": {
+      "EMPTY-1": "Recipe option 1"
+    }
+  },
+  "formulations": [
+    {
+      "id": "EMPTY-1",
+      "ingredients": []
+    }
+  ]
+}

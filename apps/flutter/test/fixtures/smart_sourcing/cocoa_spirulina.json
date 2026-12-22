@@ -1,0 +1,36 @@
+{
+  "run_id": "fixture-cocoa-spirulina",
+  "status": "report_ready",
+  "request": {
+    "algae": "spirulina",
+    "flavour": "cocoa-spice",
+    "serving_g": 44,
+    "protein_source": "auto",
+    "exclusions": []
+  },
+  "interpretation": {
+    "ingredient_names": {
+      "IF-OAT-DRY": "Dry oats",
+      "IF-DATE-DRIED": "Dried dates",
+      "IF-SPI-PWD": "Spirulina powder",
+      "IF-COCOA-PWD": "Cocoa powder",
+      "IF-CINN-PWD": "Cinnamon powder",
+      "IF-MP-PEAFAVA-UK": "Myprotein unflavoured pea-fava (UK reference)"
+    },
+    "display_names": {
+      "S25-1-PF30": "Recipe option 1"
+    }
+  },
+  "formulations": [
+    {
+      "id": "S25-1-PF30",
+      "ingredients": [
+        {"ingredient_id": "IF-OAT-DRY", "grams": 20.0},
+        {"ingredient_id": "IF-DATE-DRIED", "grams": 11.0},
+        {"ingredient_id": "IF-SPI-PWD", "grams": 3.08},
+        {"ingredient_id": "IF-COCOA-PWD", "grams": 0.44},
+        {"ingredient_id": "IF-CINN-PWD", "grams": 0.44}
+      ]
+    }
+  ]
+}
