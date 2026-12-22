@@ -143,6 +143,11 @@ same-input network retries; completed reports survive backend restarts. Copy JSO
 or open the printable HTML report. See [Run persistence](docs/RUN_PERSISTENCE.md)
 for exact retry, retention, migration, backup and restore behavior.
 
+Eligible recipe cards include **Find ingredients**, which opens the
+[Smart Sourcing](docs/SMART_SOURCING.md) concept preview. That screen uses the
+selected recipe’s actual ingredients and quantities with a local simulated
+supermarket catalogue. Prices, availability and market distances are illustrative.
+
 Evidence retrieval and numeric calculations use the versioned dataset. Sensory
 profiles remain illustrative; the engineering search grid is not a validated recipe
 space. Full allergen coverage, ingredient/process bounds, nutrient gaps and panel

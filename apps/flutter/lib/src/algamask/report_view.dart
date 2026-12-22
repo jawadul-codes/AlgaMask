@@ -6,6 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'design.dart';
+import 'sourcing/ingredient_extractor.dart';
+import 'sourcing/smart_sourcing_screen.dart';
 
 class ReportView extends StatelessWidget {
   const ReportView({
@@ -227,7 +229,30 @@ class ReportView extends StatelessWidget {
             'These are calculations from ingredient records, not measurements of a finished bar. Unknown does not mean zero.',
             style: TextStyle(color: AlgaColors.muted, fontSize: 13),
           ),
+          if (canOfferSourcing(result: result, formulation: selected)) ...[
+            const SizedBox(height: 16),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FilledButton.icon(
+                onPressed: () => _openSmartSourcing(context, selected),
+                icon: const Icon(Icons.shopping_basket_outlined),
+                label: const Text('Find ingredients'),
+              ),
+            ),
+          ],
         ],
+      ),
+    );
+  }
+
+  void _openSmartSourcing(BuildContext context, Map selected) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SmartSourcingScreen(
+          key: ValueKey('sourcing-${result['run_id']}-${selected['id']}'),
+          result: result,
+          formulation: Map<String, dynamic>.from(selected),
+        ),
       ),
     );
   }

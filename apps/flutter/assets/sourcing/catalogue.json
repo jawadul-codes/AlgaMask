@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "is_simulated": true,
+  "data_source": "illustrative_catalogue",
+  "currency": "BDT",
+  "example_shopping_area": "Dhaka, Bangladesh",
+  "disclosure": "Concept preview. Prices, availability and locations are simulated for demonstration.",
+  "supermarkets": [
+    {
+      "id": "shop_shwapno",
+      "name": "Shwapno",
+      "area": "Dhaka",
+      "currency": "BDT",
+      "accent": "#176b4e",
+      "catalogue_id": "illustrative-shwapno-v1",
+      "is_simulated": true,
+      "data_source": "illustrative_catalogue"
+    },
+    {
+      "id": "shop_meena",
+      "name": "Meena Bazar",
+      "area": "Dhaka",
+      "currency": "BDT",
+      "accent": "#0f2a1f",
+      "catalogue_id": "illustrative-meena-v1",
+      "is_simulated": true,
+      "data_source": "illustrative_catalogue"
+    },
+    {
+      "id": "shop_agora",
+      "name": "Agora",
+      "area": "Dhaka",
+      "currency": "BDT",
+      "accent": "#4f5d58",
+      "catalogue_id": "illustrative-agora-v1",
+      "is_simulated": true,
+      "data_source": "illustrative_catalogue"
+    }
+  ],
+  "ingredient_mapping": [
+    {"ingredient_id": "IF-OAT-DRY", "canonical_name": "Rolled oats", "compatible_product_family": "rolled_oats", "form": "dry"},
+    {"ingredient_id": "IF-DATE-DRIED", "canonical_name": "Dried dates", "compatible_product_family": "dried_dates", "form": "dried"},
+    {"ingredient_id": "IF-SPI-PWD", "canonical_name": "Spirulina powder", "compatible_product_family": "spirulina_powder", "form": "powder"},
+    {"ingredient_id": "IF-CHL-PWD", "canonical_name": "Chlorella powder", "compatible_product_family": "chlorella_powder", "form": "powder"},
+    {"ingredient_id": "IF-COCOA-PWD", "canonical_name": "Unsweetened cocoa powder", "compatible_product_family": "unsweetened_cocoa", "form": "powder"},
+    {"ingredient_id": "IF-CINN-PWD", "canonical_name": "Cinnamon powder", "compatible_product_family": "cinnamon_powder", "form": "powder"},
+    {"ingredient_id": "IF-VAN-EXT", "canonical_name": "Vanilla extract", "compatible_product_family": "vanilla_extract", "form": "extract"},
+    {"ingredient_id": "IF-ORANGE-PEEL", "canonical_name": "Dried orange peel", "compatible_product_family": "dried_orange_peel", "form": "dried"},
+    {"ingredient_id": "IF-WHEY-PWD", "canonical_name": "Unflavoured whey protein isolate", "compatible_product_family": "whey_isolate_unflavoured", "form": "powder"},
+    {"ingredient_id": "IF-MP-WHEY-AU", "canonical_name": "Unflavoured whey protein powder", "compatible_product_family": "whey_unflavoured", "form": "powder"},
+    {"ingredient_id": "IF-MP-PEAFAVA-UK", "canonical_name": "Unflavoured pea and fava protein powder", "compatible_product_family": "plant_protein_unflavoured", "form": "powder"},
+    {"ingredient_id": "IF-SOY-ISO", "canonical_name": "Soy protein isolate", "compatible_product_family": "soy_isolate", "form": "powder"},
+    {"ingredient_id": "IF-PEANUT-BUTTER", "canonical_name": "Peanut butter", "compatible_product_family": "peanut_butter", "form": "paste"},
+    {"ingredient_id": "IF-ALMOND-BUTTER", "canonical_name": "Almond butter", "compatible_product_family": "almond_butter", "form": "paste"},
+    {"ingredient_id": "IF-TAHINI", "canonical_name": "Tahini", "compatible_product_family": "tahini", "form": "paste"},
+    {"ingredient_id": "IF-COCO-OIL", "canonical_name": "Coconut oil", "compatible_product_family": "coconut_oil", "form": "oil"},
+    {"ingredient_id": "IF-HONEY", "canonical_name": "Honey", "compatible_product_family": "honey", "form": "syrup"},
+    {"ingredient_id": "IF-SALT", "canonical_name": "Salt", "compatible_product_family": "salt", "form": "dry"},
+    {"ingredient_id": "IF-SUNFLOWER", "canonical_name": "Sunflower seeds", "compatible_product_family": "sunflower_seeds", "form": "dry"},
+    {"ingredient_id": "IF-MAPLE", "canonical_name": "Maple syrup", "compatible_product_family": "maple_syrup", "form": "syrup"},
+    {"ingredient_id": "IF-PUMPKIN", "canonical_name": "Pumpkin seeds", "compatible_product_family": "pumpkin_seeds", "form": "dry"},
+    {"ingredient_id": "IF-RICE-PUFF", "canonical_name": "Rice puffs", "compatible_product_family": "rice_puffs", "form": "dry"}
+  ],
+  "products": [
+    {"product_id": "sw_oats_500", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-OAT-DRY", "product_name": "Rolled oats", "package_size": 500, "package_unit": "g", "package_price_bdt": 320, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_oats_500", "supermarket_id": "shop_meena", "ingredient_id": "IF-OAT-DRY", "product_name": "Rolled oats", "package_size": 500, "package_unit": "g", "package_price_bdt": 350, "availability": "available", "is_simulated": true},
+    {"product_id": "ag_oats_1000", "supermarket_id": "shop_agora", "ingredient_id": "IF-OAT-DRY", "product_name": "Rolled oats", "package_size": 1000, "package_unit": "g", "package_price_bdt": 580, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_dates_250", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-DATE-DRIED", "product_name": "Dried dates", "package_size": 250, "package_unit": "g", "package_price_bdt": 280, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_dates_250", "supermarket_id": "shop_meena", "ingredient_id": "IF-DATE-DRIED", "product_name": "Dried dates", "package_size": 250, "package_unit": "g", "package_price_bdt": 260, "availability": "available", "is_simulated": true},
+    {"product_id": "ag_dates_200", "supermarket_id": "shop_agora", "ingredient_id": "IF-DATE-DRIED", "product_name": "Dried dates", "package_size": 200, "package_unit": "g", "package_price_bdt": 240, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_cocoa_100", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-COCOA-PWD", "product_name": "Unsweetened cocoa powder", "package_size": 100, "package_unit": "g", "package_price_bdt": 240, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_cocoa_100", "supermarket_id": "shop_meena", "ingredient_id": "IF-COCOA-PWD", "product_name": "Unsweetened cocoa powder", "package_size": 100, "package_unit": "g", "package_price_bdt": 220, "availability": "available", "is_simulated": true},
+    {"product_id": "ag_cocoa_80", "supermarket_id": "shop_agora", "ingredient_id": "IF-COCOA-PWD", "product_name": "Unsweetened cocoa powder", "package_size": 80, "package_unit": "g", "package_price_bdt": 210, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_cinn_50", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-CINN-PWD", "product_name": "Cinnamon powder", "package_size": 50, "package_unit": "g", "package_price_bdt": 180, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_cinn_40", "supermarket_id": "shop_meena", "ingredient_id": "IF-CINN-PWD", "product_name": "Cinnamon powder", "package_size": 40, "package_unit": "g", "package_price_bdt": 160, "availability": "available", "is_simulated": true},
+    {"product_id": "ag_cinn_50", "supermarket_id": "shop_agora", "ingredient_id": "IF-CINN-PWD", "product_name": "Cinnamon powder", "package_size": 50, "package_unit": "g", "package_price_bdt": 190, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_van_50", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-VAN-EXT", "product_name": "Vanilla extract", "package_size": 50, "package_unit": "g", "package_price_bdt": 310, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_van_50", "supermarket_id": "shop_meena", "ingredient_id": "IF-VAN-EXT", "product_name": "Vanilla extract", "package_size": 50, "package_unit": "g", "package_price_bdt": 295, "availability": "available", "is_simulated": true},
+    {"product_id": "ag_van_50", "supermarket_id": "shop_agora", "ingredient_id": "IF-VAN-EXT", "product_name": "Vanilla extract", "package_size": 50, "package_unit": "g", "package_price_bdt": 325, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_spi_50", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-SPI-PWD", "product_name": "Spirulina powder", "package_size": 50, "package_unit": "g", "package_price_bdt": 650, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_spi_50", "supermarket_id": "shop_meena", "ingredient_id": "IF-SPI-PWD", "product_name": "Spirulina powder", "package_size": 50, "package_unit": "g", "package_price_bdt": 700, "availability": "available", "is_simulated": true},
+
+    {"product_id": "mb_chl_50", "supermarket_id": "shop_meena", "ingredient_id": "IF-CHL-PWD", "product_name": "Chlorella powder", "package_size": 50, "package_unit": "g", "package_price_bdt": 720, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_whey_500", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-WHEY-PWD", "product_name": "Unflavoured whey protein isolate", "package_size": 500, "package_unit": "g", "package_price_bdt": 1850, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_whey_500", "supermarket_id": "shop_meena", "ingredient_id": "IF-WHEY-PWD", "product_name": "Unflavoured whey protein isolate", "package_size": 500, "package_unit": "g", "package_price_bdt": 1920, "availability": "available", "is_simulated": true},
+    {"product_id": "ag_whey_450", "supermarket_id": "shop_agora", "ingredient_id": "IF-WHEY-PWD", "product_name": "Unflavoured whey protein isolate", "package_size": 450, "package_unit": "g", "package_price_bdt": 1790, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_mpwhey_1000", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-MP-WHEY-AU", "product_name": "Unflavoured whey protein powder", "package_size": 1000, "package_unit": "g", "package_price_bdt": 4200, "availability": "available", "is_simulated": true},
+    {"product_id": "ag_mpwhey_1000", "supermarket_id": "shop_agora", "ingredient_id": "IF-MP-WHEY-AU", "product_name": "Unflavoured whey protein powder", "package_size": 1000, "package_unit": "g", "package_price_bdt": 4350, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_plant_1000", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-MP-PEAFAVA-UK", "product_name": "Unflavoured pea and fava protein powder", "package_size": 1000, "package_unit": "g", "package_price_bdt": 3900, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_plant_900", "supermarket_id": "shop_meena", "ingredient_id": "IF-MP-PEAFAVA-UK", "product_name": "Unflavoured pea and fava protein powder", "package_size": 900, "package_unit": "g", "package_price_bdt": 3750, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_honey_250", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-HONEY", "product_name": "Honey", "package_size": 250, "package_unit": "g", "package_price_bdt": 280, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_honey_250", "supermarket_id": "shop_meena", "ingredient_id": "IF-HONEY", "product_name": "Honey", "package_size": 250, "package_unit": "g", "package_price_bdt": 270, "availability": "available", "is_simulated": true},
+    {"product_id": "ag_honey_250", "supermarket_id": "shop_agora", "ingredient_id": "IF-HONEY", "product_name": "Honey", "package_size": 250, "package_unit": "g", "package_price_bdt": 290, "availability": "available", "is_simulated": true},
+
+    {"product_id": "sw_salt_500", "supermarket_id": "shop_shwapno", "ingredient_id": "IF-SALT", "product_name": "Salt", "package_size": 500, "package_unit": "g", "package_price_bdt": 40, "availability": "available", "is_simulated": true},
+    {"product_id": "mb_salt_500", "supermarket_id": "shop_meena", "ingredient_id": "IF-SALT", "product_name": "Salt", "package_size": 500, "package_unit": "g", "package_price_bdt": 42, "availability": "available", "is_simulated": true},
+    {"product_id": "ag_salt_500", "supermarket_id": "shop_agora", "ingredient_id": "IF-SALT", "product_name": "Salt", "package_size": 500, "package_unit": "g", "package_price_bdt": 38, "availability": "available", "is_simulated": true}
+  ],
+  "markets": [
+    {
+      "id": "mkt_green_basket",
+      "name": "Green Basket Specialty Ingredients",
+      "category": "Specialty ingredient shop",
+      "area": "Dhaka",
+      "illustrative_distance_km": 1.2,
+      "ingredient_ids": ["IF-ORANGE-PEEL", "IF-SPI-PWD", "IF-CHL-PWD", "IF-MP-WHEY-AU", "IF-MP-PEAFAVA-UK"],
+      "is_simulated": true
+    },
+    {
+      "id": "mkt_nutrition_counter",
+      "name": "Dhaka Nutrition Counter",
+      "category": "Nutrition and health food shop",
+      "area": "Dhaka",
+      "illustrative_distance_km": 2.4,
+      "ingredient_ids": ["IF-ORANGE-PEEL", "IF-SPI-PWD", "IF-CHL-PWD", "IF-WHEY-PWD", "IF-MP-PEAFAVA-UK"],
+      "is_simulated": true
+    },
+    {
+      "id": "mkt_bengal_supply",
+      "name": "Bengal Ingredient Supply",
+      "category": "Ingredient supplier",
+      "area": "Dhaka",
+      "illustrative_distance_km": 3.1,
+      "ingredient_ids": ["IF-ORANGE-PEEL", "IF-SPI-PWD", "IF-CHL-PWD", "IF-VAN-EXT", "IF-COCOA-PWD"],
+      "is_simulated": true
+    }
+  ]
+}
