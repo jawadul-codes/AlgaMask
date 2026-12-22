@@ -1,6 +1,7 @@
 """Isolated, loopback-only n8n installation and CLI provisioning."""
 
 import argparse
+from history import recorder
 import json
 import os
 from pathlib import Path
@@ -93,7 +94,7 @@ def main():
         subprocess.run(["node", str(CLI), *args], cwd=LOCAL, env=env, check=True)
 
     if action in ("start", "provision"):
-        workflow = json.loads(WORKFLOW.read_text(encoding="utf-8-sig").replace("http://127.0.0.1:8000", base))
+        workflow = json.loads(WORKFLOW.read_text(encoding="utf-8-sig").replace("http://127.0.0.1:8000", base).replace("http://127.0.0.1:5679/receipt", f"http://127.0.0.1:{port + 11}/receipt"))
         with tempfile.TemporaryDirectory(dir=LOCAL) as temp:
             cred = Path(temp) / "credential.json"
             cred.write_text(json.dumps([{
@@ -108,7 +109,8 @@ def main():
             run("publish:workflow", "--id=" + workflow["id"])
     if action in ("start", "serve"):
         try:
-            run("start")
+            with recorder(port + 11, settings["ALGAMASK_WEBHOOK_SECRET"]):
+                run("start")
         except KeyboardInterrupt:
             pass
 

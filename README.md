@@ -1,5 +1,9 @@
 # AlgaMask
 
+## Local n8n automation
+
+See the [workflow setup and webhook contract](automation/n8n/README.md), [acceptance matrix](docs/N8N_ACCEPTANCE.md) and [live verification notes](docs/N8N_LIVE.md).
+
 ## Local MCP server
 
 The [AlgaMask Research MCP guide](docs/MCP.md) covers evidence search, preflight,

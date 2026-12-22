@@ -15,22 +15,29 @@ function next(target) {
   if (!s.stages.includes(stage)) s.stages.push(stage);
   return output(target ? {stage:target, attempt:0} : {status:'completed', http:200});
 }
+function pending() {
+  return output({stage:'poll', status:'pending', http:202, code:'JOB_POLLING_TIMEOUT', retryable:true});
+}
+if (stage === 'poll' && (!Number.isFinite(s.deadline) || now >= s.deadline || s.polls > 40)) return pending();
+
 function wait(target, minimum) {
-  const raw = headers['retry-after'];
-  const seconds = raw && !Number.isFinite(Number(raw)) ? (Date.parse(raw)-now)/1000 : Number(raw);
+  const raw = String(headers['retry-after'] ?? headers['Retry-After'] ?? '').trim();
+  // Date.parse also accepts negative numbers and fractional seconds as dates.
+  const date = /^[a-z]{3,9}[, ]/i.test(raw) ? Date.parse(raw) : NaN;
+  const seconds = /^\d+$/.test(raw) ? Number(raw) : (date - now) / 1000;
   const delay = Math.max(minimum, Math.ceil(seconds || 0));
   if (target === 'poll' && (s.polls >= 40 || now + delay*1000 >= s.deadline)) {
-    return output({status:'pending', http:202, code:'JOB_POLLING_TIMEOUT', retryable:true});
+    return pending();
   }
-  if (delay > 30) return fail('BACKEND_UNAVAILABLE', 503, true);
+  if (target !== 'poll' && delay > 30) return fail('BACKEND_UNAVAILABLE', 503, true);
   return output({stage:target, delay});
 }
 if (!http || [429,502,504].includes(http)) {
   if (s.attempt < (['screening','preflight'].includes(stage) ? 1 : 2)) {
     s.attempt++;
-    s.retries++;
-    return wait(stage, s.attempt);
+    return wait(stage, stage === 'poll' ? 3 : s.attempt);
   }
+  if (stage === 'poll') return pending();
   return fail(({screening:'SCREENING_TIMEOUT',preflight:'PREFLIGHT_TIMEOUT',
     result:'RESULT_RETRIEVAL_FAILED'})[stage] || 'BACKEND_UNAVAILABLE',503,true);
 }
@@ -63,6 +70,8 @@ if (http !== 200 && !(stage === 'screening' && http === 202)) {
   return fail(({storage:'STORAGE_UNAVAILABLE', screening:'SCREENING_FAILED',
     poll:'SCREENING_FAILED', result:'RESULT_RETRIEVAL_FAILED'})[stage] || 'BACKEND_UNAVAILABLE');
 }
+const carriesOutput = value => value && ['result','formulations','report','recommendations'].some(
+  key => value[key] != null && !(Array.isArray(value[key]) && !value[key].length));
 const invalid = () => fail('INVALID_BACKEND_RESPONSE',502);
 if (!data || typeof data !== 'object') return invalid();
 switch (stage) {
@@ -74,26 +83,29 @@ switch (stage) {
   case 'storage':
     return data.status === 'ready' ? next('preflight') : fail('STORAGE_UNAVAILABLE');
   case 'preflight':
-    if (typeof data.can_run !== 'boolean' || !Array.isArray(data.messages)) return invalid();
+    if (typeof data.can_run !== 'boolean' || !Array.isArray(data.messages) || data.messages.some(m=>typeof m !== 'string') || carriesOutput(data)) return invalid();
     s.preflight = data;
     if (!data.can_run) return output({http:200,status:'blocked',code:'PREFLIGHT_BLOCKED'});
     return next('screening');
   case 'screening':
     if (http === 202) {
-      if (!uuid(data.job?.job_id) || !['running','queued'].includes(data.job.state)) return invalid();
+      if (carriesOutput(data) || carriesOutput(data.job)
+          || (data.job?.request && !sameRequest(s.formulation,data.job.request))
+          || !uuid(data.job?.job_id) || !['running','queued'].includes(data.job.state)) return invalid();
       s.job_id = data.job.job_id;
       s.deadline = now + 120000;
       s.attempt = 0;
       s.stages.push(stage);
       return wait('poll',3);
     }
-    if (!uuid(data.run_id)) return invalid();
+    if (!uuid(data.run_id) || !sameRequest(s.formulation,data.request) || !validScience(data)) return invalid();
     s.run_id = data.run_id;
     s.expected = data.request;
-    s.screening_status = data.status;
+    s.submitted_status = data.status;
     return next('result');
   case 'poll':
-    if (data.job_id !== s.job_id) return invalid();
+    if (data.state !== 'completed' && carriesOutput(data)) return invalid();
+    if (data.job_id !== s.job_id || (data.request && !sameRequest(s.formulation,data.request))) return invalid();
     if (['running','queued'].includes(data.state)) {
       s.attempt = 0;
       return wait('poll',3);
@@ -107,16 +119,35 @@ switch (stage) {
     const request = data.request;
     if (!request || !s.expected || data.run_id !== s.run_id || !['rag','rag_development'].includes(data.mode)
       || !['report_ready','generation_failed','insufficient_data'].includes(data.status)
-      || (s.screening_status && s.screening_status !== data.status)
-      || Object.keys(s.expected).some(k => JSON.stringify(s.expected[k]) !== JSON.stringify(request[k]))
-      || Object.keys(s.formulation).some(k => JSON.stringify(s.formulation[k]) !== JSON.stringify(request[k])
-         && !(typeof request[k] === 'number' && Number(s.formulation[k]) === request[k]))
-      || !['formulations','timeline','limitations','evidence'].every(k => Array.isArray(data[k]))
-      || !data.impact || !data.interpretation || data.timeline.some(t => t?.run_id !== data.run_id)
-      || data.formulations.some(f => !f?.id || !Array.isArray(f.ingredients) || !data.impact.nutrition?.[f.id])) return invalid();
+      || (s.submitted_status && s.submitted_status !== data.status)
+      || !sameRequest(s.expected,request) || !sameRequest(s.formulation,request)
+      || !validScience(data)) return invalid();
     s.result = data;
     s.screening_status = data.status;
     return next(s.include_report && data.status === 'report_ready' ? 'report' : null);
   }
   default: return invalid();
+}
+
+// RunRequest defaults. Only exclusions have set semantics.
+function sameRequest(left, right) {
+  const defaults = {experiment:'engineering_grid', algae:'blend', inclusion_pct:5, serving_g:45,
+    exclusions:[], exclusion_mode:'verified_free_from', flavour:'cocoa-spice', protein_source:'auto',
+    min_protein_g:null, max_energy_kcal:null, max_sugar_g:null};
+  function canonical(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)
+        || Object.keys(input).some(k=>!Object.hasOwn(defaults,k))) return null;
+    const value = {...defaults,...input};
+    if (!Array.isArray(value.exclusions) || value.exclusions.some(x=>typeof x !== 'string')) return null;
+    value.exclusions = [...new Set(value.exclusions)].sort();
+    for (const key of Object.keys(defaults)) {
+      if ((typeof defaults[key] === 'number' || defaults[key] === null)
+          && typeof value[key] === 'string' && value[key].trim() && Number.isFinite(Number(value[key]))) {
+        value[key] = Number(value[key]);
+      }
+    }
+    return JSON.stringify(value);
+  }
+  const a = canonical(left);
+  return a !== null && a === canonical(right);
 }

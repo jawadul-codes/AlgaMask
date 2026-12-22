@@ -1,0 +1,40 @@
+{
+  "method": "simulated exported JavaScript nodes, fixed clock",
+  "baseline": "d8b7e59",
+  "expected": {
+    "empty": "INVALID_BACKEND_RESPONSE",
+    "incomplete": "INVALID_BACKEND_RESPONSE",
+    "contradiction": "INVALID_BACKEND_RESPONSE",
+    "reordered": "completed",
+    "oversized": "INVALID_REQUEST",
+    "late": "JOB_POLLING_TIMEOUT",
+    "retryAfter": "wait 60",
+    "ready": "completed",
+    "noMatch": "completed",
+    "generationFailed": "completed"
+  },
+  "before": {
+    "empty": "completed",
+    "incomplete": "completed",
+    "contradiction": "completed",
+    "reordered": "INVALID_BACKEND_RESPONSE",
+    "oversized": "health",
+    "late": "result",
+    "retryAfter": "BACKEND_UNAVAILABLE",
+    "ready": "completed",
+    "noMatch": "completed",
+    "generationFailed": "completed"
+  },
+  "after": {
+    "empty": "INVALID_BACKEND_RESPONSE",
+    "incomplete": "INVALID_BACKEND_RESPONSE",
+    "contradiction": "INVALID_BACKEND_RESPONSE",
+    "reordered": "completed",
+    "oversized": "INVALID_REQUEST",
+    "late": "JOB_POLLING_TIMEOUT",
+    "retryAfter": "wait 60",
+    "ready": "completed",
+    "noMatch": "completed",
+    "generationFailed": "completed"
+  }
+}

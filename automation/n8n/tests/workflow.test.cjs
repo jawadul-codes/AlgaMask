@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
 const flow = require('../workflows/algamask-screening.json');
 const node = name => flow.nodes.find(n => n.name === name);
 const id = '05ca924f-d7c4-4d7b-ab6f-1f116872b314';
-const formulation = {algae:'spirulina', exclusions:['milk'], serving_g:45};
+const sample = require('./science-fixture.cjs');
+const formulation = sample().request;
 const headers = {'content-type':'application/json', 'x-algamask-key':'private'};
 function run(name, json, prior, store={}) {
   const evaluate = new Function('$input', '$', '$runIndex', '$execution', '$workflow', '$getWorkflowStaticData',
@@ -33,12 +34,13 @@ test('G14–G15 retain at most 50 metadata records and discard credentials and p
   const store = {};
   const failed = inspect(at('screening'),{detail:{job:{job_id:id},message:'private'}},503);
   for(let i=0;i<51;i++) {
-    const {response} = run('Build response',failed,null,store);
+    const {response,record} = run('Build response',failed,null,store);
+    assert.equal(record.job_id,id);
+    assert.doesNotMatch(JSON.stringify(record),/private|spirulina|headers|"formulation":/i);
     assert.equal(response.error_code,'SCREENING_FAILED');
     assert.doesNotMatch(JSON.stringify(response),/private/);
   }
-  assert.equal(store.history.length,50);
-  assert.equal(store.history[0].job_id,id);
+  assert.deepEqual(store,{});
   assert.doesNotMatch(JSON.stringify(store),/private|spirulina/);
 });
 test('E08 and G09 terminal backend jobs cannot trigger a retry', () => {
@@ -49,10 +51,7 @@ test('E08 and G09 terminal backend jobs cannot trigger a retry', () => {
   assert.ok(!flow.nodes.some(n=>n.parameters.url?.includes('/retry')));
 });
 test('D01, D12–15, H01–04 pass through the saved scientific payload', () => {
-  const result = {run_id:id, request:formulation,mode:'rag_development',status:'report_ready',
-    evidence:[{source_id:'paper-1',chunk_id:'source-1'}], formulations:[{id:'f',ingredients:[{grams:45}]}],
-    timeline:['Profile','Retrieval','Chemistry','Recipe','Critic','Impact'].map(agent=>({agent,run_id:id})),
-    limitations:['Experimental'],impact:{nutrition:{f:{per_serving:{protein_g:9}}}},interpretation:{title:'Study'}};
+  const result = sample();
   const submitted = inspect(at('screening'),result);
   const retrieved = inspect(submitted,result);
   assert.equal(retrieved.stage,'report');
@@ -104,10 +103,8 @@ test('D05–D10 queued → running → completed keeps job ID and bounds polling
   assert.equal(inspect({...running,deadline:Date.now()},job).code,'JOB_POLLING_TIMEOUT');
 });
 test('D03–D04 and F03 retain actual outcomes and skip ineligible reports', () => {
-  const result = {run_id:id, request:formulation,mode:'rag_development', evidence:[],
-    formulations:[], timeline:[],limitations:['Experimental'],impact:{},interpretation:{}};
-  for(const status of ['generation_failed','insufficient_data','report_ready']) {
-    const data={...result,status};
+  for(const kind of ['failed','missing','empty','ok']) {
+    const data=sample(kind), status=data.status;
     const state=inspect({...at('screening'),include_report:false},data);
     const done=inspect(state,data);
     assert.equal(done.status,'completed');
@@ -125,5 +122,54 @@ test('F04–F07 and F11 report errors preserve the already completed experiment'
     inspect(state,html.replace(id,'other'),200,h),inspect({...state,attempt:2},null,0)]) {
     assert.equal(response.status,'partial');
     assert.equal(response.result.run_id,id);
+  }
+});
+test('Scientific contracts reject malformed results both on submission and on reopening', () => {
+  const submitted = inspect(at('screening'), sample());
+  for (const mutate of [
+    r=>Object.assign(r,{formulations:[],evidence:[],timeline:[],interpretation:{},impact:{}}),
+    r=>r.formulations[0].ingredients=[],
+    r=>r.impact.nutrition.f={},
+    r=>r.formulations.push(r.formulations[0]),
+    r=>r.formulations[0].ingredients.push(r.formulations[0].ingredients[0]),
+    r=>r.formulations[0].ingredients[0].grams=NaN,
+    r=>r.formulations[0].ingredients[0].grams=40,
+    r=>r.formulations[0].total_g=41,
+    r=>r.impact.nutrition.f.formulation_id='B0',
+    r=>r.impact.nutrition.f.records[0].basis='per_pound',
+    r=>r.impact.nutrition.f.per_serving.protein_g=Infinity,
+    r=>r.impact.nutrition.f.per_serving.sugar_g=0,
+    r=>r.impact.nutrition.f.records=[],
+    r=>r.generation.claims[0].text='altered',
+    r=>r.evidence[0].source_id='other',
+    r=>r.timeline[5].status='blocked',
+    r=>r.timeline.reverse(),
+    r=>r.trace[4].status='blocked',
+    r=>r.interpretation.evidence.diagnosis.recipe_validated=true,
+    r=>r.limitations=[],
+    r=>r.retrieval.dataset_hash='forged',
+    r=>r.status='generation_failed',
+    r=>r.status='insufficient_data'
+  ]) {
+    const data = sample();
+    mutate(data);
+    for(const stage of [at('screening'),submitted]) {
+      const result = inspect(stage,data);
+      assert.equal(result.code,'INVALID_BACKEND_RESPONSE',String(mutate));
+      assert.equal(result.result,undefined);
+    }
+  }
+});
+test('Failed scientific workflows cannot leak recipes or advance to report',()=>{
+  for(const kind of ['failed','empty','missing']) {
+    const data=sample(kind);
+    const submitted=inspect(at('screening'),data);
+    const saved=inspect(submitted,data);
+    assert.equal(saved.status,'completed');
+    assert.equal(saved.screening_status,data.status);
+    assert.ok(!saved.report);
+    data.formulations=[{id:'f',ingredients:[]}];
+    data.impact.nutrition={f:{}};
+    assert.equal(inspect(submitted,data).code,'INVALID_BACKEND_RESPONSE');
   }
 });

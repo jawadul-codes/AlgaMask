@@ -45,7 +45,13 @@ connect("Bounded wait", "Dispatch")
 code("Dispatch", -150, -120, """
 const s = {...$input.first().json, sent:Date.now(), delay:0};
 if (s.stage === 'screening') s.screening_submitted = true;
-if (s.stage === 'poll') s.polls++;
+if (s.stage === 'poll') {
+  if (s.sent >= s.deadline || s.polls >= 40) {
+    return [{json:{...s,status:'pending',http:202,code:'JOB_POLLING_TIMEOUT',retryable:true}}];
+  }
+  s.polls++;
+}
+if (s.attempt > 0) s.retries++;
 return [{json:s}];
 """)
 stages = {
@@ -58,11 +64,13 @@ stages = {
     "report": ("Verify HTML report", "/runs/{{$json.run_id}}/report", 15000),
 }
 connect("Dispatch", "Route stage")
-switch("Route stage", 90, -180, json.dumps(list(stages)) + ".indexOf($json.stage)",
-       *(config[0] for config in stages.values()))
+switch("Route stage", 90, -180, "$json.status ? 7 : " + json.dumps(list(stages)) + ".indexOf($json.stage)",
+       *(config[0] for config in stages.values()), "Build response")
 for index, (stage, (name, path, timeout)) in enumerate(stages.items()):
     options = {"timeout": timeout, "redirect": {"redirect": {"followRedirects": False}},
-               "response": {"response": {"fullResponse": True, "neverError": True, "responseFormat": "text"}}}
+               "response": {"response": {"fullResponse": True, "neverError": True, "responseFormat": "text", "outputPropertyName": "body"}}}
+    if stage == "poll":
+        options["timeout"] = "={{ Math.max(1, Math.min(10000, $json.deadline - Date.now())) }}"
     parameters = {"url": ("=" if "{" in path else "") + "http://127.0.0.1:8000" + path, "options": options}
     if stage in ("preflight", "screening"):
         parameters.update(method="POST", sendBody=True, specifyBody="json", jsonBody="={{ $json.formulation }}",
@@ -70,7 +78,8 @@ for index, (stage, (name, path, timeout)) in enumerate(stages.items()):
                               {"name": "Idempotency-Key", "value": "={{ $json.request_id }}"}]})
     node(name, "httpRequest", 4.2, 420, index * 180 - 630, parameters, onError="continueRegularOutput")
     connect(name, "Inspect outcome and feasibility")
-code("Inspect outcome and feasibility", 780, -100, (HERE / "inspect.js").read_text(encoding="utf8"))
+code("Inspect outcome and feasibility", 780, -100, (HERE / "inspect.js").read_text(encoding="utf8") + "\n" +
+     (HERE / "science.js").read_text(encoding="utf8"))
 connect("Inspect outcome and feasibility", "Continue or respond")
 code("Build response", -360, 660, """
 const s = $input.first().json;
@@ -93,18 +102,30 @@ if (s.code) Object.assign(response, {
 });
 // Only store an allowlist of metadata. The incoming webhook item includes
 // authentication headers, so ordinary full execution storage is disabled.
-const store = $getWorkflowStaticData('global');
+
 const record = {
   ...automation, request_id:s.request_id, run_id:response.run_id, job_id:response.job_id,
   automation_status:s.status, screening_status:response.screening_status,
   failed_stage:response.failed_stage, error_code:s.code, report_available:response.report.available
 };
-store.history = [record, ...(store.history || [])].slice(0,50);
-return [{json:{http:s.http,response}}];
+return [{json:{http:s.http,response,record}}];
 """)
 node("Respond", "respondToWebhook", 1.4, -90, 660, dict(
     respondWith="json", responseBody="={{ $json.response }}", options={"responseCode": "={{ $json.http }}"}))
-connect("Build response", "Respond")
+node("Record metadata", "httpRequest", 4.2, -140, 840, dict(
+    url="http://127.0.0.1:5679/receipt", method="POST", authentication="genericCredentialType",
+    genericAuthType="httpHeaderAuth", sendBody=True, specifyBody="json", jsonBody="={{ $json.record }}",
+    options={"timeout": 6000, "redirect":{"redirect":{"followRedirects":False}},
+             "response":{"response":{"fullResponse":True,"responseFormat":"text","outputPropertyName":"body"}}}),
+    credentials={"httpHeaderAuth":{"id":"AlgaMaskHeader01","name":"AlgaMask Header"}},
+    onError="continueRegularOutput")
+code("Restore response", 100, 840, """
+const {http,response} = $('Build response').first().json;
+return [{json:{http,response:{...response,history_recorded:$input.first().json.statusCode === 200}}}];
+""")
+connect("Build response", "Record metadata")
+connect("Record metadata", "Restore response")
+connect("Restore response", "Respond")
 workflow = dict(id="AlgaMaskScreen01", name="AlgaMask — Automated Formulation Screening",
                 nodes=nodes, connections=connections, active=False,
                 settings={"executionOrder": "v1", "saveDataErrorExecution": "none",
