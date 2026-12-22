@@ -174,6 +174,21 @@ async function accessChecks(browser, url, key) {
   assert.equal(leaked, false);
   await page.goto(url);
   await page.waitForSelector('#ai');
+  // A response from before suspension must not close the guide after the tab returns.
+  for (const fallback of [false, true]) {
+    if (fallback) {
+      await page.route('**/docs/data?*', route => route.fulfill({status: 502}), {times: 1});
+    }
+    const pending = Promise.withResolvers();
+    await page.route(fallback ? '**/docs/access' : '**/docs/data?*', pending.resolve, {times: 1});
+    await page.click('[data-action=refresh]');
+    const stale = await pending.promise;
+    await visibility(false);
+    await visibility(true);
+    if (fallback) await stale.abort();
+    else await stale.fulfill({status: 403});
+    await page.waitForSelector('#ai');
+  }
   await visibility(false);
   await save({action: 'publish', page: {...state.page, headline: 'Updated while hidden'}});
   await visibility(true);

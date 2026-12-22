@@ -10,10 +10,14 @@ function notify(text){
   clearTimeout(timer); timer=setTimeout(()=>$('#message').textContent='',5000);
 }
 async function request(path,payload){
+  const cycle=generation;
   const headers=token?{Authorization:'Bearer '+token}:{};
   if(payload) headers['Content-Type']='application/json';
   const response=await fetch('/docs/'+path,{headers,method:payload?'POST':'GET',body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout(10000)});
-  if(response.status===403){closePage();throw Error('Publication closed')}
+  if(response.status===403){
+    if(cycle===generation)closePage();
+    throw Error('Publication closed');
+  }
   if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Expected the documentation API. Check backend routing.');
   const data=await response.json();
   if(!response.ok) throw Error(data.detail||'Request failed');
@@ -264,7 +268,7 @@ async function refresh(){
         }
       }catch{}
     }
-    closePage();
+    if(cycle===generation&&!document.hidden)closePage();
   }finally{
     refreshing=false;
     if(!document.hidden){
