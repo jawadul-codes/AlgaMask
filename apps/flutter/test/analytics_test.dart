@@ -16,6 +16,32 @@ void main() {
     expect(measured(null), 'Unavailable');
     expect(targetMargin(9.999, 10, minimum: true), lessThan(0));
   });
+  for (final (durations, expected) in [
+    ([null], 'Execution timing unavailable for this experiment.'),
+    ([0], '0.00 ms recorded total'),
+    ([2, 3], '5.00 ms recorded total'),
+    ([2, null], '2.00 ms recorded for 1 of 2 events'),
+  ]) {
+    testWidgets('timing summary for $durations', (tester) async {
+      final events = [
+        for (final (index, value) in durations.indexed)
+          {'sequence': index + 1, 'duration_ms': value},
+      ];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: ReportAnalytics(result: {'timeline': events}),
+            ),
+          ),
+        ),
+      );
+      expect(find.textContaining(expected), findsOneWidget);
+      if (durations.contains(null)) {
+        expect(find.textContaining('ms recorded total'), findsNothing);
+      }
+    });
+  }
   for (final width in [
     320.0,
     360.0,
@@ -44,6 +70,7 @@ void main() {
         find.text('Execution timing unavailable for this experiment.'),
         findsOneWidget,
       );
+      expect(find.textContaining('ms recorded total'), findsNothing);
       expect(tester.takeException(), null);
     });
   }

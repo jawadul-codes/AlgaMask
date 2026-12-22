@@ -24,6 +24,14 @@ class _ReportAnalyticsState extends State<ReportAnalytics> {
     final formulas = records(r['formulations']),
         evidence = records(r['evidence']),
         events = records(r['timeline']);
+    final durations = events
+        .map((event) => finiteNumber(event['duration_ms']))
+        .whereType<double>()
+        .toList();
+    final recordedTime = measured(
+      durations.fold<double>(0, (a, b) => a + b),
+      'ms',
+    );
     final interpretation = object(r['interpretation']),
         names = object(interpretation['display_names']);
     final request = object(r['request']);
@@ -250,8 +258,14 @@ class _ReportAnalyticsState extends State<ReportAnalytics> {
           title: 'Recorded agent processing time',
           child: Column(
             children: [
-              if (events.isEmpty)
-                const Text('Execution timing unavailable for this experiment.'),
+              if (durations.isEmpty)
+                const Text('Execution timing unavailable for this experiment.')
+              else if (durations.length == events.length)
+                Text('$recordedTime recorded total')
+              else
+                Text(
+                  '$recordedTime recorded for ${durations.length} of ${events.length} events',
+                ),
               ValueBars(
                 unit: 'ms',
                 values: {
@@ -261,7 +275,7 @@ class _ReportAnalyticsState extends State<ReportAnalytics> {
                 },
               ),
               Text(
-                '${measured(events.map((e) => finiteNumber(e['duration_ms'])).whereType<double>().fold<double>(0, (a, b) => a + b), 'ms')} recorded total · ${events.length} recorded events · ${events.map((e) => finiteNumber(e['correction_attempt']) ?? 0).fold<double>(0, (a, b) => a > b ? a : b).toInt()} correction cycles',
+                '${events.length} recorded events · ${events.map((e) => finiteNumber(e['correction_attempt']) ?? 0).fold<double>(0, (a, b) => a > b ? a : b).toInt()} correction cycles',
               ),
               const Text(
                 'Recorded stages exclude network and other request overhead. Finalization is not an additional AI agent.',

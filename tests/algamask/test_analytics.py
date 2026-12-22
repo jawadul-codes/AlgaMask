@@ -165,3 +165,71 @@ def test_reports_ready_counts_runs_not_formulations(tmp_path, formulation_count)
     assert result['total']==1
     assert result['outcomes']=={'report_ready':1}
     assert 'formulations' not in result
+
+
+def test_summary_does_not_create_storage(tmp_path):
+    path = tmp_path / 'absent directory' / 'runs.sqlite3'
+    assert summarize(RunStore(path))['total'] == 0
+    assert not path.parent.exists()
+
+
+def test_summary_reads_committed_snapshot_during_write(tmp_path):
+    store = RunStore(tmp_path / 'locked.sqlite3')
+    add_history(store, ['2026-12-22'])
+    with store.connection() as writer:
+        writer.execute("DELETE FROM runs")
+        assert summarize(store)['total'] == 1
+    assert summarize(store)['total'] == 0
+
+
+@pytest.mark.parametrize('version', [0, 1])
+def test_summary_reads_legacy_store_without_migration(tmp_path, version):
+    import sqlite3
+    path = tmp_path / 'legacy #?.sqlite3'
+    with sqlite3.connect(path) as db:
+        db.execute('CREATE TABLE runs(run_id TEXT, created_at TEXT, status TEXT, payload TEXT)')
+        db.execute("INSERT INTO runs VALUES ('legacy', '2026-12-22', 'report_ready', '{}')")
+        db.execute(f'PRAGMA user_version={version}')
+    before = path.read_bytes()
+    assert summarize(RunStore(path))['outcomes'] == {'report_ready': 1}
+    assert path.read_bytes() == before
+
+
+def test_history_and_summary_apply_same_inclusive_utc_dates(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    from algamask.api import app
+    store = RunStore(tmp_path / 'dates.sqlite3')
+    add_history(store, ['2026-12-22T23:30:00-02:00', '2026-12-23T00:15:00+02:00',
+                        '2026-12-23', '0000-01-01', '2026-02-30', '9999-12-31'])
+    monkeypatch.setattr(app.state, 'run_store', store)
+    with TestClient(app) as client:
+        for filters, ids in [
+            (dict(since='2026-12-22', until='2026-12-22'), {'1'}),
+            (dict(since='2026-12-23', until='2026-12-23'), {'0', '2'}),
+            (dict(until='2026-12-23'), {'0', '1', '2'}),
+            (dict(since='2026-12-23'), {'0', '2', '5'}),
+            (dict(until='9999-12-31'), {'0', '1', '2', '5'}),
+        ]:
+            runs = client.get('/runs', params=filters)
+            assert runs.status_code == 200
+            assert {row['run_id'] for row in runs.json()['runs']} == ids
+            assert client.get('/analytics/summary', params=filters).json()['total'] == len(ids)
+
+
+@pytest.mark.parametrize('start', [False, True])
+def test_expired_job_is_interrupted_in_summary_before_history(tmp_path, start):
+    from algamask.schemas import RunRequest
+    store = RunStore(tmp_path / 'leases.sqlite3')
+    job, token = store.reserve('key', RunRequest(), {})
+    if start:
+        store.start(job['job_id'], token)
+    assert summarize(store)['outcomes'] == {'processing': 1}
+    with store.connection() as db:
+        db.execute('UPDATE jobs SET lease_until=0')
+    before = store.path.read_bytes()
+    expected = {'technical_failure': 1}
+    assert summarize(store, status='interrupted')['outcomes'] == expected
+    assert summarize(store, status='running' if start else 'queued')['total'] == 0
+    assert store.path.read_bytes() == before
+    assert store.history()[0]['state'] == 'interrupted'
+    assert summarize(store)['outcomes'] == expected

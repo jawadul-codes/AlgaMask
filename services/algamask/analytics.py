@@ -21,36 +21,10 @@ class AnalyticsSummary(BaseModel):
     generated_at: str
 
 
-def historical_date(value):
-    """Accept only representable ISO calendar dates, never normalize bad days."""
-    if not isinstance(value, str) or len(value) != 10:
-        return None
-    try:
-        return date.fromisoformat(value)
-    except ValueError:
-        return None
-
-
 def summarize(store, since=None, until=None, algae=None, status=None, grouping='auto'):
-    clauses, params = [], []
-    for field, value in [('algae', algae), ('status', status)]:
-        if value is not None:
-            clauses.append(f'{field} = ?')
-            params.append(value)
-    where = ' WHERE ' + ' AND '.join(clauses) if clauses else ''
-    # Keep the original calendar date to reject SQLite-normalized invalid days.
-    # Only grouped dates and counts cross the database boundary, not reports.
-    query = store.history_sql.replace('SELECT * FROM history',
-        'SELECT substr(created_at,1,10), date(created_at), algae, status, state, count(*) FROM history')
-    with store.connection() as db:
-        rows = db.execute(query + where + ' GROUP BY substr(created_at,1,10), date(created_at), algae, status, state', params).fetchall()
-    parsed = {}
     dated_rows = []
-    for original, utc_day, kind, result, state, count in rows:
-        key = (original, utc_day)
-        if key not in parsed:
-            parsed[key] = historical_date(utc_day) if historical_date(original) else None
-        day = parsed[key]
+    for utc_day, kind, result, state, count in store.history_counts(status, algae):
+        day = date.fromisoformat(utc_day) if utc_day else None
         if (since or until) and (day is None or (since and day < since) or (until and day > until)):
             continue
         dated_rows.append((day, kind, result, state, count))

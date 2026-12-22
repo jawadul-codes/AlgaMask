@@ -3,9 +3,9 @@ import sqlite3
 import json
 import hashlib
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from uuid import uuid4
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 from .schemas import RunRequest, RunResult
@@ -21,6 +21,18 @@ class LeaseLost(Exception):
 
 def now_iso():
     return datetime.now(timezone.utc).isoformat()
+
+
+def validated_utc_day(original_day, utc_day):
+    """Reject invalid input calendar days even when SQLite normalizes them."""
+    if not isinstance(original_day, str) or not isinstance(utc_day, str):
+        return None
+    try:
+        if date.fromisoformat(original_day).isoformat() != original_day:
+            return None
+        return date.fromisoformat(utc_day).isoformat()
+    except ValueError:
+        return None
 
 
 class RunStore:
@@ -215,30 +227,66 @@ class RunStore:
             db.execute("UPDATE jobs SET state=?, error_code=?, updated_at=? WHERE job_id=?", (state, error_code, stamp, job_id))
             db.execute("UPDATE attempts SET state=?, error_code=?, ended_at=? WHERE job_id=? AND attempt=?", (state, error_code, stamp, job_id, row[0]))
 
-    history_sql = """WITH history AS (
+    # Read the effective state as of one instant, even before a write operation
+    # has persisted an expired lease. Legacy runs have no corresponding job.
+    legacy_rows = """SELECT r.run_id, r.created_at, r.status, 'completed' AS state,
+                            json_extract(r.payload, '$.request.algae') AS algae,
+                            1 AS attempt, NULL AS error_code FROM runs r"""
+    history_cte = """WITH effective_jobs AS (
+            SELECT jobs.*, CASE WHEN state IN ('queued','running') AND lease_until < :now
+                       THEN 'interrupted' ELSE state END AS effective_state FROM jobs
+        ), history AS (
             SELECT j.job_id AS run_id, j.created_at,
-                CASE WHEN j.state='completed' THEN r.status ELSE j.state END AS status,
-                j.state, json_extract(j.request_json, '$.algae') AS algae, j.attempt, j.error_code
-            FROM jobs j LEFT JOIN runs r ON r.run_id=j.job_id
-            UNION ALL
-            SELECT r.run_id, r.created_at, r.status, 'completed',
-                json_extract(r.payload, '$.request.algae'), 1, NULL
-            FROM runs r WHERE NOT EXISTS (SELECT 1 FROM jobs j WHERE j.job_id=r.run_id)
-        ) SELECT * FROM history"""
+                CASE WHEN j.effective_state='completed' THEN r.status ELSE j.effective_state END AS status,
+                j.effective_state AS state, json_extract(j.request_json, '$.algae') AS algae,
+                j.attempt, j.error_code
+            FROM effective_jobs j LEFT JOIN runs r ON r.run_id=j.job_id
+            UNION ALL """ + legacy_rows + """
+            WHERE NOT EXISTS (SELECT 1 FROM jobs j WHERE j.job_id=r.run_id)
+        ) """
+    utc_day_sql = 'validated_utc_day(substr(created_at,1,10), date(created_at))'
+
+    def history_counts(self, status, algae):
+        """Aggregate a committed snapshot without creating, migrating or expiring records."""
+        try:
+            self.path.stat()
+        except FileNotFoundError:
+            return []
+        uri = self.path.resolve().as_uri() + '?mode=ro'
+        with closing(sqlite3.connect(uri, uri=True, timeout=5)) as db:
+            db.execute('BEGIN')
+            version = db.execute('PRAGMA user_version').fetchone()[0]
+            if version in (0, 1):
+                tables = db.execute("SELECT name FROM sqlite_schema WHERE type='table'").fetchall()
+                if not tables:
+                    return []
+                cte = 'WITH history AS (' + self.legacy_rows + ') '
+            elif version == 2:
+                cte = self.history_cte
+            else:
+                raise ValueError('Unsupported run store schema version')
+            db.create_function('validated_utc_day', 2, validated_utc_day, deterministic=True)
+            return db.execute(cte + f"""
+                SELECT {self.utc_day_sql} AS utc_day, algae, status, state, count(*) FROM history
+                WHERE (:status IS NULL OR status=:status) AND (:algae IS NULL OR algae=:algae)
+                GROUP BY utc_day, algae, status, state""",
+                dict(now=time.time(), status=status, algae=algae)).fetchall()
 
     def history(self, limit: int = 20, offset: int = 0, status=None, algae=None, since=None, until=None):
         if not 1 <= limit <= 100 or offset < 0:
             raise ValueError('Invalid history page')
-        clauses, params = [], []
-        for column, value, operator in [('status', status, '='), ('algae', algae, '='), ('created_at', since, '>='), ('created_at', until, '<')]:
-            if value is not None:
-                clauses.append(f'{column} {operator} ?')
-                params.append(value)
+        clauses = []
+        params = dict(limit=limit, offset=offset, status=status, algae=algae, since=since, until=until)
+        for column, param, operator in [('status', 'status', '='), ('algae', 'algae', '='),
+                                       (self.utc_day_sql, 'since', '>='), (self.utc_day_sql, 'until', '<=')]:
+            if params[param] is not None:
+                clauses.append(f'{column} {operator} :{param}')
         where = ' WHERE ' + ' AND '.join(clauses) if clauses else ''
-        query = self.history_sql + where + ' ORDER BY created_at DESC, run_id DESC LIMIT ? OFFSET ?'
+        query = self.history_cte + 'SELECT * FROM history' + where + ' ORDER BY created_at DESC, run_id DESC LIMIT :limit OFFSET :offset'
         with self.connection() as db:
             self._expire(db)
-            rows = db.execute(query, (*params, limit, offset)).fetchall()
+            db.create_function('validated_utc_day', 2, validated_utc_day, deterministic=True)
+            rows = db.execute(query, dict(params, now=time.time())).fetchall()
         return [dict(zip(('run_id','created_at','status','state','algae','attempt','error_code'), row)) for row in rows]
 
     def ready(self):

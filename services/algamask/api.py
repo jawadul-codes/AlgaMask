@@ -2,7 +2,7 @@ import sys
 import os
 import sqlite3
 import logging
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from threading import Event, Thread
 from time import perf_counter
 from uuid import uuid4
@@ -307,10 +307,8 @@ def history(request: Request, limit: int = Query(20, ge=1, le=100), offset: int 
             algae: Literal['spirulina','chlorella','blend'] | None = None, since: date | None = None, until: date | None = None):
     if since and until and since > until:
         raise HTTPException(422, 'Start date must be before end date.')
-    if until == date.max:
-        raise HTTPException(422, 'End date is outside supported range.')
-    lower = datetime.combine(since, datetime.min.time(), timezone.utc).isoformat() if since else None
-    upper = datetime.combine(until + timedelta(days=1), datetime.min.time(), timezone.utc).isoformat() if until else None
+    lower = since.isoformat() if since else None
+    upper = until.isoformat() if until else None
     return {"runs": storage(request.app.state.run_store.history, limit, offset, status, algae, lower, upper), "limit": limit, "offset": offset}
 
 

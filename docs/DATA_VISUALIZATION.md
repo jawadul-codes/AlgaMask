@@ -34,12 +34,14 @@ Implemented on main from baseline `9b456e6`, using Flutter-native components and
 | Reports ready | Stored completed report_ready status | Historical malformed records are not independently re-screened |
 | Insufficient data | Stored insufficient_data status | Scientific outcome, not technical failure |
 | Technical failures | Failed or interrupted jobs | Separate from generation_failed |
-| Processing | Queued or running jobs | Not classified as failed |
+| Processing | Queued or running jobs with a current lease | An expired lease counts as interrupted, including before History persists that transition |
 | Algae distribution | Counts by recorded species | Unknown retained |
 | Activity | Counts by UTC date/week/month | Missing timestamps excluded and disclosed |
-| Recorded processing time | Sum of finite stored event durations | ms; excludes browser/network overhead |
+| Recorded processing time | Sum of finite stored event durations | ms; partial coverage includes the timed and total event counts. No durations displays unavailable. A measured zero remains zero |
 | Correction cycles | Maximum recorded correction_attempt | Distinct from job retry attempt |
 | Candidate audit | Existing scalar audit metadata | Unselected does not imply rejected |
+
+History and Analytics apply inclusive UTC calendar-date filters. Both exclude malformed dates from date-filtered results. The summary reads a committed SQLite snapshot, including legacy runs, and can run alongside a reserved writer. A missing database produces an empty summary without creating storage. Corrupt or unsupported stores return a storage error.
 
 Ingredient percentages require complete positive finite masses and a sum within the existing 0.001 g tolerance of total_g. Zero targets have numeric margins but no ratio indicator. Missing targets are never invented. Bars begin at zero; nutrition units use separate views. Exact numeric alternatives are always present. Charts do not modify scientific records, rerun RAG or generate new recipes.
 
