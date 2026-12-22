@@ -1,195 +1,260 @@
 [
   {
+    "id": "overview",
+    "title": "From brief to bench trial",
+    "body": "Formulators choose algae, inclusion, serving mass, flavour, protein source and exclusions. Preflight checks whether the grid can satisfy the requested targets. A completed report includes estimates, controls and evidence. Tasting notes stay in the browser.\n\n**Evidence boundary**\nA paper reports observations in its own food matrix. Applying them to a bar is a hypothesis. Calculated nutrition and shortlisted recipes need lab measurements and controlled tasting. This tool cannot certify allergen absence, safety, clinical benefit or production readiness.",
+    "group": "Overview",
+    "nodes": []
+  },
+  {
     "id": "problem",
     "title": "The problem",
-    "body": "Spirulina and chlorella can give a protein bar a grassy or fishy aftertaste. Adding dates or stronger flavourings changes sugar, energy and texture. A formulator has to decide which trade-offs deserve a kitchen trial.",
-    "group": "Pitch",
+    "body": "Spirulina and chlorella offer alternative protein ingredients. Grassy, muddy or fishy notes can complicate a snack trial. More dates may change sweetness, energy and texture. Finding the original studies, weighing each batch and repeating panel sessions all take time and materials.",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "solution",
     "title": "Our solution",
     "body": "AlgaMask screens ingredient combinations against nutrition targets and exclusions. It shortlists up to three passing recipes and shows which studies inform the masking hypothesis. The shortlist ranks nutritional fit, not predicted taste.",
-    "group": "Pitch",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "why",
     "title": "Why now",
-    "body": "A team can now search a small, reviewed research collection on a laptop and compare candidate formulas in the same session. That makes it practical to check a paper’s limitations before weighing ingredients.",
-    "group": "Pitch",
+    "body": "Teams exploring alternative proteins for sustainability goals can test a narrower question first. Which combinations merit a physical trial? Local retrieval can surface a study and its limitations while a formulator adjusts the brief. Optional local inference selects passages without sending the brief to a hosted model. Environmental impact remains unmeasured.",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "demo",
     "title": "Product demo",
-    "body": "Try a 45 g bar with 3% spirulina and cocoa-spice. Set a sugar ceiling and check feasibility. Open a passing recipe, compare it with its controls and read the cited food matrix. A cookie study can inform a bar trial without proving the result.",
-    "group": "Pitch",
+    "body": "1. Choose spirulina, chlorella or a blend. Try spirulina at 3% with cocoa-spice in a 45 g serving.\n2. Choose a protein source and formulation preferences. Set nutrition targets, exclude ingredients and review the brief.\n3. Check feasibility and run screening. Compare passing candidates with controls, then inspect sources and limitations.\n4. Open the report and revisit the saved experiment in history. Record tasting notes locally after a bench trial.",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "market",
     "title": "Market opportunity",
-    "body": "Our first customers would be small food R&D teams and university labs developing algae-based snacks. To size this market we need to interview formulators about trial volume, ingredient waste and willingness to pay.",
-    "group": "Pitch",
+    "body": "Potential pilot users include snack and protein bar manufacturers, alternative protein companies, food R&D labs, university researchers and ingredient suppliers. Interviews should establish how often teams reformulate and what they would pay to eliminate one trial.",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "business",
     "title": "Business model",
-    "body": "Proposed pilot model: a team subscription for private experiment history, shared ingredient libraries and review workflows. Pricing and demand remain untested.",
-    "group": "Pitch",
+    "body": "Proposals include paid pilots, team subscriptions, contract research and screening, enterprise access and ingredient data partnerships. Regional databases and supermarket collaborations would require separate agreements. Demand and pricing remain untested.",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "traction",
-    "title": "Traction",
-    "body": "The prototype supports screening, saved reports and tasting notes. The activity below includes development runs. We have no verified customer, revenue or adoption figures.",
-    "group": "Pitch",
+    "title": "Engineering traction",
+    "body": "The prototype supports screening, saved reports and tasting notes. The activity below includes development runs. We have no verified customer, revenue or adoption figures. See the paired screening checks and retrieval results under Evaluation.",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "competition",
     "title": "Competition",
-    "body": "Spreadsheets give teams control over calculations. Literature search tools help locate papers. Sensory panels measure consumer response. AlgaMask connects the first two steps and prepares controls for the third.",
-    "group": "Pitch",
+    "body": "Compare a shortlist against manual literature review for traceability, a spreadsheet for calculation control, a general AI assistant for research speed and existing formulation software for constraint handling. Use identical inputs and measure time, citation errors and feasible recipes. No competitive trial has been run.",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "advantage",
     "title": "Unique advantage",
-    "body": "A recommendation carries its evidence location, ingredient form and screening constraints. Matched controls make it possible to ask what changed between the shortlisted bar and its baseline.",
-    "group": "Pitch",
+    "body": "A recommendation carries its evidence location, ingredient form and screening constraints. Matched controls make it possible to ask what changed between the shortlisted bar and its baseline. Exact claim validation and saved stage events support review. Trusted teams can automate the same checks through MCP or n8n.",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "gtm",
     "title": "Go-to-market",
     "body": "Start with food-science teaching labs. Run a supervised comparison against their usual spreadsheet workflow. Measure time to shortlist and the share of candidates that reach a bench trial before proposing paid pilots.",
-    "group": "Pitch",
-    "nodes": []
-  },
-  {
-    "id": "team",
-    "title": "Team",
-    "body": "AlgaMask brings together food research, software engineering and experiment design.",
-    "group": "Pitch",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "vision",
     "title": "Vision",
-    "body": "Give food developers a traceable path from a published sensory observation to a testable formulation and a recorded tasting result.",
-    "group": "Pitch",
-    "nodes": []
-  },
-  {
-    "id": "overview",
-    "title": "Product overview",
-    "body": "Formulators choose algae, inclusion, serving mass, flavour, protein source and exclusions. Preflight checks whether the grid can satisfy the requested targets. A completed report includes estimates, controls and evidence. Tasting notes stay in the browser.",
-    "group": "Product",
+    "body": "Give food developers a traceable path from a published sensory observation to a testable formulation and a recorded tasting result. Extending this approach to other ingredients, matrices and regional markets would require separate evidence and composition review.",
+    "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "features",
     "title": "Feature matrix",
-    "body": "Availability follows the running API and retrieval configuration. Future work is provisional.",
+    "body": "Implementation describes repository support. Runtime observations apply only to this API process. A registered route cannot establish public access or a healthy downstream service.",
     "group": "Product",
     "nodes": []
   },
   {
+    "id": "sourcing",
+    "nodes": [],
+    "group": "Product",
+    "title": "Smart Sourcing",
+    "body": "Concept preview. Select a formulation to compare ingredient quantities with simulated supermarket prices, stock and distances. Nearby-market recommendations and regional inventory APIs would require data partners. There is no live inventory, GPS or checkout. See docs/SMART_SOURCING.md."
+  },
+  {
+    "id": "visualization",
+    "nodes": [],
+    "group": "Product",
+    "title": "Data visualization",
+    "body": "Saved reports expose candidate comparisons and stage events. This guide reads aggregate counts only. Availability of a separate analytics dashboard is unknown for this deployment."
+  },
+  {
     "id": "architecture",
     "title": "System architecture",
-    "body": "Flutter sends typed requests to FastAPI. LangGraph routes Profile, Retrieval, Chemistry, Recipe, Critic and Impact. The Critic checks claims against a protected copy of retrieved evidence and can request one correction per screening. Provider outages stop generation. Open the report timeline to inspect each attempt. SQLite persists jobs and reports. The documentation service keeps publishing state in a separate database.",
-    "group": "Product",
+    "body": "Follow a direct screening request. Open a step to see its boundary. Public denotes a hosting option. Private components belong behind the API. The optional local gateway takes a separate path described under Integrations.\n\nPublic option · Vercel serves the Flutter web build. Dart sends HTTPS requests to a separately hosted API.\n\nAPI boundary · FastAPI validates Pydantic requests and owns job identity, preflight and retry decisions.\n\nPrivate compute · LangGraph coordinates six roles. Local MiniLM and FAISS support search with optional reranking. Chemistry can call local Ollama. Python screens recipes deterministically.\n\nPrivate storage · SQLite holds jobs and results. A sibling publication database isolates drafts. History and scientific reports read saved experiments.",
+    "group": "Architecture",
     "nodes": [
-      "Flutter web",
+      "Flutter / Dart",
       "FastAPI",
-      "Python services",
+      "Six roles",
       "SQLite"
     ]
   },
   {
     "id": "flow",
     "title": "Data flow",
-    "body": "Preflight checks exclusions and targets. Retrieval finds sensory and intervention notes. The Critic verifies claims and recipe arithmetic. Tasting feedback is recorded locally and does not retrain the model.",
-    "group": "Product",
+    "body": "Read down the successful path. Infeasible briefs stop at preflight. A pending job returns 202 for later lookup. Stage exceptions fail an attempt.\n\nValidate inclusion, serving, exclusions and targets before accepting the brief.\n\nCheck feasibility and derive an unmeasured sensory profile.\n\nFind required diagnosis and intervention evidence. Missing coverage stops with insufficient_data.\n\nSelect exact claims. Provider outages block generation. An eligible draft can return once from Critic for correction. Exhaustion yields generation_failed.\n\nScreen the grid or fixed experiment. Critic checks claims, constraints and controls. A control repair returns to Recipe. No match yields insufficient_data.\n\nImpact computes nutrition and coverage for accepted formulas. Persist the scientific result separately from job status.\n\nCompare candidates and open eligible reports from history. Browser tasting notes never train the model.",
+    "group": "Architecture",
     "nodes": [
-      "Bar brief",
-      "Preflight",
-      "Evidence AI",
-      "Report",
-      "Feedback"
+      "Formulation brief",
+      "Preflight and Profile",
+      "Evidence retrieval",
+      "Chemistry",
+      "Recipe and Critic",
+      "Impact and saved result",
+      "Report and feedback"
     ]
   },
   {
     "id": "stack",
     "title": "Technology stack",
     "body": "Flutter and Dart power the client. Python, Uvicorn, FastAPI and Pydantic handle requests. Sentence Transformers and FAISS run local search. SQLite stores experiments. A static web deployment still requires a separately hosted backend.",
-    "group": "Engineering",
-    "nodes": []
-  },
-  {
-    "id": "api",
-    "title": "API reference",
-    "body": "Expand a route for its inputs and response. Screening routes use the local trust boundary and have no per-user authorization. POST /runs supports an Idempotency-Key header for safe retries. Publishing endpoints require a separate admin credential.",
-    "group": "Engineering",
-    "nodes": []
-  },
-  {
-    "id": "data",
-    "title": "Data and privacy",
-    "body": "The team extracts claim summaries, source locations and ingredient composition into reviewed CSV records. A versioned index links notes to source documents. Runtime search uses those snapshots without live scraping. Missing nutrients block dependent targets. This page shows aggregate activity only.",
-    "group": "Engineering",
+    "group": "Architecture",
     "nodes": []
   },
   {
     "id": "ai",
-    "title": "AI and evidence",
-    "body": "Profile, Retrieval, Chemistry, Recipe, Critic and Impact run in sequence. Separate species and intervention queries use metadata filters and cosine similarity. Default explanations reproduce retrieved claims. Optional local Ollama selection must preserve exact text and valid citations. One correction is allowed. Constraints personalize screening without a learned user profile.",
-    "group": "Engineering",
+    "title": "How six roles screen a bar",
+    "body": "The in-process LangGraph supervisor starts fresh typed state for each invocation. Allowed edges control routing. Only Chemistry can call a generative model. One correction budget is shared across a screening. Inspect attempt, decision, reason codes and elapsed time in the saved timeline.\n\nProfile converts a validated RunRequest into settings, warnings and unmeasured sensory categories. Invalid requests stop upstream.\n\nRetrieval queries the local index by species and flavour, checks coverage and seals source records. Missing groups prevent drafting.\n\nChemistry checks selected IDs against the snapshot and reconstructs claims. Invalid selections go to Critic without recipes.\n\nRecipe uses the snapshot and brief to build a deterministic audit, candidates and matched controls. The grid may yield no match.\n\nCritic checks sealed provenance, mass, inclusion, targets and controls. It can request a repair or block unsafe output.\n\nImpact recomputes composition against controls and marks incomplete coverage. A report_ready decision concerns computation alone.",
+    "group": "Scientific intelligence",
+    "nodes": [
+      "Profile",
+      "Retrieval",
+      "Chemistry",
+      "Recipe",
+      "Critic",
+      "Impact"
+    ]
+  },
+  {
+    "id": "rag",
+    "nodes": [],
+    "group": "Scientific intelligence",
+    "title": "Retrieval and ranking",
+    "body": "**What enters the index**\nCurated notes link to source locations, species, food matrices and limitations. The local Torch or ONNX encoder uses sentence-transformers/all-MiniLM-L6-v2. Unit-normalized 384-dimensional vectors make FAISS IndexFlatIP inner products cosine scores. Startup checks snapshot and index hashes, dimensions and counts.\n\n**How a query ranks**\nSeparate diagnosis and intervention queries apply hard metadata filters and cosine floors. Index preparation deduplicates by source ID, location and claim. Keep the strongest cosine across query variants. Dense uses cosine. Hybrid adds BM25 (k1 1.5, b 0.75) with reciprocal rank fusion, summing 1/(60 + rank). Auto uses a cached MS MARCO MiniLM cross-encoder when available. Rerank requires it. When leaders disagree, score up to five candidates. Prefer fewer target species and matrix mismatches. An indirect leader or cosine below 0.35 may trigger one domain expansion. Empty filters stay empty.\n\n**Development example**\n“Which loaf used both algae together in equal amounts?” targets CHK-NUTR-BLEND-WHEAT, SRC-BLEND-WHEAT §2.2 and Tables 4, 6 and 7. The 1:1 blend replaced flour. The reported levels cannot establish a bar dose or superiority over single species. Indirect evidence, pending human review. See tests/fixtures/rag_transfer.json and docs/HYBRID_RETRIEVAL.md."
+  },
+  {
+    "id": "llm",
+    "nodes": [],
+    "group": "Scientific intelligence",
+    "title": "Local evidence selection",
+    "body": "Extractive mode reproduces retrieved material. Optional loopback Ollama runs Llama 3.2 (default llama3.2:latest, supported 1b and 3b tags). Chemistry requests JSON selections constrained to evidence IDs by group. The backend reconstructs exact claims and validates citations, qualifications and model identity. Notes are untrusted data. The project uses existing weights without LoRA or QLoRA training.\n\nTemperature 0, seed 42, context 5,120 tokens, output cap 256. A CPU slot waits up to 45 seconds per worker. Chat reads allow 45 seconds and 256,000 bytes. Invalid output can consume the graph repair budget. An outage has no silent fallback.\n\n/generation/ready separates discovery and residency from a prior successful inference with matching digest. A resident model may restart. Inspect recorded model, token counters, timings and attempts where supplied. This guide never wakes a runner."
+  },
+  {
+    "id": "data",
+    "title": "Data and privacy",
+    "body": "The team extracts claim summaries, source locations and ingredient composition into reviewed CSV records. A versioned index links notes to source documents. Runtime search uses those snapshots without live scraping. Missing nutrients block dependent targets. This page shows aggregate activity only. Ingredient forms join to composition records. Parse and normalize units, validate schema and relationships, then bind the index to the dataset manifest. Evidence extraction and scientific approval are separate gates. Development candidates remain ineligible for release until review and publication checks pass. See docs/DATASET_PUBLICATION.md and docs/EVIDENCE_INTEGRITY.md.",
+    "group": "Data engineering",
     "nodes": []
   },
   {
-    "id": "roadmap",
-    "title": "Roadmap",
-    "body": "Short term — broaden intervention evidence and benchmark difficult queries.\nMid term — compare masked candidates and controls in supervised sensory studies.\nLong term — evaluate shared research workspaces after access controls and validation.",
-    "group": "Engineering",
+    "id": "mcp",
+    "nodes": [],
+    "group": "Integrations",
+    "title": "Research MCP",
+    "body": "Trusted local clients initialize Streamable HTTP, discover tools with tools/list and invoke tools/call. The unauthenticated loopback server calls FastAPI handlers in process. All tools except screening are read-only. Use a fresh UUID as the key (16–128 letters, digits, underscores or hyphens accepted). Invalid schemas fail validation. Unavailable retrieval and missing records return tool errors.\n\n- search_evidence · query (SearchRequest), e.g. {\"query\":{\"query\":\"spirulina grassy off-flavour\",\"top_k\":3}} → hits and source metadata.\n- preflight_formulation · formulation (RunRequest), e.g. {\"formulation\":{\"algae\":\"spirulina\"}} → feasibility and constraints.\n- screen_formulations · {\"formulation\":{\"algae\":\"spirulina\"},\"idempotency_key\":\"<new UUID>\"} → saved result or pending ID in development mode. Replay identical input and key after interruption. Changed input conflicts.\n- get_run · {\"run_id\":\"<returned UUID>\"} → stored result and stage events.\n- get_report · {\"run_id\":\"<returned UUID>\"} → eligible HTML as text. See docs/MCP.md."
+  },
+  {
+    "id": "automation",
+    "nodes": [
+      "Authenticated brief",
+      "Readiness and preflight",
+      "Idempotent submission",
+      "Poll if pending",
+      "Verify result and report",
+      "Receipt"
+    ],
+    "group": "Integrations",
+    "title": "Self-hosted n8n",
+    "body": "Workflow source · automation/n8n/workflows/algamask-screening.json. Keep the editor private.\n\nAuthenticate the webhook and check declared length plus compact UTF-8 JSON up to 16,384 bytes.\n\nCheck development health and storage before formulation preflight. Return blocked for infeasible requests.\n\nSubmit with the original request ID. Retry network errors or 429, 502 and 504 once for preflight or submission, twice elsewhere.\n\nOn 202 retain the job ID. Wait at least three seconds, honor Retry-After and stop at 40 polls or 120 seconds. Preserve IDs for recovery.\n\nRead the saved result, inspect scientific eligibility and verify requested HTML. Completed automation can still mean insufficient_data. Partial results retain the saved run.\n\nRecord receipt metadata. Launcher defaults disable execution payload saves and set pruning to 72 hours and 500 records. See docs/N8N_LIVE.md."
+  },
+  {
+    "id": "gateway",
+    "nodes": [],
+    "group": "Integrations",
+    "title": "Integrated screening gateway",
+    "body": "With ALGAMASK_SCREENING_GATEWAY=1 the browser-facing POST /runs maps a supplied key to a stable UUID and sends an authenticated envelope to n8n. Its separate private worker runs the screen against shared storage. The gateway reopens the saved result through MCP get_run. Pointing the worker back at the gateway would recurse. The gateway budget is 110 seconds, shorter than the workflow polling window. Reconcile pending results with the same key. Hosted extractive screening does not imply this stack is running."
+  },
+  {
+    "id": "analytics",
+    "title": "System status",
+    "body": "Run totals come from saved records. Job states describe the latest attempt. Counts can include tests and retries. Unique users are unavailable because the application has no account registry.",
+    "group": "Live system status",
     "nodes": []
   },
   {
     "id": "scale",
-    "title": "Performance and scale",
-    "body": "Designed for individual lab sessions. The process reuses its loaded embedding model and index. Screening has a finite search budget. Multi-user capacity is unmeasured. Before scaling, benchmark concurrent runs, model latency and SQLite write contention.",
-    "group": "Engineering",
+    "title": "Historical measurements",
+    "body": "Development results only. The reports below describe the methods and hardware. Host load, caches and sample selection limit comparisons. These measurements establish neither deployment latency nor sensory validity.\n\n**Retrieval · docs/HYBRID_RETRIEVAL.md, 18 December 2026**\nWarm CPU ONNX, dev.11, 38 filtered questions and 18 tuning paraphrases with one designated passage each. MRR uses 20 hits. Reranking raised recall while increasing tail latency.\n\n**Screening · docs/INTEGRITY_RESULTS.md**\n30 warm local CPU hybrid extractive screens per build, bypassing HTTP. Median 212.617 → 193.778 ms. All 30 matched baseline recipes and nutrition. A separate 24-case injected fault suite exercised recovery and blocked outcomes.\n\n**Generation · docs/LOCAL_LLM_RESULTS.md**\nWindows i5-8400, Llama 3.2, 11 paired requests per mode. Original Ollama validated 0/11 on first pass and timed out eight times. Constrained selection validated citations and groups in 11/11, selecting 33 of 88 notes. Subsequent ten Chemistry decisions had median 25.030 → 6.015 s. Extractive median was 0.0011 s. Offload differed and failures count toward timings.\n\n**Integration checks**\nOne B01 local webhook scenario moved from HTTP 502 to verified report_ready HTML on the corrected export (docs/N8N_LIVE.md, ONNX backend f86f8f3). tools/check_mcp.py exercises five tools against temporary storage. A smoke check cannot establish ongoing uptime.",
+    "group": "Evaluation",
     "nodes": []
   },
   {
     "id": "security",
     "title": "Security",
-    "body": "The server checks publication access on every request. Only an administrator can change the draft or schedule. Local screening endpoints assume a trusted network. A public deployment must isolate those endpoints and use HTTPS. Public team contacts are visible while published.",
-    "group": "Engineering",
+    "body": "The server checks publication access on every request. Only an administrator can change the draft or schedule. Local screening endpoints assume a trusted network. A public deployment must isolate those endpoints and use HTTPS. Public team contacts are visible while published. Local screening and history lack per-user authorization. Restrict network access and retain SQLite and backups according to lab policy. The editor uses separate environment keys, optimistic revisions and private drafts. Published contacts and downloaded copies can outlive access changes.",
+    "group": "Governance",
     "nodes": []
   },
   {
-    "id": "analytics",
-    "title": "Live analytics",
-    "body": "Run totals come from saved records. Job states describe the latest attempt. Counts can include tests and retries. Unique users are unavailable because the application has no account registry.",
-    "group": "Engineering",
+    "id": "roadmap",
+    "title": "Proposed next steps",
+    "body": "Short term · Test deployment recovery, refine the interface and evaluate unseen questions.\n\nMedium term · Review more studies, expand ingredient coverage, design blinded tasting workflows and explore supermarket partnerships.\n\nLong term · Validate additional foods with regional composition data and commercial research partners.",
+    "group": "Business and roadmap",
+    "nodes": []
+  },
+  {
+    "id": "team",
+    "title": "Team",
+    "body": "AlgaMask brings together food research, software engineering and experiment design.",
+    "group": "Team",
     "nodes": []
   },
   {
     "id": "contributors",
     "title": "Contributors",
     "body": "See the team directory for published profiles and contact details.",
-    "group": "Engineering",
+    "group": "Team",
+    "nodes": []
+  },
+  {
+    "id": "api",
+    "title": "API reference",
+    "body": "Expand a route for its inputs and response. Screening routes use the local trust boundary and have no per-user authorization. POST /runs supports an Idempotency-Key header for safe retries. Publishing endpoints require a separate admin credential. Example GET /health in mock mode → {\"status\":\"ok\",\"mode\":\"mock\",\"version\":\"0.2.0\",\"retrieval\":\"disabled\"}. POST /runs/preflight accepts {\"algae\":\"spirulina\"} in development. For screening, retain the original key and body on retry. HTTP 202 means pending, 404 missing, 409 conflict, 422 invalid or blocked, 503 unavailable. Expand operations for declared responses. Swagger requires trusted backend access.",
+    "group": "Technical reference",
     "nodes": []
   },
   {
     "id": "changes",
     "title": "Changelog",
-    "body": "December 2026 — expanded the evidence corpus and introduced guided experiment setup.\nNovember 2026 — added higher-protein screening and additional validation checks.\nOctober 2026 — introduced local evidence retrieval and persistent reports.",
-    "group": "Engineering",
+    "body": "Repository milestones in development order\n\n- 0f0b1d2 · Expanded recipe screening\n- 365dab8 · Scheduled field guide\n- 80574cc · Hybrid retrieval and reranking\n- b876c60 · Six-stage LangGraph\n- 4fc8127 · Evidence sealing and bounded recovery\n- 526f24b · MCP server\n- d8b7e59 · n8n workflow\n- f86f8f3 · Constrained Llama selection\n- 05f5768 · Ollama response validation\n- 02f9d37 · Workflow validation\n- 3ef4f7f · Optional integrated gateway\n- 72fea6b · Supermarket comparison preview",
+    "group": "Changelog",
     "nodes": []
   }
 ]

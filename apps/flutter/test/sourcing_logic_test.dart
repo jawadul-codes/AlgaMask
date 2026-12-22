@@ -138,7 +138,8 @@ void main() {
       final mapper = IngredientMapper(sample.mappings);
       expect(mapper.map('IF-SPI-PWD')!.canonicalName, 'Spirulina powder');
       expect(mapper.map('IF-CHL-PWD')!.canonicalName, 'Chlorella powder');
-      expect(mapper.map('IF-ORANGE-PEEL')!.form, 'dried');
+      expect(mapper.map('IF-ORANGE-PEEL')!.form, 'raw');
+      expect(mapper.map('IF-ORANGE-PEEL')!.canonicalName, 'Raw orange peel');
       expect(mapper.map('IF-VAN-EXT')!.productFamily, 'vanilla_extract');
       expect(mapper.map('IF-MP-WHEY-AU')!.productFamily, 'whey_unflavoured');
       expect(
@@ -183,6 +184,39 @@ void main() {
           ),
           formulation: option('S1', [
             ['IF-OAT-DRY', 20],
+          ]),
+        ),
+        isFalse,
+      );
+      expect(
+        canOfferSourcing(
+          result: recipeResult(
+            formulations: [
+              option('S1', [
+                ['IF-OAT-DRY', 20],
+              ]),
+            ],
+            status: 'insufficient_data',
+          ),
+          formulation: option('S1', [
+            ['IF-OAT-DRY', 20],
+          ]),
+        ),
+        isFalse,
+      );
+      expect(
+        canOfferSourcing(
+          result: recipeResult(
+            formulations: [
+              option('S1', [
+                ['IF-OAT-DRY', 20],
+                ['IF-OAT-DRY', 10],
+              ]),
+            ],
+          ),
+          formulation: option('S1', [
+            ['IF-OAT-DRY', 20],
+            ['IF-OAT-DRY', 10],
           ]),
         ),
         isFalse,
@@ -261,7 +295,7 @@ void main() {
 
       final unknown = clone();
       (unknown['products'] as List).first['package_price_bdt'] = null;
-      expect(parseCatalogue(unknown).products.first.packagePriceBdt, isNull);
+      expect(parseCatalogue(unknown).products.first.packagePricePoisha, isNull);
 
       final unit = clone();
       (unit['products'] as List).first['package_unit'] = 'ml';

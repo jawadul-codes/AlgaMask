@@ -87,6 +87,11 @@ class SupermarketCard extends StatelessWidget {
                   '${quote.missingCount} ingredient${quote.missingCount == 1 ? '' : 's'} unavailable',
                   style: algaType(14, color: AlgaColors.amber),
                 ),
+              if (quote.unknownPriceCount > 0)
+                Text(
+                  '${quote.unknownPriceCount} available item${quote.unknownPriceCount == 1 ? '' : 's'} ${quote.unknownPriceCount == 1 ? 'has' : 'have'} an unknown price. The known subtotal excludes ${quote.unknownPriceCount == 1 ? 'that item' : 'those items'} and is not a cheaper complete basket.',
+                  style: algaType(13, color: AlgaColors.amber, height: 1.35),
+                ),
               const SizedBox(height: 12),
               Text(costLabel, style: algaType(13, color: AlgaColors.muted)),
               Text(

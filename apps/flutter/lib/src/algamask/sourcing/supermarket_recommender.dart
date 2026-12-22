@@ -1,6 +1,7 @@
 import 'sourcing_models.dart';
 
 /// Deterministic supermarket ranking. Incomplete baskets never beat complete ones.
+/// Unknown prices never create a cost advantage.
 class SupermarketRecommender {
   const SupermarketRecommender();
 
@@ -35,6 +36,9 @@ class SupermarketRecommender {
             : 'Best estimated basket',
         differences: _completeDifferences(complete, winner),
         tiedSupermarketIds: tied,
+        explanation: tied.length > 1
+            ? 'Complete baskets have the same illustrative purchase cost. The supermarket name is used only as a deterministic tie-break.'
+            : 'Fully available and fully priced baskets are preferred. The lowest complete illustrative purchase cost is recommended.',
       );
     }
 
@@ -44,22 +48,30 @@ class SupermarketRecommender {
       return SourcingRecommendation(
         quotes: quotes,
         label: 'No complete basket available',
+        explanation:
+            'No example supermarket can supply the selected recipe ingredients.',
       );
     }
-    final tied = [
+
+    final comparable = [
       for (final quote in partial)
-        if (quote.availableCount == winner.availableCount &&
-            quote.availableItemsSubtotalPoisha ==
-                winner.availableItemsSubtotalPoisha)
-          quote.supermarket.id,
+        if (_samePartialRank(quote, winner)) quote,
     ];
+    final tied = [for (final quote in comparable) quote.supermarket.id];
+    final uncertain = _priceComparisonUncertain(partial, winner);
+    final label = winner.availableCount == winner.requiredCount
+        ? (uncertain
+              ? 'Most ingredients available · price comparison incomplete'
+              : 'Most ingredients available')
+        : (uncertain
+              ? 'Best partial match · price comparison incomplete'
+              : 'Best partial match');
     return SourcingRecommendation(
       quotes: quotes,
       supermarketId: winner.supermarket.id,
-      label: winner.availableCount == winner.requiredCount
-          ? 'Most ingredients available'
-          : 'Best partial match',
+      label: label,
       tiedSupermarketIds: tied,
+      explanation: _partialExplanation(winner, uncertain),
     );
   }
 
@@ -74,14 +86,63 @@ class SupermarketRecommender {
   int _comparePartial(SupermarketQuote a, SupermarketQuote b) {
     final coverage = b.availableCount.compareTo(a.availableCount);
     if (coverage != 0) return coverage;
-    final aCost = a.availableItemsSubtotalPoisha;
-    final bCost = b.availableItemsSubtotalPoisha;
-    if (aCost != null && bCost != null && aCost != bCost) {
-      return aCost.compareTo(bCost);
+
+    final completeness = a.unknownPriceCount.compareTo(b.unknownPriceCount);
+    if (completeness != 0) return completeness;
+
+    if (_canComparePartialCosts(a, b)) {
+      final aCost = a.availableItemsSubtotalPoisha;
+      final bCost = b.availableItemsSubtotalPoisha;
+      if (aCost != null && bCost != null && aCost != bCost) {
+        return aCost.compareTo(bCost);
+      }
     }
-    if (aCost == null && bCost != null) return 1;
-    if (aCost != null && bCost == null) return -1;
     return a.supermarket.name.compareTo(b.supermarket.name);
+  }
+
+  bool _samePartialRank(SupermarketQuote a, SupermarketQuote b) {
+    if (a.availableCount != b.availableCount) return false;
+    if (a.unknownPriceCount != b.unknownPriceCount) return false;
+    if (!_sameAvailableSet(a, b)) return false;
+    if (_canComparePartialCosts(a, b)) {
+      return a.availableItemsSubtotalPoisha == b.availableItemsSubtotalPoisha;
+    }
+    return true;
+  }
+
+  bool _sameAvailableSet(SupermarketQuote a, SupermarketQuote b) {
+    if (a.lines.isEmpty && b.lines.isEmpty) return true;
+    final left = a.availableIngredientIds;
+    final right = b.availableIngredientIds;
+    return left.length == right.length && left.containsAll(right);
+  }
+
+  bool _canComparePartialCosts(SupermarketQuote a, SupermarketQuote b) {
+    if (!_sameAvailableSet(a, b)) return false;
+    if (a.unknownPriceCount != 0 || b.unknownPriceCount != 0) return false;
+    return a.availableItemsSubtotalPoisha != null &&
+        b.availableItemsSubtotalPoisha != null;
+  }
+
+  bool _priceComparisonUncertain(
+    List<SupermarketQuote> partial,
+    SupermarketQuote winner,
+  ) {
+    for (final quote in partial) {
+      if (quote.supermarket.id == winner.supermarket.id) continue;
+      if (quote.availableCount != winner.availableCount) continue;
+      if (!_canComparePartialCosts(quote, winner)) return true;
+    }
+    return winner.unknownPriceCount > 0;
+  }
+
+  String _partialExplanation(SupermarketQuote winner, bool uncertain) {
+    final coverage =
+        'No complete basket is available. Ranking prefers higher ingredient coverage, then greater price completeness.';
+    if (winner.unknownPriceCount > 0 || uncertain) {
+      return '$coverage Unknown prices are not treated as zero and are not used to claim a cheaper basket. This is not a complete recipe purchase.';
+    }
+    return '$coverage Available-item costs are compared only when the same ingredients are fully priced. This is not a complete recipe purchase.';
   }
 
   List<PriceDifference> _completeDifferences(

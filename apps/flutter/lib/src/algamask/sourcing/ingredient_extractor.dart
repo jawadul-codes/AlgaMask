@@ -23,11 +23,13 @@ bool canOfferSourcing({
   if (result['status'] != 'report_ready') return false;
   final ingredients = formulation['ingredients'];
   if (ingredients is! List || ingredients.isEmpty) return false;
+  final seen = <String>{};
   for (final item in ingredients) {
     if (item is! Map) return false;
     final id = item['ingredient_id'];
     final grams = item['grams'];
     if (id is! String || id.trim().isEmpty) return false;
+    if (!seen.add(id)) return false;
     if (grams is! num || !grams.isFinite || grams <= 0) return false;
   }
   return true;

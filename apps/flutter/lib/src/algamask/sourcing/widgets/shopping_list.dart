@@ -98,7 +98,7 @@ class ShoppingListPanel extends StatelessWidget {
     return [
       required,
       'Buy: ${line.packageCount} × ${offer.packageSize.toStringAsFixed(offer.packageSize % 1 == 0 ? 0 : 1)} ${offer.packageUnit} · ${offer.productName}',
-      'Illustrative package price: ${formatBdtFromPoisha(offer.packagePriceBdt == null ? null : offer.packagePriceBdt! * 100)}',
+      'Illustrative package price: ${formatBdtFromPoisha(offer.packagePricePoisha)}',
       'Estimated purchase cost: ${formatBdtFromPoisha(line.purchaseCostPoisha)}',
       'Estimated recipe usage: ${formatBdtFromPoisha(line.usageCostPoisha)}',
       if (line.remainingGrams != null)

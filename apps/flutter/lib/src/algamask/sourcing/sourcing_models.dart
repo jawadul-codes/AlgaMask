@@ -107,7 +107,9 @@ class ProductOffer {
     required this.packageUnit,
     required this.availability,
     required this.isSimulated,
-    this.packagePriceBdt,
+    this.packagePricePoisha,
+    this.form,
+    this.productFamily,
   });
 
   final String productId;
@@ -116,11 +118,14 @@ class ProductOffer {
   final String productName;
   final double packageSize;
   final String packageUnit;
-  final int? packagePriceBdt;
+  /// Integer poisha. Null means the simulated price is unknown.
+  final int? packagePricePoisha;
   final AvailabilityStatus availability;
   final bool isSimulated;
+  final String? form;
+  final String? productFamily;
 
-  bool get hasKnownPrice => packagePriceBdt != null;
+  bool get hasKnownPrice => packagePricePoisha != null;
 }
 
 class AlternativeMarket {
@@ -219,6 +224,10 @@ class SupermarketQuote {
 
   int get requiredCount => lines.length;
   bool get isComplete => kind == BasketKind.complete;
+  Set<String> get availableIngredientIds => {
+    for (final line in lines)
+      if (line.isAvailable) line.ingredient.ingredientId,
+  };
   List<LineQuote> get missingLines =>
       lines.where((line) => !line.isAvailable).toList();
 }
@@ -242,6 +251,7 @@ class SourcingRecommendation {
     this.supermarketId,
     this.differences = const [],
     this.tiedSupermarketIds = const [],
+    this.explanation,
   });
 
   final List<SupermarketQuote> quotes;
@@ -249,6 +259,7 @@ class SourcingRecommendation {
   final String label;
   final List<PriceDifference> differences;
   final List<String> tiedSupermarketIds;
+  final String? explanation;
 
   SupermarketQuote? get recommended {
     if (supermarketId == null) return null;

@@ -6,7 +6,7 @@ const conceptPreviewShort =
     'Concept preview · Prices and availability are illustrative. Live supermarket integration is planned.';
 
 const conceptPreviewExpanded =
-    'AlgaMask is exploring supermarket partnerships to connect formulation screening with ingredient sourcing. The prices, stock information and market locations shown here are simulated for demonstration.';
+    'AlgaMask is exploring supermarket partnerships to connect formulation screening with ingredient sourcing. The prices, stock information and market locations shown here are simulated for demonstration. No live inventory is queried and no GPS location is collected.';
 
 class SimulationNotice extends StatelessWidget {
   const SimulationNotice({super.key, this.expanded = true});

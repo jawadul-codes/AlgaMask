@@ -12,7 +12,7 @@ Future<void> main() async {
     final origin = apiBase.trim().replaceFirst(RegExp(r'/+$'), '');
     final target = Uri.base
         .resolve('$origin$path')
-        .replace(fragment: Uri.base.fragment);
+        .replace(query: Uri.base.query, fragment: Uri.base.fragment);
     if ((Uri.base.scheme == 'http' || target.scheme == 'https') &&
         target.origin != Uri.base.origin &&
         await launchUrl(target, webOnlyWindowName: '_self')) {
