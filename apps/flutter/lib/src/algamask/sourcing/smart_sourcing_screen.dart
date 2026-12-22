@@ -20,12 +20,16 @@ class SmartSourcingScreen extends StatefulWidget {
     required this.formulation,
     this.repository,
     this.engine,
+    this.onNew,
+    this.onHistory,
   });
 
   final Map<String, dynamic> result;
   final Map formulation;
   final SourcingRepository? repository;
   final SourcingEngine? engine;
+  final VoidCallback? onNew;
+  final VoidCallback? onHistory;
 
   @override
   State<SmartSourcingScreen> createState() => _SmartSourcingScreenState();
@@ -105,12 +109,19 @@ class _SmartSourcingScreenState extends State<SmartSourcingScreen> {
     return quotes.isEmpty ? null : quotes.first;
   }
 
+  Future<void> _leaveThen(VoidCallback? action) async {
+    final navigator = Navigator.of(context);
+    final popped = await navigator.maybePop();
+    if (!popped || !mounted) return;
+    action?.call();
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlgaShell(
       selected: 'new',
-      onNew: () => Navigator.of(context).maybePop(),
-      onHistory: () => Navigator.of(context).maybePop(),
+      onNew: () => _leaveThen(widget.onNew),
+      onHistory: () => _leaveThen(widget.onHistory),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(28, 24, 28, 64),
         child: Center(

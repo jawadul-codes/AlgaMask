@@ -16,10 +16,14 @@ class ReportView extends StatelessWidget {
     required this.result,
     required this.reportUri,
     this.onAdjust,
+    this.onNewExperiment,
+    this.onOpenHistory,
   });
   final Map<String, dynamic> result;
   final Uri reportUri;
   final VoidCallback? onAdjust;
+  final VoidCallback? onNewExperiment;
+  final VoidCallback? onOpenHistory;
 
   String number(dynamic value, {int decimals = 1}) =>
       value is num ? value.toStringAsFixed(decimals) : 'unknown';
@@ -253,6 +257,8 @@ class ReportView extends StatelessWidget {
           key: ValueKey('sourcing-${result['run_id']}-${selected['id']}'),
           result: result,
           formulation: Map<String, dynamic>.from(selected),
+          onNew: onNewExperiment ?? onAdjust,
+          onHistory: onOpenHistory,
         ),
       ),
     );

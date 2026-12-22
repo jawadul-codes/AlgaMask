@@ -204,6 +204,8 @@ class _InputScreenState extends State<InputScreen> {
                       result: result!,
                       reportUri: client.reportUrl(result!['run_id'] as String),
                       onAdjust: newExperiment,
+                      onNewExperiment: newExperiment,
+                      onOpenHistory: openHistory,
                     ),
                   ],
                 ),

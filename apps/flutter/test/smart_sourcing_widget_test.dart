@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:algamask/src/algamask/history_screen.dart';
-import 'package:algamask/src/algamask/input_screen.dart';
 import 'package:algamask/src/algamask/report_view.dart';
 import 'package:algamask/src/algamask/sourcing/sample_sourcing_repository.dart';
 import 'package:algamask/src/algamask/sourcing/smart_sourcing_screen.dart';
@@ -436,10 +435,119 @@ void main() {
     expect(find.text('Recipe option 1'), findsWidgets);
   });
 
-  testWidgets('G30 existing New Experiment navigation is preserved', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: InputScreen()));
-    await tester.pump();
-    expect(find.text('New experiment'), findsWidgets);
+  testWidgets('G30 header History from Smart Sourcing returns to history list', (
+    tester,
+  ) async {
+    final client = _HistorySourcingClient();
+    await tester.pumpWidget(MaterialApp(home: HistoryScreen(client: client)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('spirulina · report ready'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Find ingredients'));
+    await tester.tap(find.text('Find ingredients'));
+    await tester.pumpAndSettle();
+    expect(find.text('Smart Sourcing'), findsOneWidget);
+    await tester.tap(find.byTooltip('Experiment history'));
+    await tester.pumpAndSettle();
+    expect(find.text('Smart Sourcing'), findsNothing);
+    expect(find.text('Reopen a report or inspect a saved attempt.'), findsOneWidget);
+    expect(find.text('Find ingredients'), findsNothing);
+  });
+
+  testWidgets('G31 header New experiment from Smart Sourcing leaves the report', (
+    tester,
+  ) async {
+    var startedNew = false;
+    final result = sourcingResult();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ReportView(
+              result: result,
+              reportUri: Uri.parse('http://localhost/report'),
+              onNewExperiment: () => startedNew = true,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.ensureVisible(find.text('Find ingredients').first);
+    await tester.tap(find.text('Find ingredients').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Smart Sourcing'), findsOneWidget);
+    await tester.tap(find.byTooltip('New experiment'));
+    await tester.pumpAndSettle();
+    expect(find.text('Smart Sourcing'), findsNothing);
+    expect(startedNew, isTrue);
+  });
+
+  testWidgets(
+    'G33 header New experiment from history-opened sourcing starts a new experiment',
+    (tester) async {
+      var startedNew = false;
+      final client = _HistorySourcingClient();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () async {
+                  final requestedNew = await Navigator.of(context).push<bool>(
+                    MaterialPageRoute<bool>(
+                      builder: (_) => HistoryScreen(client: client),
+                    ),
+                  );
+                  if (requestedNew == true) startedNew = true;
+                },
+                child: const Text('Open history'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open history'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('spirulina · report ready'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Find ingredients'));
+      await tester.tap(find.text('Find ingredients'));
+      await tester.pumpAndSettle();
+      expect(find.text('Smart Sourcing'), findsOneWidget);
+      await tester.tap(find.byTooltip('New experiment'));
+      await tester.pumpAndSettle();
+      expect(find.text('Smart Sourcing'), findsNothing);
+      expect(find.text('Open history'), findsOneWidget);
+      expect(startedNew, isTrue);
+    },
+  );
+
+  testWidgets('G32 header History from a report opens experiment history', (
+    tester,
+  ) async {
+    var openedHistory = false;
+    final result = sourcingResult();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ReportView(
+              result: result,
+              reportUri: Uri.parse('http://localhost/report'),
+              onOpenHistory: () => openedHistory = true,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.ensureVisible(find.text('Find ingredients').first);
+    await tester.tap(find.text('Find ingredients').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Smart Sourcing'), findsOneWidget);
+    await tester.tap(find.byTooltip('Experiment history'));
+    await tester.pumpAndSettle();
+    expect(find.text('Smart Sourcing'), findsNothing);
+    expect(openedHistory, isTrue);
   });
 
   testWidgets('H integrity: sourcing does not change nutrition or submit a run', (

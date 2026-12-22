@@ -148,6 +148,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     selected!['run_id'] as String,
                   ),
                   onAdjust: () => Navigator.of(context).pop(true),
+                  onNewExperiment: () => Navigator.of(context).pop(true),
+                  onOpenHistory: () => setState(() => selected = null),
                 ),
               ] else ...[
                 SegmentedButton<bool>(segments: const [ButtonSegment(value:false,label:Text('Experiments')),ButtonSegment(value:true,label:Text('Analytics'))],selected:{analytics},onSelectionChanged:(v)=>setState(()=>analytics=v.first)),

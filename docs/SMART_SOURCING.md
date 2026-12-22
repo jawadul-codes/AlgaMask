@@ -41,7 +41,9 @@ report includes **Find ingredients**. The action is omitted when:
 - the formulation is a comparison control
 
 Opening Smart Sourcing does not submit a new experiment, repeat retrieval or
-invoke generation. Back navigation returns to the original report.
+invoke generation. Back navigation returns to the original report. Header
+**New experiment** starts a new experiment, and header **History** opens
+experiment history.
 
 ## Ingredient extraction
 
