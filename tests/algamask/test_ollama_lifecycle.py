@@ -61,7 +61,8 @@ def test_live_lifecycle(monkeypatch):
         sock.bind(("127.0.0.1", 0))
         host = f"127.0.0.1:{sock.getsockname()[1]}"
     env = dict(os.environ, OLLAMA_HOST=host, OLLAMA_NO_CLOUD="1")
-    settings = Settings(mode="development", generation_provider="ollama", ollama_url="http://" + host)
+    settings = Settings(mode="development", generation_provider="ollama", ollama_url="http://" + host,
+                        embedding_backend=os.getenv("ALGAMASK_EMBEDDING_BACKEND", "torch"))
     runtime = RetrievalRuntime(settings)
     monkeypatch.setattr(app.state, "retrieval_runtime", runtime)
     client = TestClient(app)

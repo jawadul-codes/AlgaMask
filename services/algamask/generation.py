@@ -8,6 +8,7 @@ import json
 import re
 from enum import StrEnum
 from http.client import HTTPException
+from threading import BoundedSemaphore
 from urllib.error import HTTPError, URLError
 from typing import Annotated, Literal, Protocol
 from urllib.parse import urlparse
@@ -212,6 +213,11 @@ class InvalidConfiguration:
         raise GenerationError(Failure.CONFIG, "Invalid generation configuration")
 
 
+# One CPU runner per worker. Queue locally so a second screening does not
+# spend its entire socket timeout waiting behind another model call.
+_chat_slot = BoundedSemaphore(1)
+
+
 class OllamaProvider:
     name, method = "ollama", "model_assisted"
 
@@ -321,7 +327,12 @@ class OllamaProvider:
                 "options": OPTIONS}
         request = Request(f"{self.base_url}/api/chat", data=json.dumps(body).encode(),
                           headers={"Content-Type": "application/json"}, method="POST")
-        result = self._read(request, 45, 256_000)
+        if not _chat_slot.acquire(timeout=45):
+            raise GenerationError(Failure.TIMEOUT, "Local generation queue is busy")
+        try:
+            result = self._read(request, 45, 256_000)
+        finally:
+            _chat_slot.release()
         if result.get("done_reason") == "length":
             raise GenerationError(Failure.CONTEXT, "Generation reached token limit")
         if result.get("done") is not True or result.get("done_reason", "stop") != "stop":
