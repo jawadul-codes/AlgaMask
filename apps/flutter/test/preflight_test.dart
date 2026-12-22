@@ -11,6 +11,36 @@ http.Response ready() => http.Response(
 );
 
 void main() {
+  for (final status in [502, 503, 504]) {
+    test('recover from gateway $status once with the same brief', () async {
+      final requests = <String>[];
+      final client = ApiClient(
+        client: MockClient((request) async {
+          requests.add(request.body);
+          if (requests.length == 1)
+            return http.Response('<html>starting</html>', status);
+          return ready();
+        }),
+      );
+      addTearDown(client.close);
+      expect((await client.preflight({'serving_g': 44}))['can_run'], true);
+      expect(requests.length, 2);
+      expect(requests.first, requests.last);
+    });
+  }
+
+  test('persistent gateway outage stops after two attempts', () async {
+    var calls = 0;
+    final client = ApiClient(
+      client: MockClient((_) async {
+        calls++;
+        return http.Response('', 502);
+      }),
+    );
+    addTearDown(client.close);
+    await expectLater(client.preflight({}), throwsA(isA<ApiFailure>()));
+    expect(calls, 2);
+  });
   for (final delay in [20, 65]) {
     testWidgets('preflight recovers from a ${delay}s first response', (
       tester,

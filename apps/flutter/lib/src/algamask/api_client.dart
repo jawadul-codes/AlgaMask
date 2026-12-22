@@ -134,6 +134,15 @@ class ApiClient {
             .send(request)
             .then(http.Response.fromStream)
             .timeout(preflightTimeout);
+        // A sleeping host may return a proxy page before FastAPI starts.
+        // Only replay read-only checks. Respect explicit application failures.
+        if (attempt == 0 &&
+            const {502, 503, 504}.contains(response.statusCode) &&
+            !response.headers.containsKey('retry-after') &&
+            !response.body.trimLeft().startsWith('{')) {
+          await Future<void>.delayed(const Duration(seconds: 2));
+          continue;
+        }
         final data = _validateCheck(response);
         _checks.remove(body);
         if (_checks.length >= 16) _checks.remove(_checks.keys.first);
@@ -148,6 +157,10 @@ class ApiClient {
           throw ApiFailure('The backend timed out twice. Please check again.');
         }
       } on http.ClientException {
+        if (attempt == 0 && !_closed) {
+          await Future<void>.delayed(const Duration(seconds: 2));
+          continue;
+        }
         throw ApiFailure(
           'Cannot reach the backend. Check your connection and try again.',
         );
