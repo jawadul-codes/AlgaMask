@@ -2,6 +2,42 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const {chromium} = require('playwright-core');
+const widths = [320, 360, 375, 390, 768, 1024, 1366, 1440, 1920];
+
+async function privateTeamChecks(browser, url, photo) {
+  const reader = await browser.newPage();
+  const privateValues = ['Isolated QA', 'a'.repeat(60) + '@example.org', 'Test ' + 'A'.repeat(90), photo];
+  const check = text => {
+    for (const value of privateValues) assert.ok(!text.includes(value), 'Private profile leaked');
+  };
+  for (const path of ['', '/data', '/access', '/admin/state']) {
+    const response = await reader.request.get(url + path);
+    assert.equal(response.status(), path === '/admin/state' ? 401 : 200);
+    check(await response.text());
+  }
+  await reader.goto(url);
+  await reader.waitForSelector('#team');
+  check(await reader.content());
+  const [file] = await Promise.all([reader.waitForEvent('download'), reader.click('[data-action=markdown]')]);
+  check(await fs.readFile(await file.path(), 'utf8'));
+  await reader.evaluate(() => { window.print = () => { window.printHTML = document.body.innerHTML; }; });
+  await reader.click('[data-action=pdf]');
+  await reader.waitForFunction(() => window.printHTML !== undefined);
+  check(await reader.evaluate(() => window.printHTML));
+
+  // Exercise populated reader markup and export in this tab only, without publishing a profile.
+  await reader.route('**/docs/data?*', async route => {
+    const data = await (await route.fetch()).json();
+    data.page.people = [{name: 'Sample', email: 'sample@example.org', role: 'QA',
+      contribution: 'Browser fixture', photo: ''}];
+    await route.fulfill({json: data});
+  }, {times: 1});
+  await reader.reload();
+  await reader.waitForSelector('#team a[href="mailto:sample@example.org"]');
+  const [sample] = await Promise.all([reader.waitForEvent('download'), reader.click('[data-action=markdown]')]);
+  assert.ok((await fs.readFile(await sample.path(), 'utf8')).includes('Browser fixture'));
+  await reader.close();
+}
 
 async function visibilityChecks(browser, url) {
   const page = await browser.newPage();
@@ -177,7 +213,7 @@ async function check() {
     await page.reload();
     await page.waitForSelector('#ai');
     assert.ok(Math.abs((await page.locator('#ai').boundingBox()).y - 98) < 3);
-    for (const width of [320, 360, 390, 768, 1024, 1366, 1440, 1920]) {
+    for (const width of widths) {
       await page.setViewportSize({width, height: 840});
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     }
@@ -269,6 +305,11 @@ async function check() {
     await page.locator('.person [data-action=down]').first().click();
     assert.equal(await page.locator('.role').last().inputValue(), 'Test');
     await page.locator('.person [data-action=remove]').first().click();
+    await page.setInputFiles('.person input[type=file]', {
+      name: 'sample.png', mimeType: 'image/png', buffer: Buffer.from(sample, 'base64')
+    });
+    await page.waitForSelector('.person img');
+    const photo = await page.locator('.person img').getAttribute('src');
     await action('draft');
     await page.waitForSelector('#message:has-text("Draft saved")');
     await page.selectOption('#mode', 'on');
@@ -277,24 +318,56 @@ async function check() {
     await action('defaults');
     await page.waitForSelector('#message:has-text("Draft refreshed")');
     assert.equal(await page.inputValue('.contribution'), 'Isolated QA');
+    assert.equal(await page.locator('.person img').getAttribute('src'), photo);
+    await privateTeamChecks(browser, url, photo);
+    for (const id of [2, 3]) {
+      await action('member');
+      const member = page.locator('.person').last();
+      await member.locator('.name').fill('QA ' + id);
+      await member.locator('.email').fill('qa' + id + '@example.org');
+      await member.locator('.role').fill('Reviewer');
+    }
     await action('preview');
-    await page.setViewportSize({width: 320, height: 700});
     await page.waitForSelector('#team .card');
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    assert.equal(await page.locator('#team span.portrait').first().textContent(), 'Q2');
+    for (const width of widths) {
+      await page.setViewportSize({width, height: 840});
+      const grid = await page.locator('#team .cards').evaluate(el => {
+        const cards = [...el.children];
+        return {
+          columns: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+          gap: getComputedStyle(el).gap,
+          fits: document.documentElement.scrollWidth === innerWidth &&
+            cards.every(c => c.scrollWidth <= c.clientWidth),
+          portraits: cards.every(c => {
+            const image = c.querySelector('.portrait');
+            return image.offsetWidth === 80 && image.offsetHeight === 80;
+          }),
+          sizes: new Set(cards.map(c => [c.offsetWidth, getComputedStyle(c.querySelector('h3')).font,
+            getComputedStyle(c.querySelector('a')).font].join('|'))).size,
+          heights: new Set(cards.filter(c => c.offsetTop === cards[0].offsetTop).map(c => c.offsetHeight)).size
+        };
+      });
+      assert.deepEqual(grid, {columns: width <= 760 ? 1 : width <= 950 ? 2 : 3,
+        gap: '12px', fits: true, portraits: true, sizes: 1, heights: 1}, 'Team preview ' + width);
+    }
     await action('back');
+    // Keep every fictional profile in the private editor. Exercise publication with a team label.
+    for (let i = 0; i < 3; i++) await page.locator('.person [data-action=remove]').first().click();
     await action('publish');
     await page.waitForSelector('#message:has-text("Edition published")');
     const published = await (await fetch(url + '/data')).json();
-    assert.equal(published.page.people[0].contribution, 'Isolated QA');
+    assert.deepEqual(published.page.people, []);
+    assert.equal(published.page.team, 'Temporary test team');
     const reader = await browser.newPage();
     await reader.goto(url);
-    await reader.waitForSelector('#team .card');
+    await reader.waitForSelector('#team:has-text("Temporary test team")');
     const [teamFile] = await Promise.all([reader.waitForEvent('download'), reader.click('[data-action=markdown]')]);
-    assert.ok((await fs.readFile(await teamFile.path(), 'utf8')).includes('Isolated QA'));
+    assert.ok((await fs.readFile(await teamFile.path(), 'utf8')).includes('Temporary test team'));
     await reader.close();
     await action('restore');
     await page.waitForSelector('#message:has-text("Edition restored")');
-    assert.equal((await (await fetch(url + '/data')).json()).page.people.length, 0);
+    assert.notEqual((await (await fetch(url + '/data')).json()).page.team, 'Temporary test team');
     await action('logout');
     await page.waitForSelector('#key');
     assert.deepEqual(errors, []);

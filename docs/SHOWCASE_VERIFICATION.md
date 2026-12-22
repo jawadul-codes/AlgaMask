@@ -1,4 +1,57 @@
-# Field guide reliability review · 22 December 2026
+# Field guide verification · 22 December 2026
+
+**Production acceptance remains open.** The public frontend lost queries and returned 404 for trailing slashes during the 14:13–14:16 UTC review of main at `596f2ce`. Team Triarchy edition 1 had 33 sections and zero members. No approved profiles or publication authorization were supplied. The checks made no production edits, sign-ins, screening requests or configuration changes.
+
+## Assignment B comparison
+
+| Test | Previous behavior | Updated observation | Expected behavior | Result | Environment | Evidence |
+|---|---|---|---|---|---|---|
+| Reader and editor | Both opened | Both reached Render, 33 reader sections and a sign-in form | Open the correct page | Pass | Production | Fresh Chrome at /docs and /docs/admin, anonymous state request 401 |
+| Trailing slash | Earlier local replay stripped slashes before rule lookup | /docs/, /docs/admin/ and /docs/?view=guide&lang=en returned 404 | Reach the corresponding page | Fail | Production | Vercel NOT_FOUND before Flutter started |
+| Exact slash rewrites | No exact slash rules | Both added alongside existing rules | Match shell before Dart normalizes the path | Pass | Local | test_frontend_routes and compiled Chrome replay |
+| Fragment and history | Anchor worked | #ai restored about 98 px from top after reload, back to #ai, forward to #demo | Preserve anchors | Pass | Production | Desktop and mobile Chrome emulation |
+| Single and combined query | Query dropped | ?view=guide disappeared, ?view=guide&lang=en#ai became #ai | Keep the full query through reload and navigation | Fail | Production | First Render document request already lacked the query, both viewport modes for combined case |
+| Encoded, repeated and empty values | Untested on host in prior review | x=a%20b%2Fc&x=two&empty= also disappeared | Keep order, encoding and empty values | Fail | Production | Desktop document request trace |
+| Compiled redirect | Flutter source already preserved both URI components | Eight desktop and two mobile cases passed using exact rewrites, including a destination-like query value | Keep trusted origin, path, query and hash across reload and history | Pass | Local | tests/showcase_redirect.cjs, production API base, intercepted destination |
+| Access and editions | 14 baseline tests passed | On, Off, inclusive start, exclusive end, two roles, stale revision rejection, publish and restore verified | Respect access, authorization and independent private draft | Pass | Local | tests/test_showcase.py, fresh SQLite and temporary keys |
+| Startup and recovery | Repaired by ee5809c | Zero hidden requests, one activation request, 33 sections, rapid switching and retry worked | Recover after offline, timeout, 403, 500 and 502 | Pass | Local | visibilityChecks, recoveryChecks and accessChecks in Chrome |
+| Navigation and accessibility | Earlier keyboard coverage | Search, Enter, Escape, focus return and deep links worked | Keyboard access and no reported violations | Pass | Local | axe-core on reader, drawer, login and editor, native zoom 100/125/150/200% without horizontal overflow |
+| Team preview | New check reproduced one column at 768 px against a two-column reader | Editor grid rule scoped to the form. Preview matched reader breakpoints | Same columns, equal widths and row heights, 12 px gaps and consistent typography | Pass | Local | Three private sample cards, widths 320, 360, 375, 390, 768, 1024, 1366, 1440 and 1920 px |
+| Profile management | Existing single-card workflow | Add, edit, reorder, remove, persist and refresh draft, replace/remove photo, reject oversized input, initials and preview checked | Center crop and readable contacts | Pass | Local | 960 × 320 stripe image to 320 × 320 JPEG, edge pixel checks and 80 px portraits |
+| Draft privacy and exports | Basic draft and export checks | Profile absent from signed-out HTML, DOM, data, access, unauthorized state, Markdown and print content | Only published content exported | Pass | Local | Signed-out Chrome, all 33 titles in 18-page A4 PDF, extracted text and links checked, 33 section bodies and 14 operations in Markdown |
+| Approved profile publication | No profiles | No member records published. Browser-only response exercised a populated mail link and Markdown. Publication and rollback used a team label only | Publish approved contacts and verify signed out | Blocked | Production | Owner approval and content pending, see [procedure](SHOWCASE.md#team-approval-checklist) |
+| Live status | Unloaded retrieval and no configured integrations | Same values in rendered status and API snapshots | Report only observable state | Pass | Production | /health, /docs/data, /docs/access and rendered status, details below |
+
+## Production rollout
+
+[Reproduction](https://algamask.vercel.app/docs?view=guide&lang=en#ai) must land at [the trusted API URL](https://algamask-api-svqk.onrender.com/docs?view=guide&lang=en#ai). Vercel served the shell with the query intact. The next document request was a direct 200 from Render at /docs. There was no intervening HTTP redirect. The fragment stayed client-side. Fresh Chrome reported zero service worker registrations and no service-worker responses. A cache-busted script request also returned the same Vercel cache hit.
+
+The served main.dart.js was 2,909,071 bytes, SHA-256 `10800555b7cb1fb99f6ddb0327838afd125f066905dcfe1ced425c687d8187ab`, Last-Modified 07:49:36 UTC. Its redirect supplied only the fragment. Commit `2e6ed26` added query preservation at 08:46:16 UTC. The fresh build supplied both values. The existing Flutter launcher uses the configured API base and a fixed documentation path. No second redirect or user-controlled destination was added.
+
+GitHub reported both alga-mask and alga-mask-yskz completed for `596f2ce` after cancellations for `ee5809c`. Neither status identifies which deployment served algamask.vercel.app. Public version.json contains no Git SHA. The evidence identifies an older served artifact. Distinguishing an outdated domain assignment from a stale build or edge cache requires the owner's deployment dashboard.
+
+1. In Vercel, locate the project that owns **algamask.vercel.app** under Settings → Domains. Compare the active Production deployment's source SHA with the pushed main commit. Confirm the connected repository is jawadul-codes/AlgaMask, production branch main and project root the repository root.
+2. Verify Production `API_BASE_URL=https://algamask-api-svqk.onrender.com` and the repository's vercel.json settings. Install with `bash tools/vercel_install.sh`, build with `bash tools/vercel_build.sh` and serve `apps/flutter/build/web`. The scripts use Flutter 3.47.5 and compile the API base into JavaScript.
+3. If the correct commit is absent, create a deployment from its Git SHA. If already present but stale, redeploy that commit without the existing build cache. Verify its preview, promote the verified build to Production when authorized and confirm the public domain points to it. Do not redeploy an older revision. For the preview-grid correction, verify the Render API release includes the updated packaged showcase CSS and retains the existing data volume and credentials.
+4. In fresh desktop and mobile Chrome, disable cache, preserve the network log and repeat the route matrix above. Confirm /docs/ and /docs/admin/ resolve, no credentials appear in URLs, the first Render request has the original query, #ai scrolls into view and reload/back/forward retain it. Check the served bundle and source SHA again if the alias differs from the deployment. Production acceptance requires this live check.
+
+## Status evidence and dependencies
+
+- The API responded 200 in development mode with retrieval policy auto, runtime not_loaded and extractive explanation provider. No inference ran. The public configuration does not establish model availability.
+- Ollama, MCP and n8n each reported **Not configured**. The gateway flag was false, so the page displayed direct backend screening. Workflow execution and prior integrated verification were unknown. Configuring a service or reaching its health endpoint alone cannot establish a successful workflow. An operator's dated check is historical evidence only.
+- GET /analytics/summary appeared among 14 registered operations. Run statistics were null, matching “Run storage unavailable or uninitialized.” The cause and live analytics results are unknown. The owner can check the persistent run database, permissions and initialized tables independently of frontend deployment. Integration owners should verify runtime configuration and service reachability separately if those features are intended for this deployment.
+
+## Assignment B regression record
+
+- **Passed** — 14/14 documentation tests before and after, including Chrome. Backend 508 passed including the documentation suite, Flutter 140 passed, offline n8n 28 passed. Release build succeeded. The ten compiled navigation cases are separate from the Flutter unit tests. See [reproduction commands](SHOWCASE.md#regression-checks).
+- **Failed** — zero final local test failures. Hosted slash routes and query preservation failed as listed above. Flutter analysis returned one existing informational diagnostic at `test/preflight_test.dart:21:13` about braces.
+- **Skipped** — 82 backend tests, comprising 80 opt-in reviewed RAG checks and two Ollama-dependent checks.
+- **Blocked** — identifying the exact live alias SHA, any necessary dashboard changes and approved profile publication. No fictional member was published. Real workflow execution, model inference and production writes were outside this review.
+- **Files** — vercel.json, services/algamask/showcase/style.css, tests/test_showcase.py, tests/showcase_browser.cjs, tests/showcase_redirect.cjs, docs/SHOWCASE.md and docs/SHOWCASE_VERIFICATION.md.
+
+---
+
+## Earlier reliability review through 596f2ce
 
 **PARTIAL for public submission.** The local fixes are verified. The observed Vercel bundle is older than the source fix. No public team profiles were supplied. No production publication, deployment, visibility or credential change was made.
 

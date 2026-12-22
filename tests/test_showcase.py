@@ -228,7 +228,8 @@ class ShowcaseTests(unittest.TestCase):
         rules = json.loads((root / "vercel.json").read_text())["rewrites"]
         flutter = (root / "apps/flutter/lib/main.dart").read_text("utf8")
         for route in ["/docs", "/docs/admin"]:
-            self.assertIn(dict(source=route, destination="/index.html"), rules)
+            for path in (route, route + "/"):
+                self.assertIn(dict(source=path, destination="/index.html"), rules)
             self.assertIn(f"path == '{route}'", flutter)
         self.assertIn("query: Uri.base.query", flutter)
         self.assertIn("fragment: Uri.base.fragment", flutter)

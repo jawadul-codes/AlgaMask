@@ -86,7 +86,7 @@ th{background:#eaf2eb}
 meter{flex:1;max-width:60%;accent-color:var(--sea)}
 .person button,#history+button{margin:4px}
 .person input[type=file]{padding:6px}
-body[data-mode=admin] .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.edit .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 body[data-mode=admin] #progress{display:none}
 @media(max-width:520px){
   th,td{padding:6px 3px;font-size:13px}

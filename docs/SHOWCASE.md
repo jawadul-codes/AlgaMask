@@ -72,7 +72,11 @@ The two optional switches accept only the literal value 1. Destinations are fixe
 
 ## Team approval checklist
 
-Collect the team display name and each member’s approved public name, role, contribution, public contact email, display order and permission to publish. Ask for an approved portrait or explicit use of initials. Confirm the center crop and order in Preview, save the draft and obtain approval before publishing. Do not derive profiles from Git metadata. The original draft remains separate when restoring an earlier public edition.
+1. Obtain the owner's approved team label, display order and each member's public name, role, contribution, contact email and consent. Request a consented photograph or approval to use initials. Keep profile details out of Git.
+2. Open [the protected editor](https://algamask-api-svqk.onrender.com/docs/admin) over HTTPS. Enter the administrator credential only in the sign-in form. Record the public edition and draft revision. Coordinate with the draft owner before editing. Stop and reconcile if a newer revision appears or unrelated changes await publication.
+3. In Team, choose **Add member**. Complete the fields and optionally select a JPEG, PNG or WebP up to 10 MB. The browser center-crops to 320 × 320 JPEG. **Remove photo** restores initials. Check spelling, order, email links, wrapping and crops in **Preview** on phone and desktop. Return to the editor and **Save draft**.
+4. Obtain approval for the entire saved edition, including any existing edits, contacts and their inclusion in downloadable exports. With explicit publication authorization, choose **Publish** and confirm. Leave access and scheduling unchanged. When access is open, check the signed-out guide, Markdown and printed PDF. Record the new edition number and sign out.
+5. For an authorized rollback, confirm that the previous edition's contacts are still approved. Choose **Restore edition** for the recorded version, confirm and recheck the public result. Restoration creates a new public edition. The saved draft and access settings stay in place. Already downloaded copies remain outside the site's control.
 
 ## Regression checks
 
@@ -89,3 +93,16 @@ python -m unittest discover -s tests -p test_showcase.py
 python -m pytest -q
 node --test automation/n8n/tests/*.test.cjs
 ```
+
+To exercise the compiled Flutter redirect, use the same Node setup and Chrome. From the repository root with Flutter on PATH, run
+
+```powershell
+Push-Location apps/flutter
+try {
+  flutter build web --release --dart-define=API_BASE_URL=https://algamask-api-svqk.onrender.com
+  if ($LASTEXITCODE) { throw "Flutter web build failed" }
+} finally { Pop-Location }
+node tests/showcase_redirect.cjs
+```
+
+This checks the local release using the exact rewrite paths in `vercel.json` and a browser-only destination. Repeat the [production checks](SHOWCASE_VERIFICATION.md#production-rollout) on the deployed domain.

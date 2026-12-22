@@ -3,7 +3,9 @@
   "framework": null,
   "rewrites": [
     { "source": "/docs", "destination": "/index.html" },
-    { "source": "/docs/admin", "destination": "/index.html" }
+    { "source": "/docs/", "destination": "/index.html" },
+    { "source": "/docs/admin", "destination": "/index.html" },
+    { "source": "/docs/admin/", "destination": "/index.html" }
   ],
   "installCommand": "bash tools/vercel_install.sh",
   "buildCommand": "bash tools/vercel_build.sh",
