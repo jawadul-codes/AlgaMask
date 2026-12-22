@@ -1,0 +1,27 @@
+[
+  {
+    "records": 0,
+    "aggregation_ms": 0.702207995345816,
+    "total": 0
+  },
+  {
+    "records": 1,
+    "aggregation_ms": 0.604458007728681,
+    "total": 1
+  },
+  {
+    "records": 20,
+    "aggregation_ms": 0.7632909982930869,
+    "total": 20
+  },
+  {
+    "records": 105,
+    "aggregation_ms": 0.6517500150948763,
+    "total": 105
+  },
+  {
+    "records": 1000,
+    "aggregation_ms": 0.9532079857308418,
+    "total": 1000
+  }
+]

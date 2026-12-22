@@ -193,3 +193,7 @@ Total-sugar and chlorella-energy estimates are now available for vanilla and
 cocoa-spice recipes. Chlorella uses the explicitly named Algomed powder label,
 not a generic species composition. Citrus sugar still lacks a supported raw-peel
 value and blocks requested sugar targets. See [nutrition coverage](docs/NUTRITION_COVERAGE.md).
+
+## Visualization and analytics
+
+Expand **Visual analytics** in a screening report to compare estimates, targets, ingredient input, evidence categories and recorded agent timings. History → **Analytics** summarizes accessible local experiments with UTC date, algae and outcome filters. Uses free Flutter components and fl_chart, with no external tracking. See [data visualization](docs/DATA_VISUALIZATION.md) for metrics, tests and limitations.

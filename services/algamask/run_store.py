@@ -215,6 +215,17 @@ class RunStore:
             db.execute("UPDATE jobs SET state=?, error_code=?, updated_at=? WHERE job_id=?", (state, error_code, stamp, job_id))
             db.execute("UPDATE attempts SET state=?, error_code=?, ended_at=? WHERE job_id=? AND attempt=?", (state, error_code, stamp, job_id, row[0]))
 
+    history_sql = """WITH history AS (
+            SELECT j.job_id AS run_id, j.created_at,
+                CASE WHEN j.state='completed' THEN r.status ELSE j.state END AS status,
+                j.state, json_extract(j.request_json, '$.algae') AS algae, j.attempt, j.error_code
+            FROM jobs j LEFT JOIN runs r ON r.run_id=j.job_id
+            UNION ALL
+            SELECT r.run_id, r.created_at, r.status, 'completed',
+                json_extract(r.payload, '$.request.algae'), 1, NULL
+            FROM runs r WHERE NOT EXISTS (SELECT 1 FROM jobs j WHERE j.job_id=r.run_id)
+        ) SELECT * FROM history"""
+
     def history(self, limit: int = 20, offset: int = 0, status=None, algae=None, since=None, until=None):
         if not 1 <= limit <= 100 or offset < 0:
             raise ValueError('Invalid history page')
@@ -224,16 +235,7 @@ class RunStore:
                 clauses.append(f'{column} {operator} ?')
                 params.append(value)
         where = ' WHERE ' + ' AND '.join(clauses) if clauses else ''
-        query = """WITH history AS (
-            SELECT j.job_id AS run_id, j.created_at,
-                CASE WHEN j.state='completed' THEN r.status ELSE j.state END AS status,
-                j.state, json_extract(j.request_json, '$.algae') AS algae, j.attempt, j.error_code
-            FROM jobs j LEFT JOIN runs r ON r.run_id=j.job_id
-            UNION ALL
-            SELECT r.run_id, r.created_at, r.status, 'completed',
-                json_extract(r.payload, '$.request.algae'), 1, NULL
-            FROM runs r WHERE NOT EXISTS (SELECT 1 FROM jobs j WHERE j.job_id=r.run_id)
-        ) SELECT * FROM history""" + where + ' ORDER BY created_at DESC, run_id DESC LIMIT ? OFFSET ?'
+        query = self.history_sql + where + ' ORDER BY created_at DESC, run_id DESC LIMIT ? OFFSET ?'
         with self.connection() as db:
             self._expire(db)
             rows = db.execute(query, (*params, limit, offset)).fetchall()

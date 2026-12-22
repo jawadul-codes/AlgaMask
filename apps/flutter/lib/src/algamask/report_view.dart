@@ -1,3 +1,4 @@
+import 'analytics/report_analytics.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -420,6 +421,7 @@ class ReportView extends StatelessWidget {
                 ]),
             ]),
           ]),
+        ExpansionTile(title: const Text('Visual analytics'), children: [ReportAnalytics(result: result)]),
         if (selected != null) _recipeOptions(candidates),
         if (selected == null)
           AlgaCard(

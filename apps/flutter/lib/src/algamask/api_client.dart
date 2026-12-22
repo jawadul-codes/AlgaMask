@@ -283,6 +283,16 @@ class ApiClient {
     ),
   );
 
+  Future<Map<String, dynamic>> analytics({String? algae, String? status, String? since, String? until}) async {
+    final uri = Uri.parse('$baseUrl/analytics/summary').replace(queryParameters: {
+      'algae': ?algae, 'status': ?status, 'since': ?since, 'until': ?until,
+    });
+    final response = await _send(() => _client.get(uri));
+    final data = _decode(response);
+    if (response.statusCode != 200 || data['total'] is! num) throw _unexpected();
+    return data;
+  }
+
   Future<List<Map<String, dynamic>>> history({
     int offset = 0,
     String? status,

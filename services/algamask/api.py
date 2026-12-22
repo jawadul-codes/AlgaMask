@@ -24,6 +24,7 @@ from scoring import placeholder
 from .agents.supervisor import WorkflowFailure, final_failure, run_workflow
 from .report import render_report
 from .schemas import RunRequest, RunResult
+from .analytics import AnalyticsSummary, summarize
 from . import formulation_engine
 from .runtime import RetrievalRuntime, RetrievalUnavailable, Settings
 from .search_schemas import SearchRequest, SearchResult
@@ -311,6 +312,18 @@ def history(request: Request, limit: int = Query(20, ge=1, le=100), offset: int 
     lower = datetime.combine(since, datetime.min.time(), timezone.utc).isoformat() if since else None
     upper = datetime.combine(until + timedelta(days=1), datetime.min.time(), timezone.utc).isoformat() if until else None
     return {"runs": storage(request.app.state.run_store.history, limit, offset, status, algae, lower, upper), "limit": limit, "offset": offset}
+
+
+
+
+@app.get('/analytics/summary', response_model=AnalyticsSummary)
+def analytics_summary(request: Request, since: date | None = None, until: date | None = None,
+                      algae: Literal['spirulina','chlorella','blend'] | None = None,
+                      status: Literal['queued','running','failed','interrupted','report_ready','insufficient_data','generation_failed'] | None = None,
+                      grouping: Literal['auto','daily','weekly','monthly'] = 'auto'):
+    if since and until and since > until:
+        raise HTTPException(422, 'Start date must be before end date.')
+    return storage(summarize, request.app.state.run_store, since, until, algae, status, grouping)
 
 
 @app.get("/runs/{run_id}", response_model=RunResult)

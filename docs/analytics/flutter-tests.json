@@ -1,0 +1,517 @@
+[
+  {
+    "name": "POST /runs with exact payload; report shares configured host",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "HTTP 422 is not a successful report",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "HTTP 503 is not a successful report",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "legacy preview response is rejected",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "transport retry across client recreation reuses submission key",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "A ingredient extraction A01-A03 extract each recipe option independently",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "A ingredient extraction A04-A06 preserve quantities, identifiers and display names",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "running response preserves key and exposes job",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "A ingredient extraction A07-A12 map spirulina, chlorella, blend, flavour and proteins",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe failure for 502: <html>Bad gateway</html>",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe failure for 200: not json",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "A ingredient extraction A13 unknown identifier stays unmatched",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe failure for 200: []",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "A ingredient extraction A14 missing ingredient information cannot open sourcing",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe failure for 422: {\"detail\":[{\"msg\":\"invalid\"}]}",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "safe failure for 202: {\"job\":null}",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "A ingredient extraction A15 historical recipe extraction uses stored grams",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "A ingredient extraction A16 original formulation remains unchanged",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "timeout retains original key and does not automatically resubmit",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "B catalogue B01-B05 catalogue loads with valid shops, products and mappings",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "offline history has actionable message",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "malformed history and job shapes are rejected",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "retry conflict keeps job details without exposing server internals",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "B catalogue B06 missing catalogue file is handled safely",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "B catalogue B07 malformed JSON is handled safely",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "B catalogue B08-B12 invalid package, price and unit are rejected; unknown price preserved",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "B catalogue B13-B15 simulated markers preserved; unknown and incompatible products unmatched",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "C price calculations C01-C10 package, usage, remainder and unit price",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "C price calculations C11-C20 basket totals, conversion, unknown prices and rounding",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "D recommendation D01-D02 cheapest complete basket wins over cheaper partial",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "D recommendation D03-D09 partial, ties, incomplete and empty catalogues",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "D recommendation D10-D15 differences, unknown totals, recipe changes and determinism",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "E availability and markets E01-E06 availability coverage across the sample catalogue",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "E availability and markets E05 unknown availability stays distinct",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "E availability and markets E08-E13 market sorting, limits, duplicates and grouping",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "target direction, precision and unavailable values",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "timeline shows corrected and skipped stages on a phone",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "reopens stored report and retries the displayed attempt",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 320.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 360.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G01 Find ingredients is visible on valid recipe cards",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 390.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "tasting outcome keeps previous notes and reopens the saved rating",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 412.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "New experiment returns from results via the header",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 600.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "all recipe cards are expanded at width 390.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 768.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "pagination and history error remain recoverable",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G02 no purchasing button for invalid formulations",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 1024.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 1280.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "all recipe cards are expanded at width 1200.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 1440.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "empty historical analytics at 1920.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "candidate summary fits a phone and shows missing sugar as unknown",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "fixed comparison uses plain names and preserves stored IDs",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G03-G10 sourcing screen shows recipe, shops, disclosure and list",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "mock result is marked illustrative",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "New experiment returns from results via the back button",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G11 alternative markets appear for citrus missing peel",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "candidate report distinguishes controls, precision and background evidence",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G12-G16 layout at 320.0px has no overflow",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "recorded RAG report at 320.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "denied clipboard write shows recovery feedback",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G12-G16 layout at 390.0px has no overflow",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G12-G16 layout at 768.0px has no overflow",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "report_ready report renders on phone with unknown nutrients",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "new experiment from history clears the previous report",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G12-G16 layout at 1280.0px has no overflow",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "recorded RAG report at 390.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G12-G16 layout at 1920.0px has no overflow",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "insufficient_data report renders on phone with unknown nutrients",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G17-G21 long names, large currency and text scaling",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "recorded RAG report at 768.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G25-G27 loading, error and empty states",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "generation_failed report renders on phone with unknown nutrients",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "recorded RAG report at 1440.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "recorded RAG report at 1920.0",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "F shopping list interactions and supermarket switching",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "exclusion modes are explicit, recheck and appear on saved report",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "F10 switching recipes isolates shopping list state",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G28 return to original result preserves report",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "blocked and stale checks never submit a run; edits recheck",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G29 open Smart Sourcing from experiment history",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "G30 existing New Experiment navigation is preserved",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "fixed proof submits exact settings and keeps constraints",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "landing page lays out at width 390.0 and becomes idle",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "recover from gateway 502 once with the same brief",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "H integrity: sourcing does not change nutrition or submit a run",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "landing page lays out at width 1440.0 and becomes idle",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "form fits phone width",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "failed request releases loading state for retry",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "submits runs contract and displays real evidence shape",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "invalid target prevents a request",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "recover from gateway 503 once with the same brief",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "recover from gateway 504 once with the same brief",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "persistent gateway outage stops after two attempts",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "preflight recovers from a 20s first response",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "preflight recovers from a 65s first response",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "two timeouts stop and allow a fresh manual check",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "server errors are neither retried nor cached and edits miss cache",
+    "result": "success",
+    "skipped": false
+  },
+  {
+    "name": "three identical checks reuse a response",
+    "result": "success",
+    "skipped": false
+  }
+]

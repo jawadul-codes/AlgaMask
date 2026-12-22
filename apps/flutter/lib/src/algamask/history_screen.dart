@@ -1,3 +1,4 @@
+import 'analytics/analytics_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'api_client.dart';
@@ -24,6 +25,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   bool loading = false;
   String? error, status, algae;
   int offset = 0;
+  bool analytics = false;
   DateTimeRange? dates;
 
   @override
@@ -148,6 +150,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   onAdjust: () => Navigator.of(context).pop(true),
                 ),
               ] else ...[
+                SegmentedButton<bool>(segments: const [ButtonSegment(value:false,label:Text('Experiments')),ButtonSegment(value:true,label:Text('Analytics'))],selected:{analytics},onSelectionChanged:(v)=>setState(()=>analytics=v.first)),
+                if(analytics) AnalyticsScreen(client:widget.client),
+                if(!analytics) ...[
                 const Text(
                   'EXPERIMENTS',
                   style: TextStyle(
@@ -350,6 +355,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     ),
                   ),
               ],
+                ],
             ],
           ),
         ),
