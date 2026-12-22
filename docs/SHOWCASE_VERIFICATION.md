@@ -1,5 +1,37 @@
 # Field guide verification · 22 December 2026
 
+## Production reliability follow-up · 15:08–15:18 UTC
+
+**PARTIAL.** The updated reader from [23bfce8](https://github.com/jawadul-codes/AlgaMask/commit/23bfce817f1cec69ed31e61a057c6a761dd64a10) was observed on Render at 15:14 UTC. The complete app.js matched the inline script after normalizing line endings. The public frontend still served older JavaScript. The earlier reviews below are historical. The current acceptance scope excludes profile work.
+
+| Check | Baseline at 24c2115 | After both builds completed at 23bfce8 |
+|---|---|---|
+| Production revision | GitHub default branch main. Both Vercel checks green, alias SHA unknown | Render HTML includes both new guards. Vercel alias SHA still unverified |
+| Frontend asset | 2,909,071 bytes, Last-Modified 07:49:36 UTC | Same bytes and SHA-256, including cache-busted GET |
+| URL matrix, fresh desktop and mobile Chrome | 6 passed, 6 dropped queries, 6 returned 404 | Same result. Direct Render links preserved query and hash, including reload, back and forward |
+| Old response after suspension | Delayed 403 or aborted fallback access check closed the reader, two local reproductions timed out | Both regression cases recover and current access denials still close the reader |
+| Vercel HTML headers, median | 157 ms | 153.5 ms |
+| Render HTML complete, median | 145 ms | 154.5 ms |
+| Guide data request, median | 71.5 ms | 81 ms |
+| Navigation to visible AI section | Median 1,521.5 ms, range 1,251–1,704 | Median 1,650.5 ms, range 1,254–2,390 |
+| Documentation regressions | 11 unmodified tests plus scoped Chrome checks passed before injecting the two errors | 11 passed plus separate reader, validation and upgrade checks. 494 other backend tests passed, 82 skipped. Flutter 140 passed, compiled redirects 10 passed |
+
+Each measurement round used fresh browser contexts, five successful reader loads per viewport, no network interception and no retries. Timing includes the Flutter hop. The HTML and data timings use the final document's navigation and resource timings. An intermediate run after Render updated had the same route outcomes and a 1,567 ms median to visible content. All 30 reader loads across three rounds rendered 33 sections with one initial data request. No timeout or confirmed infrastructure cold start occurred in this sample. The repair addresses a reproducible lifecycle race. It does not establish a speed improvement or explain every prior timeout.
+
+Both GitHub checks for 23bfce8 completed successfully by 15:17:55 UTC. The final live test began at 15:18:02 UTC. Compare the domain assignment for [alga-mask](https://vercel.com/triarchy1/alga-mask/pr8m7TSvWodYfvXAvrYSTbaGRPfi) and [alga-mask-yskz](https://vercel.com/triarchy1/alga-mask-yskz/HeWYWcE7Yw65gFZTswCRouK37H5z) against the deployment returned for algamask.vercel.app. Project names and successful checks alone cannot establish ownership.
+
+**Route evidence.** Both viewports passed /docs, /docs#ai and /docs/admin. They lost ?view=guide, ?view=guide&lang=en#ai and ?x=a%20b%2Fc&x=two&empty=#ai before the first Render request. Fragments survived. Vercel returned 404 for /docs/, /docs/admin/ and /docs/?view=guide&lang=en. The homepage and Meet the algae navigation worked. Native Chrome background navigation issued zero data requests until activation, one on activation and one revalidation on return. Direct [Render navigation](https://algamask-api-svqk.onrender.com/docs?view=guide&lang=en#ai) passed on desktop and mobile. Search and widths 320, 375, 390, 768, 1024, 1366 and 1920 passed.
+
+**Cause and scope.** The old bundle passes only a fragment to the launcher. Vercel received the full query and Render received none. No worker served the response. Live SHA-256 was `10800555b7cb1fb99f6ddb0327838afd125f066905dcfe1ced425c687d8187ab`. The fresh Flutter 3.47.7 release was 3,106,918 bytes, SHA-256 `0b419991bef0118ca53cd52f4a6fa7b5a732307d73259a3717e8f108dc5fa5f2`. Vercel scripts pin 3.47.5, so compare behavior and commit metadata as well as bytes. The source already preserves query and fragment and has all four exact rewrites. No redirect, build, caching or polling change was needed.
+
+**Access and verification.** Both [alga-mask](https://vercel.com/triarchy1/alga-mask/ArnGTa3dRDJ2gAsrwAw1KUYmUMbo) and [alga-mask-yskz](https://vercel.com/triarchy1/alga-mask-yskz/EDdsRY4itB5si6nVPbZkbzst6ngt) deployment records for 24c2115 required login. Vercel's unauthenticated alias lookup returned 403. The project owner can use [vercel inspect](https://vercel.com/docs/cli/inspect) with `vercel inspect https://algamask.vercel.app --scope triarchy1` and confirm the exact domain under project settings. If the alias belongs to another scope, check that scope. Follow [production rollout](#production-rollout) using the existing owning project and main containing 23bfce8. Check the preview URL before [promoting](https://vercel.com/docs/deployments/promoting-a-deployment). No new project, credential, alias or setting was created or changed manually.
+
+**Test scope.** Three mixed tests were deselected and their relevant portions exercised separately in temporary fixtures. These covered draft migration, input validation, reader and editor authentication, publication, rollback, expiry, hidden tabs, recovery, rapid refresh and export access. Private draft text and the temporary credential were absent from Markdown and the 18-page PDF. All 33 headings and 14 Markdown operation summaries were checked. Skips comprise 80 opt-in RAG checks and two Ollama checks. Public /docs/admin/state returned 401. The status snapshot below remained accurate. No production data changes or model runs were used for verification.
+
+---
+
+## Earlier verification at 596f2ce
+
 **Production acceptance remains open.** The public frontend lost queries and returned 404 for trailing slashes during the 14:13–14:16 UTC review of main at `596f2ce`. Team Triarchy edition 1 had 33 sections and zero members. No approved profiles or publication authorization were supplied. The checks made no production edits, sign-ins, screening requests or configuration changes.
 
 ## Assignment B comparison
