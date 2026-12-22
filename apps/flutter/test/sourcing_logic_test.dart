@@ -188,6 +188,39 @@ void main() {
         ),
         isFalse,
       );
+      expect(
+        canOfferSourcing(
+          result: recipeResult(
+            formulations: [
+              option('S1', [
+                ['IF-OAT-DRY', 20],
+              ]),
+            ],
+            status: 'insufficient_data',
+          ),
+          formulation: option('S1', [
+            ['IF-OAT-DRY', 20],
+          ]),
+        ),
+        isFalse,
+      );
+      expect(
+        canOfferSourcing(
+          result: recipeResult(
+            formulations: [
+              option('S1', [
+                ['IF-OAT-DRY', 20],
+                ['IF-OAT-DRY', 10],
+              ]),
+            ],
+          ),
+          formulation: option('S1', [
+            ['IF-OAT-DRY', 20],
+            ['IF-OAT-DRY', 10],
+          ]),
+        ),
+        isFalse,
+      );
     });
 
     test('A15 historical recipe extraction uses stored grams', () {

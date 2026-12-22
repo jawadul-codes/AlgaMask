@@ -274,7 +274,7 @@ class _SmartSourcingScreenState extends State<SmartSourcingScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'This preview shows how authorized supermarket and supplier catalogues could later replace the simulated data. No live prices, inventory, checkout or partnership is active.',
+              'This preview shows how authorized supermarket and supplier catalogues could later replace the simulated data. No live prices, inventory, checkout or partnership is active. No GPS location is collected. Suggested markets do not guarantee ingredient stock.',
               style: algaType(14, height: 1.45),
             ),
           ],

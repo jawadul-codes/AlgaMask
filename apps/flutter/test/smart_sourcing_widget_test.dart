@@ -166,6 +166,26 @@ void main() {
 
     await pumpReport(tester, sourcingResult(status: 'generation_failed'));
     expect(find.text('Find ingredients'), findsNothing);
+
+    await pumpReport(tester, sourcingResult(status: 'insufficient_data'));
+    expect(find.text('Find ingredients'), findsNothing);
+
+    await pumpReport(
+      tester,
+      sourcingResult(
+        formulations: [
+          {
+            'id': 'S25-1',
+            'total_g': 44,
+            'ingredients': [
+              {'ingredient_id': 'IF-OAT-DRY', 'grams': 20.0},
+              {'ingredient_id': 'IF-OAT-DRY', 'grams': 10.0},
+            ],
+          },
+        ],
+      ),
+    );
+    expect(find.text('Find ingredients'), findsNothing);
   });
 
   testWidgets('G03-G10 sourcing screen shows recipe, shops, disclosure and list', (
@@ -190,6 +210,58 @@ void main() {
     expect(find.textContaining('Dry oats'), findsWidgets);
     expect(find.textContaining('৳'), findsWidgets);
     expect(find.textContaining('BDT'), findsWidgets);
+    expect(find.textContaining('No live inventory is queried'), findsWidgets);
+    expect(find.textContaining('No GPS location is collected'), findsWidgets);
+    expect(
+      find.textContaining('Suggested markets do not guarantee ingredient stock'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('not live inventory'), findsWidgets);
+  });
+
+  testWidgets('unknown-price fixture explains incomplete price comparison', (
+    tester,
+  ) async {
+    final json = catalogueJson();
+    for (final product in json['products'] as List) {
+      if (product is Map &&
+          product['supermarket_id'] == 'shop_shwapno' &&
+          product['ingredient_id'] == 'IF-OAT-DRY') {
+        product['package_price_bdt'] = null;
+      }
+    }
+    final result = sourcingResult(
+      flavour: 'citrus',
+      formulations: [
+        {
+          'id': 'S25-2',
+          'total_g': 44,
+          'ingredients': [
+            {'ingredient_id': 'IF-OAT-DRY', 'grams': 20.0},
+            {'ingredient_id': 'IF-DATE-DRIED', 'grams': 10.0},
+            {'ingredient_id': 'IF-ORANGE-PEEL', 'grams': 1.0},
+          ],
+        },
+      ],
+    );
+    await pumpSourcing(
+      tester,
+      result: result,
+      formulation: result['formulations'][0] as Map,
+      repository: SampleSourcingRepository(catalogueJson: json),
+    );
+    expect(find.textContaining('Best partial match'), findsWidgets);
+    expect(find.textContaining('Meena Bazar'), findsWidgets);
+    expect(find.textContaining('unknown price'), findsWidgets);
+    expect(
+      find.textContaining('Unknown prices are not treated as zero'),
+      findsWidgets,
+    );
+    expect(
+      find.textContaining('This is not a complete recipe purchase'),
+      findsWidgets,
+    );
+    expect(find.textContaining('BDT 610'), findsWidgets);
   });
 
   testWidgets('G11 alternative markets appear for citrus missing peel', (

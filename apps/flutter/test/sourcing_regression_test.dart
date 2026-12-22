@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:algamask/src/algamask/sourcing/ingredient_extractor.dart';
 import 'package:algamask/src/algamask/sourcing/ingredient_mapper.dart';
+import 'package:algamask/src/algamask/sourcing/market_suggestions.dart';
 import 'package:algamask/src/algamask/sourcing/sample_sourcing_repository.dart';
 import 'package:algamask/src/algamask/sourcing/sourcing_calculator.dart';
 import 'package:algamask/src/algamask/sourcing/sourcing_engine.dart';
@@ -664,10 +665,32 @@ void main() {
       );
     });
 
-    test('failed and control formulations cannot open sourcing', () {
+    test('failed, insufficient-data and control formulations cannot open sourcing', () {
       expect(
         canOfferSourcing(
           result: {'status': 'failed', 'formulations': []},
+          formulation: {
+            'id': 'S1',
+            'ingredients': [
+              {'ingredient_id': 'IF-OAT-DRY', 'grams': 20},
+            ],
+          },
+        ),
+        isFalse,
+      );
+      expect(
+        canOfferSourcing(
+          result: {
+            'status': 'insufficient_data',
+            'formulations': [
+              {
+                'id': 'S1',
+                'ingredients': [
+                  {'ingredient_id': 'IF-OAT-DRY', 'grams': 20},
+                ],
+              },
+            ],
+          },
           formulation: {
             'id': 'S1',
             'ingredients': [
@@ -692,6 +715,111 @@ void main() {
           isControl: true,
         ),
         isFalse,
+      );
+    });
+
+    test('duplicate recipe ingredient IDs cannot produce a successful recommendation', () {
+      expect(
+        canOfferSourcing(
+          result: {'status': 'report_ready'},
+          formulation: {
+            'id': 'S1',
+            'ingredients': [
+              {'ingredient_id': 'IF-OAT-DRY', 'grams': 20},
+              {'ingredient_id': 'IF-OAT-DRY', 'grams': 10},
+            ],
+          },
+        ),
+        isFalse,
+      );
+
+      final duplicate = recipeOf([
+        ['IF-OAT-DRY', 20],
+        ['IF-OAT-DRY', 10],
+      ]);
+      final comparison = engine.compareWithCatalogue(
+        duplicate,
+        parseCatalogue(catalogueJson()),
+      );
+      expect(comparison.recommendation.supermarketId, isNull);
+      expect(comparison.quotes, isEmpty);
+      expect(comparison.recipe.ingredients, hasLength(2));
+      expect(comparison.recipe.ingredients.first.grams, 20);
+      expect(comparison.recipe.ingredients.last.grams, 10);
+      expect(
+        comparison.recommendation.explanation,
+        contains('Duplicate ingredient identifiers'),
+      );
+    });
+
+    test('a missing supermarket record is rejected', () {
+      final json = cloneCatalogue();
+      (json['products'] as List).first['supermarket_id'] = 'shop_missing';
+      expect(() => parseCatalogue(json), throwsA(isA<SourcingException>()));
+      expect(
+        () => parseCatalogue(json),
+        throwsA(
+          predicate(
+            (error) =>
+                error is SourcingException &&
+                error.toString().contains('unknown supermarket'),
+          ),
+        ),
+      );
+    });
+
+    test('equal market distances use name as a deterministic tie-break', () {
+      const suggestions = MarketSuggestions();
+      const missing = [
+        RecipeIngredient(
+          ingredientId: 'IF-ORANGE-PEEL',
+          displayName: 'Raw orange peel',
+          grams: 0.88,
+        ),
+      ];
+      final ranked = suggestions.suggest(
+        markets: const [
+          AlternativeMarket(
+            id: 'mkt_zulu',
+            name: 'Zulu Ingredient Shop',
+            category: 'Shop',
+            area: 'Dhaka',
+            illustrativeDistanceKm: 2.0,
+            ingredientIds: ['IF-ORANGE-PEEL'],
+            isSimulated: true,
+          ),
+          AlternativeMarket(
+            id: 'mkt_alpha',
+            name: 'Alpha Ingredient Shop',
+            category: 'Shop',
+            area: 'Dhaka',
+            illustrativeDistanceKm: 2.0,
+            ingredientIds: ['IF-ORANGE-PEEL'],
+            isSimulated: true,
+          ),
+          AlternativeMarket(
+            id: 'mkt_bravo',
+            name: 'Bravo Ingredient Shop',
+            category: 'Shop',
+            area: 'Dhaka',
+            illustrativeDistanceKm: 2.0,
+            ingredientIds: ['IF-ORANGE-PEEL'],
+            isSimulated: true,
+          ),
+        ],
+        missingIngredients: missing,
+      );
+      expect(
+        ranked.map((item) => item.market.name).toList(),
+        [
+          'Alpha Ingredient Shop',
+          'Bravo Ingredient Shop',
+          'Zulu Ingredient Shop',
+        ],
+      );
+      expect(
+        ranked.every((item) => item.market.illustrativeDistanceKm == 2.0),
+        isTrue,
       );
     });
   });

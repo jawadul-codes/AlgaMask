@@ -40,10 +40,32 @@ class SourcingEngine {
     return compareWithCatalogue(recipe, catalogue);
   }
 
+  bool _hasDuplicateIngredientIds(SourcingRecipe recipe) {
+    final seen = <String>{};
+    for (final ingredient in recipe.ingredients) {
+      if (!seen.add(ingredient.ingredientId)) return true;
+    }
+    return false;
+  }
+
   SourcingComparison compareWithCatalogue(
     SourcingRecipe recipe,
     SourcingCatalogue catalogue,
   ) {
+    if (_hasDuplicateIngredientIds(recipe)) {
+      return SourcingComparison(
+        recipe: recipe,
+        catalogue: catalogue,
+        recommendation: SourcingRecommendation(
+          quotes: const [],
+          label: 'No complete basket available',
+          explanation:
+              'Duplicate ingredient identifiers cannot produce a sourcing recommendation. The original recipe is unchanged.',
+        ),
+        missingEverywhere: const [],
+        marketSuggestions: const [],
+      );
+    }
     final mapper = IngredientMapper(catalogue.mappings);
     final quotes = [
       for (final supermarket in catalogue.supermarkets)
