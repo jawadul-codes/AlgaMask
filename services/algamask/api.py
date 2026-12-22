@@ -252,7 +252,6 @@ def require_feasible(payload, request, runtime=None, version=None):
         raise HTTPException(422, detail={'code': 'configuration_blocked', 'preflight': result})
 
 
-@app.post("/runs", response_model=RunResult)
 def create_run(payload: RunRequest, request: Request, idempotency_key: SubmissionKey = None):
     try:
         job, token = storage(request.app.state.run_store.reserve, idempotency_key or str(uuid4()), payload, execution_context(request),
@@ -260,6 +259,13 @@ def create_run(payload: RunRequest, request: Request, idempotency_key: Submissio
     except SubmissionConflict as exc:
         raise HTTPException(409, detail={'code': 'submission_conflict', 'message': str(exc)}) from exc
     return execute(job, token, request)
+
+
+if os.getenv("ALGAMASK_SCREENING_GATEWAY") == "1":
+    from .gateway import integrated_run
+    app.post("/runs", response_model=RunResult)(integrated_run)
+else:
+    app.post("/runs", response_model=RunResult)(create_run)
 
 
 @app.get('/jobs/{job_id}')
