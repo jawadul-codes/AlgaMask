@@ -52,10 +52,11 @@ def reserve_port(preferred, *, explicit=False):
 
 class LocalHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
-        path = self.path.split("?")[0].rstrip("/")
+        raw_path, separator, query = self.path.partition("?")
+        path = raw_path.rstrip("/")
         if path in ("/docs", "/docs/admin") and self.server.docs_origin:
             self.send_response(302)
-            self.send_header("Location", self.server.docs_origin + path)
+            self.send_header("Location", self.server.docs_origin + path + separator + query)
             self.end_headers()
             return
         super().do_GET()

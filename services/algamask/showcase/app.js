@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const button=(label,action,cls='')=>'<button class="'+cls+'" data-action="'+action+'">'+esc(label)+'</button>';
+let accessDirty=false, refreshing=false, lastGood=0, interval=30000;
 let model, token='', timer, expiry, poll, busy=false, dirty=false;
 const app=$('#app'), actions=$('#actions'), admin=document.body.dataset.mode==='admin';
 function notify(text){
@@ -13,13 +14,17 @@ async function request(path,payload){
   if(payload) headers['Content-Type']='application/json';
   const response=await fetch('/docs/'+path,{headers,method:payload?'POST':'GET',body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout(10000)});
   if(response.status===403){closePage();throw Error('Publication closed')}
+  if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Expected the documentation API. Check backend routing.');
   const data=await response.json();
   if(!response.ok) throw Error(data.detail||'Request failed');
   return data;
 }
 function closePage(){
   clearTimeout(poll); clearTimeout(expiry); model=null; actions.replaceChildren();
+  $('#progress').value=0;
   app.innerHTML='<div class="loading"><h2>Not Available</h2>Publication closed or connection lost. <a href="/docs">Retry</a></div>';
+  $('.loading a').href=location.href;
+  $('.loading a').onclick=e=>{e.preventDefault();location.reload()};
 }
 function art(){
   let paths='';
@@ -28,6 +33,16 @@ function art(){
     paths+='<ellipse cx="'+x+'" cy="'+y+'" rx="82" ry="26" transform="rotate('+(-35+i*.8)+' '+x+' '+y+')" stroke-width="1.25" stroke="'+(i%6?'#91cf99':'#ddff8c')+'"/>';
   }
   return '<svg aria-hidden="true" class="art" viewBox="0 0 320 360" fill="none">'+paths+'</svg>';
+}
+function formatted(body){
+  return esc(body).replace(/^\*\*(.+?)\*\*$/gm,'<strong>$1</strong>');
+}
+function content(s){
+  const [intro,...steps]=s.body.split('\n\n');
+  if(!s.nodes.length||steps.length!==s.nodes.length)
+    return '<div class="copy">'+formatted(s.body)+'</div>'+(s.nodes.length?'<div class="extra chart">'+diagram(s.nodes)+'</div>':'');
+  return '<div class="copy">'+formatted(intro)+'</div><p class="muted legend">↓ Next step on the main path · Expand for conditions and alternatives</p><ol class="steps">'+
+    s.nodes.map((label,i)=>'<li><details><summary>'+esc(label)+'</summary><p>'+formatted(steps[i])+'</p></details></li>').join('')+'</ol>';
 }
 function diagram(labels){
   const small=matchMedia('(max-width: 980px)').matches||labels.length>5;
@@ -47,33 +62,60 @@ function portrait(p){
   return p.photo?'<img loading="lazy" class="portrait" alt="'+esc(p.name)+'" src="'+esc(p.photo)+'">':'<span class="portrait">'+esc(p.name.split(/\s+/).map(x=>x[0]).join('').slice(0,2))+'</span>';
 }
 function team(page){
-  return '<h3>'+esc(page.team)+'</h3><div class="cards">'+page.people.map(p=>'<article class="card">'+portrait(p)+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.role)+'</p><a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a></article>').join('')+'</div>';
+  return '<h3>'+esc(page.team)+'</h3>'+(page.people.length?'':'<p class="muted">No public profiles in this edition.</p>')+'<div class="cards">'+page.people.map(p=>'<article class="card">'+portrait(p)+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.role)+'</p><p>'+esc(p.contribution)+'</p><a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a></article>').join('')+'</div>';
 }
-const metric=(n,label)=>'<div class="metric"><strong>'+esc(n??'—')+'</strong><span>'+label+'</span></div>';
+const metric=(n,label)=>'<div class="metric"><strong class="'+(n==null?'unknown':'')+'">'+esc(n??'Unknown')+'</strong><span>'+label+'</span></div>';
 const line=(name,status,future=false)=>'<div class="bar"><span>'+esc(name)+'</span><span class="badge '+(future?'future':'')+'">'+esc(status)+'</span></div>';
 function features(l){
   const has=path=>l.routes.some(r=>r.path===path);
-  const status=path=>!has(path)?'Unavailable':l.mode==='mock'?'Demo mode':l.retrieval==='ready'?'Ready':'Check retrieval';
-  return line('Nutrition preflight',l.mode==='development'?status('/runs/preflight'):'Requires development mode')+
-    line('Recipe screening · '+l.grid+' options',status('/runs'))+line('Evidence retrieval',l.retrieval,l.retrieval!=='ready')+
-    line('Saved reports',has('/runs/{run_id}/report')?'API available':'Unavailable')+
-    line('Expanded intervention review','Upcoming',true)+line('Sensory panel validation','Planned',true);
+  const route=path=>has(path)?'Route registered':'Unavailable';
+  return [
+    ['Spirulina, chlorella and blends',route('/runs')],
+    ['Nutrition targets and ingredient exclusions',route('/runs/preflight')],
+    ['Protein source selection','Implemented · development mode'],
+    ['Recipe comparison and experimental controls','Implemented'],
+    ['History and report generation',route('/runs/{run_id}/report')],
+    ['Tasting notes','Implemented · browser storage'],
+    ['RAG and scientific evidence retrieval',l.retrieval],
+    ['Citation checks and six-role orchestration','Implemented'],
+    ['Local LLM',l.provider==='ollama'?'Configured · readiness unknown':'Available when configured'],
+    ['MCP and n8n',l.gateway?'Gateway configured · reachability unknown':'Available when configured'],
+    ['Smart Sourcing','Concept preview'],
+    ['Analytics dashboard','Unknown'],
+    ['Sensory panel validation','Planned']
+  ].map(([name,value])=>line(name,value,/unknown|preview|planned|unavailable/i.test(value))).join('');
 }
 function analytics(l){
   const stats=l.stats;
-  return line('Backend · '+l.api,l.mode)+line('Retrieval',l.retrieval)+line('Explanation provider',l.provider)+
+  return line('API '+l.api+' · last check','Responded · '+l.mode)+line('Retrieval policy',l.retrievalPolicy)+
+    line('Generation readiness',l.mode==='mock'?'Disabled':l.provider==='extractive'?'Extractive':'Unknown')+
+    line('Ollama inference',l.verifiedPreviously?'Previously verified · current state unknown':'Unknown')+
+    line('Screening gateway',l.gateway?'Configured':'Direct backend')+line('MCP / n8n reachability','Unknown',true)+line('Retrieval',l.retrieval)+line('Explanation provider',l.provider)+
     line('Screening policy',l.policy)+line('Configured dataset',l.dataset||'Unavailable')+line('Configured index',l.index||'Unavailable')+
     (stats?line('Saved runs',stats.runs)+Object.entries(stats.jobs).map(([s,n])=>line('Jobs · '+s,n)).join('')+
     line('Last job event',stats.latest?new Date(stats.latest).toLocaleString():'No jobs'):'<p>Run storage unavailable or uninitialized.</p>')+
     line('Unique users','Not tracked',true);
 }
 function endpoints(l){
-  return l.routes.map(r=>'<details><summary><b>'+esc(r.method)+'</b> '+esc(r.path)+'</summary><p>'+esc(r.summary)+'<br>Inputs · '+esc([r.body,...r.inputs].filter(Boolean).join(', ')||'None')+'<br>Response · '+esc(r.result)+'</p></details>').join('')+'<a href="/api/docs" target="_blank" rel="noopener">Open interactive API schemas ↗</a>';
+  return l.routes.map(r=>'<details><summary><b>'+esc(r.method)+'</b> '+esc(r.path)+'</summary><p>'+esc(r.summary)+'<br>Inputs · '+esc([r.body,...r.inputs].filter(Boolean).join(', ')||'None')+'<br>Response · '+esc(r.result||'See schema')+'<br>Declared HTTP responses · '+esc(r.responses.join(', '))+'</p></details>').join('')+'<a href="/api/docs" target="_blank" rel="noopener">Open interactive API schemas ↗</a>';
 }
 // Extensions render trusted templates. Text from the editor must always be escaped.
+const results=[
+  ['Policy','Recall@3','MRR','p95 ms'],
+  ['Dense','55/56','.9653','19.98'],
+  ['Hybrid','55/56','.9777','17.74'],
+  ['Hybrid + reranking','56/56','1','195.46']
+];
+const trace=[['Profile',0.096],['Retrieval',157.472],['Chemistry',0.973],['Recipe',27.569],['Critic',1.696],['Impact',1.502]];
 const plugins={
+  scale:()=>'<table><caption>dev.11 retrieval · 56 development queries</caption>'+results.map((row,i)=>{
+    const tag=i?'td':'th';
+    return '<tr>'+row.map(cell=>'<'+tag+'>'+cell+'</'+tag+'>').join('')+'</tr>';
+  }).join('')+'</table><h3>One cold extractive run · stage time</h3>'+
+    trace.map(([name,ms])=>'<div class="bar"><span>'+name+'</span><meter min="0" max="160" value="'+ms+'" aria-label="'+name+' milliseconds"></meter><span>'+ms+' ms</span></div>').join('')+
+    '<p class="muted">benchmarks/orchestration/integrity_after.json · cold trace, CPU. Stage times exclude setup.</p>',
   team:()=>team(model.page),contributors:()=>'<a href="#team">View the team ↑</a>',
-  overview:()=>'<a href="#demo">See the demo steps ↑</a>',
+  overview:()=>'<a href="#demo">See the demo steps</a>',
   traction:()=>'<a href="#analytics">Inspect live activity ↓</a>',
   features:()=>features(model.live),analytics:()=>analytics(model.live),api:()=>endpoints(model.live),
   changes:()=>line('Documentation edition',model.version)+line('API version',model.live.api)
@@ -81,76 +123,139 @@ const plugins={
 function render(){
   const p=model.page;
   actions.innerHTML=button('Share','share')+button('Markdown','markdown')+button('PDF','pdf','primary');
-  let group='';
-  const links=p.sections.map(s=>{
-    const title=group!==s.group?'<b>'+esc(s.group)+'</b>':'';
-    group=s.group;
-    return title+'<a href="#'+s.id+'">'+esc(s.title)+'</a>';
-  }).join('');
-  app.innerHTML='<div class="layout"><aside><input type="search" aria-label="Search guide" placeholder="Search guide    /"><nav>'+links+'</nav></aside><main>'+
-    '<div class="hero">'+art()+'<small>Food science &nbsp; / &nbsp; Field guide</small><h1>'+esc(p.headline)+'</h1><p>'+esc(p.intro)+'</p>'+button('Explore the demo ↓','demo')+'</div>'+
-    '<div class="metrics"></div><p class="muted" id="sync"></p><p id="empty" hidden>No matching sections.</p>'+
-    p.sections.map((s,i)=>'<section id="'+s.id+'"><small>'+esc(s.group)+' &nbsp; / &nbsp; '+String(i+1).padStart(2,'0')+'</small><h2>'+esc(s.title)+'<a aria-label="Section link" href="#'+s.id+'">#</a></h2><div class="copy">'+esc(s.body)+'</div>'+
-      (s.nodes.length?'<div class="extra chart">'+diagram(s.nodes)+'</div>':'')+
-      '<div class="extra plugin">'+(Object.hasOwn(plugins,s.id)?plugins[s.id]():'')+'</div></section>').join('')+'</main></div>';
+  const groups=[];
+  for(const section of p.sections){
+    if(groups.at(-1)?.name!==section.group)groups.push({name:section.group,items:[]});
+    groups.at(-1).items.push(section);
+  }
+  const links=groups.map(g=>'<details open><summary>'+esc(g.name)+'</summary>'+
+    g.items.map(s=>'<a href="#'+s.id+'">'+esc(s.title)+'</a>').join('')+'</details>').join('');
+  app.innerHTML='<div class="layout"><aside id="contents"><input type="search" maxlength="160" aria-label="Search guide" placeholder="Search guide    /"><p id="matches" role="status"></p><nav aria-label="Contents">'+links+'</nav></aside><main>'+
+    '<div class="hero">'+art()+'<small>Food science &nbsp; / &nbsp; FoodSphere AI 2026</small><h1>'+esc(p.headline)+'</h1><p>'+esc(p.intro)+'</p>'+'<div class="paths">'+button('Explore the demo ↓','demo')+'<a href="#architecture">Architecture</a><a href="#analytics">System status</a></div></div>'+
+    '<div class="metrics"></div><div class="row sync"><p class="muted" id="sync"></p>'+
+    (admin?'':button('Refresh','refresh')+'<select id="interval" aria-label="Automatic refresh"><option value="30000">30 seconds</option><option value="60000">1 minute</option></select>')+'</div><p id="empty" hidden>No matching sections.</p>'+
+    p.sections.map((s,i)=>'<section id="'+s.id+'"><small>'+esc(s.group)+' &nbsp; / &nbsp; '+String(i+1).padStart(2,'0')+'</small><h2>'+esc(s.title)+(admin?'':button('Copy link','copy','copylink'))+'</h2>'+content(s)+
+      '<div class="extra plugin">'+(Object.hasOwn(plugins,s.id)?plugins[s.id]():'')+'</div></section>').join('')+'</main></div>'+button('↑ Top','top','top');
   $('input[type=search]').oninput=filter;
-  app.querySelector('nav').onclick=()=>{$('aside').classList.remove('open');filter('')};
+  if(!admin){
+    $('#interval').value=interval;
+    $('#interval').onchange=e=>{interval=Number(e.target.value);refresh()};
+  }
+  app.querySelector('nav').onclick=e=>{
+    if(e.target.closest('a')){drawer(false);filter('')}
+  };
   sync();
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
   highlight();
+}
+function drawer(open){
+  $('aside')?.classList.toggle('open',open);
+  $('#menu').setAttribute('aria-expanded',String(open));
+  if(open)$('input[type=search]').focus();
 }
 function filter(reset){
   const input=$('input[type=search]');
   if(reset==='')input.value='';
   const q=input.value.toLowerCase().trim();
+  all('mark').forEach(m=>{const p=m.parentNode;m.replaceWith(m.textContent);p.normalize()});
   let count=0;
   all('main section').forEach(s=>{
     const match=s.textContent.toLowerCase().includes(q);
     s.hidden=!match; $('nav a[href="#'+s.id+'"]').hidden=!match;
-    if(match) count++;
+    if(!match)return;
+    count++;
+    if(!q)return;
+    const walk=document.createTreeWalker(s,NodeFilter.SHOW_TEXT), nodes=[];
+    while(walk.nextNode())nodes.push(walk.currentNode);
+    for(const node of nodes){
+      if(!node.parentElement.closest('svg,button')&&node.data.toLowerCase().includes(q)){
+        const mark=document.createElement('mark');
+        const tail=node.splitText(node.data.toLowerCase().indexOf(q));
+        tail.splitText(Math.min(q.length,tail.length));
+        tail.replaceWith(mark);mark.append(tail);
+        const detail=mark.closest('details');if(detail)detail.open=true;
+      }
+    }
   });
+  for(const d of all('nav details')){
+    d.hidden=!d.querySelector('a:not([hidden])');
+    if(q)d.open=true;
+  }
+  $('#matches').textContent=q?(count?count+' matching sections':'No matching sections'):'';
   $('#empty').hidden=!!count;
 }
 function highlight(){
+  if(!$('.top'))return;
+  $('.top').hidden=scrollY<480;
+  $('#progress').value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const current=all('main section').filter(x=>!x.hidden&&x.getBoundingClientRect().top<=140).at(-1);
-  all('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current?.id));
+  for(const a of all('nav a')){
+    const active=a.hash==='#'+current?.id;
+    if(active&&!a.classList.contains('active')){
+      const aside=$('aside');
+      if(a.offsetTop<aside.scrollTop+60||a.offsetTop>aside.scrollTop+aside.clientHeight-40)
+        aside.scrollTop=a.offsetTop-aside.clientHeight/2;
+    }
+    a.classList.toggle('active',active);
+    if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+  }
 }
 function sync(){
   const l=model.live;
-  $('.metrics').innerHTML=metric(l.grid,'Grid options')+metric(l.notes,'Indexed notes')+metric(l.stats?.runs,'Saved runs');
+  $('.metrics').innerHTML=metric(l.grid,'Grid options')+metric(l.notes,'Manifest notes')+metric(l.stats?.runs,'Saved runs');
   $('#sync').textContent='Updated '+new Date(model.now).toLocaleTimeString()+' · '+l.mode+' mode · '+l.routes.length+' API operations · Edition '+model.version;
   for(const id of ['features','analytics'])$('#'+id+' .plugin').innerHTML=plugins[id]();
+  if($('input[type=search]').value)filter();
 }
 async function refresh(){
+  if(refreshing||document.hidden)return;
+  refreshing=true;
   clearTimeout(poll);
   try{
     const data=await request('data?version='+(model?.version||0));
+    if(!model&&!data.page)return;
     model={...model,...data};
+    lastGood=Date.now();
     clearTimeout(expiry);
     if(data.expires){
       const delay=Date.parse(data.expires)-Date.parse(data.now);
       if(delay<2147483647)expiry=setTimeout(closePage,Math.max(0,delay));
     }
     if(data.page)render();else sync();
-    poll=setTimeout(refresh,5000);
-  }catch(e){console.error(e);closePage()}
+  }catch{
+    if(model&&Date.now()-lastGood<120000){
+      try{
+        const access=await request('access');
+        if(model&&access.version===model.version&&!access.expires){
+          sync();
+          $('#sync').textContent+=' · Stale data. Refresh to retry.';
+          return;
+        }
+      }catch{}
+    }
+    closePage();
+  }finally{
+    refreshing=false;
+    if(model&&!document.hidden)poll=setTimeout(refresh,interval);
+  }
 }
 function markdown(){
   const p=model.page;
   const parts=['# '+p.headline,p.intro,$('#sync').textContent];
   for(const s of p.sections){
     parts.push('## '+s.title,s.body,s.nodes.join(' → '));
-    if(s.id==='team')parts.push(p.team,...p.people.map(m=>'- '+m.name+' · '+m.role+' · '+m.email));
+    if(s.id==='scale')parts.push([results[0],results[0].map(()=>'---'),...results.slice(1)].map(row=>'| '+row.join(' | ')+' |').join('\n'),'Cold stage times · benchmarks/orchestration/integrity_after.json');
+    if(s.id==='team')parts.push(p.team,...p.people.map(m=>'- '+m.name+' · '+m.role+' · '+m.email+' · '+(m.contribution||'')));
     else if(s.id==='api')parts.push(...model.live.routes.map(r=>'- '+r.method+' '+r.path+' — '+r.summary+' ('+[r.body,...r.inputs].filter(Boolean).join(', ')+') → '+r.result));
     else parts.push(...all('#'+s.id+' .bar').map(el=>'- '+el.firstChild.textContent+' · '+el.lastChild.textContent));
   }
   const link=document.createElement('a');
-  link.href=URL.createObjectURL(new Blob([parts.filter(Boolean).join('\n\n').replaceAll('<','&lt;')],{type:'text/markdown'}));
+  link.href=URL.createObjectURL(new Blob([parts.filter(Boolean).join('\n\n').replaceAll('<','&lt;').replaceAll('\\','\\\\').replaceAll('[','\\[').replaceAll(']','\\]')],{type:'text/markdown'}));
   link.download='AlgaMask-guide.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
 }
 function login(){
-  token='';model=null;dirty=false;actions.replaceChildren();$('#menu').hidden=true;
-  app.innerHTML='<form class="panel login"><small>AlgaMask / Publishing</small><h2>Editor sign in</h2><label>Admin or super admin key<input id="key" type="password" required autocomplete="current-password"></label><button class="primary">Open editor</button></form>';
+  token='';model=null;dirty=false;accessDirty=false;app.oninput=null;actions.replaceChildren();$('#menu').hidden=true;
+  app.innerHTML='<form class="panel login"><small>AlgaMask / Publishing</small><h2>Editor sign in</h2><label>Admin or super admin key<input id="key" type="password" required autocomplete="off"></label><button class="primary">Open editor</button></form>';
   $('form').onsubmit=async e=>{
     e.preventDefault(); token=$('#key').value.trim();
     try{model=await request('admin/state');editor()}catch(err){token='';notify(err.message)}
@@ -165,7 +270,9 @@ function editor(){
     '<div class="panel"><h3>Public access</h3><label>Visibility<select id="mode"><option value="off">Off · close now</option><option value="on">On · always available</option><option value="scheduled">Scheduled</option></select></label>'+
     '<div id="window"><p>Dhaka time (UTC+6). The end minute is included.</p><label>Start<input type="datetime-local" id="start" value="'+local(a.start)+'"></label><label>End<input type="datetime-local" id="end" value="'+local(new Date(Date.parse(a.end)-60000).toISOString())+'"></label>'+
     '<label>Or set duration in hours<input type="number" min="1" max="87600" id="duration" placeholder="From start time"></label></div>'+button('Apply access only','access','primary')+'</div>'+
-    '<p>Click text to edit it in place. Drag a section handle or use the arrows to reorder. Publishing replaces the public edition and keeps the current access settings.</p>'+
+    '<div class="panel"><h3>Edition history</h3><div id="history"></div>'+button('Refresh default sections','defaults')+button('Discard unsaved edits','discard')+
+    '<p>Refresh updates untouched original sections in the saved draft and adds missing topics. Review before publishing.</p></div>'+
+    '<p>Use **bold** on a separate line for a subheading. For expandable steps, put a blank line between the introduction and each step description. Click text to edit it in place. Drag a section handle or use the arrows to reorder. Publishing replaces the public edition and keeps the current access settings.</p>'+
     '<div class="hero"><h1 contenteditable="plaintext-only" id="headline">'+esc(p.headline)+'</h1><p contenteditable="plaintext-only" id="intro">'+esc(p.intro)+'</p></div><div id="blocks"></div>'+button('Add section','add')+'</main>';
   $('#mode').value=a.mode;
   $('#mode').onchange=()=>$('#window').hidden=$('#mode').value!=='scheduled';
@@ -177,26 +284,36 @@ function editor(){
   $('#start').onchange=$('#duration').oninput;
   $('#end').oninput=()=>$('#duration').value='';
   p.sections.forEach(block);status();
-  app.oninput=()=>{dirty=true};
+  accessDirty=false;
+  app.oninput=e=>{
+    if(e.target.closest('#window,#mode'))accessDirty=true;
+    else if(e.target.closest('.edit'))dirty=true;
+  };
 }
 function status(){
-  $('#status').textContent='Public access '+(model.visible?'open':'closed')+' · '+model.access.mode+' · Edition '+model.version+' · Revision '+model.revision;
+  const access=model.access, now=Date.parse(model.now);
+  const next=access.mode==='scheduled'?[access.start,access.end].find(t=>Date.parse(t)>now):null;
+  $('#history').innerHTML=model.history.map(h=>'<div class="bar"><span>Edition '+h.version+' · '+esc(h.created?local(h.created).replace('T',' ')+' Dhaka · '+h.role:'Original archive')+
+    (h.restored_from?' · Restored from '+h.restored_from:'')+'</span>'+(h.version===model.version?'Current':button('Restore edition '+h.version,'restore'))+'</div>').join('')||'<p>No previous editions archived.</p>';
+  $('#status').textContent='Public access '+(model.visible?'open':'closed')+' · '+model.access.mode+' · Edition '+model.version+' · Revision '+model.revision+
+    (next?' · Next change '+local(next).replace('T',' ')+' Dhaka (UTC+6)':' · No scheduled change');
 }
 function field(label,name,value){
   return '<label>'+label+'<input class="'+name+'" value="'+esc(value)+'"></label>';
 }
 function person(p){
   const el=document.createElement('div');el.className='card person';
-  el.innerHTML=portrait(p)+'<label>Portrait<input type="file" accept="image/jpeg,image/png,image/webp"></label>'+field('Full name','name',p.name)+field('Role','role',p.role)+field('Public email','email',p.email)+button('Remove member','remove');
+  el.innerHTML=portrait(p)+'<label>Portrait<input type="file" accept="image/jpeg,image/png,image/webp"></label>'+field('Full name','name',p.name)+field('Role','role',p.role)+field('Public email','email',p.email)+field('Contribution','contribution',p.contribution)+
+    button('Remove photo','unphoto')+button('Move up','up')+button('Move down','down')+button('Remove member','remove');
   el.dataset.photo=p.photo;
   el.querySelector('[type=file]').onchange=async e=>{
     const file=e.target.files[0];if(!file)return;
     try{
-      if(file.size>10000000)throw Error();
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10000000)throw Error();
       const img=await createImageBitmap(file);
       const side=Math.min(img.width,img.height),c=document.createElement('canvas');
       c.width=c.height=320;c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,320,320);img.close();
-      el.dataset.photo=c.toDataURL('image/jpeg',.84);
+      dirty=true;el.dataset.photo=c.toDataURL('image/jpeg',.84);
       el.querySelector('.portrait').outerHTML=portrait({photo:el.dataset.photo,name:''});
     }catch{notify('Use a valid portrait up to 10 MB.')}
   };
@@ -211,7 +328,7 @@ function block(s){
     (s.id==='team'?field('Team name (optional)','team',model.page.team)+'<p>Only publish portraits and emails with permission.</p><div class="cards"></div>'+button('Add member','member'):'');
   $('#blocks').append(el);
   if(s.id==='team')model.page.people.forEach(person);
-  if(s.nodes.length)el.querySelector('.nodes').oninput=e=>el.querySelector('.chart').innerHTML=diagram(e.target.value.split('|').map(n=>n.trim()).slice(0,8));
+  if(s.nodes.length)el.querySelector('.nodes').oninput=e=>el.querySelector('.chart').innerHTML=diagram(e.target.value.split('|').map(n=>n.trim()).slice(0,12));
   el.ondragstart=e=>{if(e.target.draggable){dragged=el;e.dataTransfer.setData('text/plain',s.id)}};
   el.ondragend=()=>dragged=null;
   el.ondragover=e=>e.preventDefault();
@@ -219,29 +336,33 @@ function block(s){
 }
 function collect(){
   return {headline:$('#headline').innerText,intro:$('#intro').innerText,team:$('.team').value,
-    people:all('.person').map(el=>({name:el.querySelector('.name').value,role:el.querySelector('.role').value,email:el.querySelector('.email').value,photo:el.dataset.photo})),
+    people:all('.person').map(el=>({name:el.querySelector('.name').value,role:el.querySelector('.role').value,email:el.querySelector('.email').value,contribution:el.querySelector('.contribution').value,photo:el.dataset.photo})),
     sections:all('#blocks section').map(el=>({id:el.dataset.id,title:el.querySelector('h2').innerText,body:el.querySelector('.copy').innerText,group:el.querySelector('.group').value,nodes:el.querySelector('.nodes')?.value.split('|').map(n=>n.trim())||[]}))};
 }
-async function save(action){
+async function save(action,version){
   if(busy)return;
-  const payload={action,revision:model.revision};
+  const payload={action,revision:model.revision,version};
   if(action==='access'){
     const mode=$('#mode').value;
+    if(mode==='scheduled'&&['#start','#end','#duration'].some(id=>!$(id).checkValidity()||(id!=='#duration'&&!$(id).value)))
+      throw Error('Check the Dhaka dates and duration.');
     payload.access=mode==='scheduled'?{mode,start:utc($('#start').value),end:new Date(Date.parse(utc($('#end').value))+60000).toISOString()}:{...model.access,mode};
-  }else{
+  }else if(action==='publish'||action==='draft'){
     payload.page=collect();
     if(action==='publish'&&!confirm('Publish this edition, including all team contacts, under the current access settings?'))return;
   }
   busy=true;
+  app.inert=true;actions.inert=true;notify('Saving…');
   try{
-    model=await request('admin/state',payload);status();
-    if(action!=='access')dirty=false;
-    notify({draft:'Draft saved',publish:'Edition published',access:'Access updated'}[action]);
-  }finally{busy=false}
+    model=await request('admin/state',payload);
+    if(action==='refresh')editor();else status();
+    if(action==='access')accessDirty=false;else dirty=false;
+    notify({refresh:'Draft refreshed. Review before publishing.',rollback:'Edition restored. Draft retained.',draft:'Draft saved',publish:'Edition published',access:'Access updated'}[action]);
+  }finally{busy=false;app.inert=false;actions.inert=false}
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
-  const a=b.dataset.action,el=b.closest('section');
+  const a=b.dataset.action,el=b.closest('.person,section');
   try{
     if(a==='preview'&&!busy){
       const fresh=await request('admin/state');
@@ -263,35 +384,58 @@ document.addEventListener('click',async e=>{
       };
     }
     if(['draft','publish','access'].includes(a))await save(a);
-    if(a==='logout'&&(!dirty||confirm('Discard unsaved edits?')))login();
+    if(a==='discard'&&confirm('Discard all unsaved edits and reload the saved draft?')){
+      model=await request('admin/state');dirty=false;editor();
+    }
+    if(a==='defaults'||a==='restore'){
+      if(dirty||accessDirty)return notify('Save or discard edits first.');
+      if(a==='defaults'&&confirm('Update untouched defaults in the private draft?'))await save('refresh');
+      if(a==='restore'&&confirm('Republish this edition including its contacts? The draft stays unchanged.'))
+        await save('rollback',Number(b.textContent.split(' ').at(-1)));
+    }
+    if(a==='unphoto'){
+      el.dataset.photo='';el.querySelector('[type=file]').value='';
+      el.querySelector('.portrait').outerHTML=portrait({name:el.querySelector('.name').value});
+      dirty=true;
+    }
+    if(a==='logout'&&!busy&&(!(dirty||accessDirty)||confirm('Discard unsaved edits?')))login();
     if(a==='member')person({name:'',role:'',email:'',photo:''});
     if(a==='add'){block({id:'extra-'+Date.now(),title:'New section',group:'Appendix',nodes:[],body:'Enter section text'});$('#blocks').lastChild.scrollIntoView()}
     if(a==='remove')b.closest('.person,section').remove();
     if(a==='up')el.previousElementSibling?.before(el);
     if(a==='down')el.nextElementSibling?.after(el);
     if(['member','add','remove','up','down'].includes(a))dirty=true;
-    if(b.id==='menu')$('aside')?.classList.toggle('open');
+    if(b.id==='menu'&&$('aside'))drawer(!$('aside').classList.contains('open'));
+    if(a==='top'){filter('');window.scrollTo(0,0)}
+    if(a==='refresh')await refresh();
+    if(a==='copy'){
+      const url=new URL(location.href);url.hash=el.id;
+      try{await navigator.clipboard.writeText(url.href);notify('Section link copied')}catch{prompt('Copy link',url.href)}
+    }
     if(a==='demo'){filter('');location.hash='demo';$('#demo').scrollIntoView()}
-    if(a==='share'){try{await navigator.clipboard.writeText(location.href);notify('Link copied')}catch{prompt('Copy link',location.href)}}
-    if(a==='markdown'||a==='pdf'){
-      const check=await request('data?version='+model.version);
-      if(check.page){location.reload();return}
+    if(!admin&&a==='share'){try{await navigator.clipboard.writeText(location.href);notify('Link copied')}catch{prompt('Copy link',location.href)}}
+    if(!admin&&(a==='markdown'||a==='pdf')){
+      const check=await request('access');
+      if(!model)return;
+      if(check.version!==model.version){location.reload();return}
       if(a==='markdown')markdown();
       else{filter('');const closed=all('details:not([open])');closed.forEach(d=>d.open=true);window.print();closed.forEach(d=>d.open=false)}
     }
   }catch(error){notify(error.message)}
 });
 if(admin){
-  login();window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+  login();window.onbeforeunload=e=>{if(dirty||accessDirty){e.preventDefault();e.returnValue=true}};
 }else{
   refresh();window.onscroll=highlight;
+  document.onvisibilitychange=()=>{if(document.hidden)clearTimeout(poll);else if(model)refresh()};
+  window.onhashchange=()=>{if(model){if($('input[type=search]').value)filter('');document.getElementById(location.hash.slice(1))?.scrollIntoView()}};
   window.onpageshow=e=>{if(e.persisted)location.reload()};
   window.onkeydown=e=>{
     if(!model)return;
-    if(e.key==='/'&&e.target.tagName!=='INPUT'){e.preventDefault();$('aside').classList.add('open');$('input').focus()}
-    if(e.key==='Escape'){$('aside').classList.remove('open');filter('')}
+    if(e.key==='/'&&e.target.tagName!=='INPUT'){e.preventDefault();drawer(true)}
+    if(e.key==='Escape'){drawer(false);filter('')}
     if(e.key==='Enter'&&e.target.type==='search')$('nav a:not([hidden])')?.click();
   };
-  matchMedia('(max-width: 980px)').onchange=()=>model?.page.sections.forEach(s=>{if(s.nodes.length)$('#'+s.id+' .chart').innerHTML=diagram(s.nodes)});
+  matchMedia('(max-width: 980px)').onchange=()=>model?.page.sections.forEach(s=>{const chart=$('#'+s.id+' .chart');if(chart)chart.innerHTML=diagram(s.nodes)});
 }
 

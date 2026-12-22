@@ -110,7 +110,10 @@ flutter run -d chrome --web-port 3000 --dart-define=API_BASE_URL=http://127.0.0.
 Use loopback for this single-user development service. Open the
 [live field guide](http://127.0.0.1:8000/docs) (public by default) or
 use the [admin editor](http://127.0.0.1:8000/docs/admin) to preview and publish it.
-See [publishing instructions](docs/SHOWCASE.md) for admin keys and scheduling.
+See [publishing instructions](docs/SHOWCASE.md) for credentials, draft upgrades,
+scheduling and edition recovery. Existing publications retain their content until
+an editor refreshes the private draft and publishes it. Review the
+[verification report](docs/SHOWCASE_VERIFICATION.md) for local results and deployment limits.
 [Swagger API reference](http://127.0.0.1:8000/api/docs) is available separately.
 Publishing controls apply only to the guide. Keep screening APIs on a trusted network.
 
