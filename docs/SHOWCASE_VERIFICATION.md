@@ -1,5 +1,31 @@
 # Field guide verification · 22 December 2026
 
+## Production release · 16:32 UTC
+
+**PASS for the deployed guide and routing checks.** The [public guide](https://algamask.vercel.app/docs?view=guide&lang=en#ai) now opens [the expected Render page](https://algamask-api-svqk.onrender.com/docs?view=guide&lang=en#ai). This release supersedes the earlier partial verdicts below.
+
+**Root cause.** Authenticated inspection identified the verified domain owner as [triarchy/algamask](https://vercel.com/triarchy/algamask). Its Git connection tracks `closed-gates/algamask` on main. The successful checks for `triarchy1/alga-mask` and `triarchy1/alga-mask-yskz` belonged to separate projects. The production alias had remained on the December 15 deployment from the other repository.
+
+| Check | Before | Verified production result |
+|---|---|---|
+| Frontend source | closed-gates/algamask at 019e2f8 | [jawadul-codes/AlgaMask at 88b5f90](https://github.com/jawadul-codes/AlgaMask/commit/88b5f9070e0fbd88340a7b00533ed0bf8f137ed8) |
+| Vercel deployment | [AtRZfAfMqr2hxu2LCEZEanYmUogE](https://vercel.com/triarchy/algamask/AtRZfAfMqr2hxu2LCEZEanYmUogE) | [A6Cq8ciARo2LaHjAysMrHzHtH2ub](https://vercel.com/triarchy/algamask/A6Cq8ciARo2LaHjAysMrHzHtH2ub), READY, alias lookup matched the promoted ID |
+| main.dart.js | 2,909,071 bytes, SHA-256 `10800555b7cb1fb99f6ddb0327838afd125f066905dcfe1ced425c687d8187ab` | 3,107,532 bytes, SHA-256 `a1361038afae2ce9783eb017ad8a9066bfa29f235f473d3fde747217d2a74b1f` on both candidate and public domain |
+| Desktop and mobile Chrome | 6/18 passed, six lost queries and six 404s | 18/18 passed in fresh contexts with no authentication, network interception or retries |
+| Reader and admin | Slash variants failed | Both forms of /docs and /docs/admin worked. All 14 reader loads showed 33 sections with one data request each. Four admin loads reached sign-in. Anonymous state access returned 401 |
+| Queries and history | Only the fragment survived | Single, combined, repeated, encoded and empty values survived. Reload, back and forward retained the query. A separate next parameter naming another site stayed on the trusted API |
+| Median timings | 10 loads, frontend headers 153.5 ms, Render HTML 154.5 ms, data 81 ms, visible content 1,650.5 ms | 14 loads including recovered slash routes, frontend headers 163.5 ms, Render HTML 149.5 ms, data 73.5 ms, visible content 2,019 ms (1,525–2,641 ms) |
+
+The production build used the tracked Flutter inputs, both repository build scripts and vercel.json from the commit above, with the build cache disabled. The deployment metadata records sourceRepository and sourceCommit. It was staged without assigning domains, tested and promoted after approval. The temporary credential Vercel CLI created during protected verification was revoked and the project protection setting verified before promotion. No application logic, public content or access schedule changed for this rollout.
+
+**Availability caveat.** Four initial candidate loads timed out. A direct trace observed Render returning 502 for the HTML before reader JavaScript could execute. A subsequent health request took 17.4 seconds and returned 200. All four cases passed on retry. The evidence does not establish the infrastructure cause. No public load timed out after promotion. The two timing samples cover different route mixes.
+
+**Regression evidence.** Native Chrome preserved the full link while hidden, made zero initial data requests, then one on activation and one on return. The homepage and Meet the algae navigation rendered. The independent Flutter release passed 10 routing checks and 187 default tests. The optional saved-run test passed separately using the existing two fixtures. The 11 scoped documentation tests and separate reader, migration and validation checks passed again. The prior 494 other backend passes and 82 opt-in skips are recorded below. The production health, status, access and analytics route observations remained consistent.
+
+**Future releases.** The production Git connection remains unchanged. A push to this repository alone will not update this alias, and a deployment from the linked repository could replace the promoted build. Until the owner chooses to change the integration, stage reviewed main revisions on the existing triarchy/algamask project, check the deployment URL, promote it and verify the public domain. Confirm the project and repository before using the historical rollout steps below.
+
+---
+
 ## Production reliability follow-up · 15:08–15:18 UTC
 
 **PARTIAL.** The updated reader from [23bfce8](https://github.com/jawadul-codes/AlgaMask/commit/23bfce817f1cec69ed31e61a057c6a761dd64a10) was observed on Render at 15:14 UTC. The complete app.js matched the inline script after normalizing line endings. The public frontend still served older JavaScript. The earlier reviews below are historical. The current acceptance scope excludes profile work.
