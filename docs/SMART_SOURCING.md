@@ -35,8 +35,9 @@ Each eligible candidate card on the screening report and on a reopened history
 report includes **Find ingredients**. The action is omitted when:
 
 - the run has no eligible recipe
-- generation failed
+- generation failed or returned insufficient data
 - ingredient identifiers or quantities are missing
+- the same ingredient identifier appears more than once
 - the formulation is a comparison control
 
 Opening Smart Sourcing does not submit a new experiment, repeat retrieval or
@@ -120,14 +121,21 @@ compatible products.
 - For equal coverage, prefer greater price completeness. A basket with an
   unknown price is not treated as cheaper merely because the unknown amount
   is omitted from the known subtotal.
-- Compare partial-basket costs only when the available ingredient sets match
-  and every available item has a known price.
+- Remaining equal-coverage baskets are grouped by their canonical available
+  ingredient set (sorted ingredient IDs). Monetary subtotals are compared
+  only inside a group where every available item is fully priced.
+- Incomparable groups are ordered by that canonical ingredient-set key, not
+  by mixing cost with supermarket name. This keeps ranking transitive and
+  independent of quote order. A more expensive equivalent of the same
+  available set never outranks a cheaper fully priced match.
+- Remaining ties use supermarket name, then supermarket ID.
 - When price comparison is uncertain, the label says so and does not claim
   the cheapest price.
-- Equal ranks use supermarket name as a deterministic tie-break.
 - Price differences are calculated only between complete baskets and are
   described as estimated differences using illustrative prices.
 - A partial basket is never described as a complete recipe purchase.
+- Ranking copies the quote list before sorting and does not mutate caller
+  input.
 
 ## Availability and missing ingredients
 
@@ -193,6 +201,8 @@ simulated supermarket product.
 - Matches are identifier-based and limited to the local catalogue.
 - Retail products are representative examples, not verified equivalents.
 - No live supermarket, map, location or checkout service is connected.
+- No GPS location is collected. Suggested markets do not guarantee ingredient stock.
+- Duplicate recipe ingredient identifiers cannot produce a sourcing recommendation.
 - Alternative markets are fictional preview records.
 
 See also [architecture](SMART_SOURCING_ARCHITECTURE.md),

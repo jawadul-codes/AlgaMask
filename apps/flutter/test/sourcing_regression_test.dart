@@ -65,7 +65,9 @@ SupermarketQuote quote({
 
 LineQuote line(String id, {required bool available, int? cost}) => LineQuote(
   ingredient: RecipeIngredient(ingredientId: id, displayName: id, grams: 1),
-  status: available ? AvailabilityStatus.available : AvailabilityStatus.unavailable,
+  status: available
+      ? AvailabilityStatus.available
+      : AvailabilityStatus.unavailable,
   mapping: null,
   purchaseCostPoisha: cost,
 );
@@ -163,28 +165,31 @@ void main() {
       expect(result.supermarketId, 'm');
     });
 
-    test('multiple unknown prices still lose to a fully priced equal basket', () {
-      final result = recommender.recommend([
-        quote(
-          id: 's',
-          name: 'Shwapno',
-          kind: BasketKind.partial,
-          available: 3,
-          required: 4,
-          unknownPriceCount: 2,
-          subtotal: 10000,
-        ),
-        quote(
-          id: 'm',
-          name: 'Meena Bazar',
-          kind: BasketKind.partial,
-          available: 3,
-          required: 4,
-          subtotal: 40000,
-        ),
-      ]);
-      expect(result.supermarketId, 'm');
-    });
+    test(
+      'multiple unknown prices still lose to a fully priced equal basket',
+      () {
+        final result = recommender.recommend([
+          quote(
+            id: 's',
+            name: 'Shwapno',
+            kind: BasketKind.partial,
+            available: 3,
+            required: 4,
+            unknownPriceCount: 2,
+            subtotal: 10000,
+          ),
+          quote(
+            id: 'm',
+            name: 'Meena Bazar',
+            kind: BasketKind.partial,
+            available: 3,
+            required: 4,
+            subtotal: 40000,
+          ),
+        ]);
+        expect(result.supermarketId, 'm');
+      },
+    );
 
     test('all unknown prices do not invent a cheapest basket', () {
       final result = recommender.recommend([
@@ -207,7 +212,10 @@ void main() {
       ]);
       expect(result.supermarketId, 'a');
       expect(result.label, contains('price comparison incomplete'));
-      expect(result.explanation, contains('Unknown prices are not treated as zero'));
+      expect(
+        result.explanation,
+        contains('Unknown prices are not treated as zero'),
+      );
     });
 
     test('all known partial prices compare the fully priced subtotals', () {
@@ -273,10 +281,10 @@ void main() {
           kind: BasketKind.partial,
           available: 2,
           required: 3,
-          subtotal: 10000,
+          subtotal: 90000,
           lines: [
-            line('IF-OAT-DRY', available: true, cost: 5000),
-            line('IF-DATE-DRIED', available: true, cost: 5000),
+            line('IF-OAT-DRY', available: true, cost: 45000),
+            line('IF-DATE-DRIED', available: true, cost: 45000),
             line('IF-SPI-PWD', available: false),
           ],
         ),
@@ -286,62 +294,67 @@ void main() {
           kind: BasketKind.partial,
           available: 2,
           required: 3,
-          subtotal: 90000,
+          subtotal: 10000,
           lines: [
-            line('IF-OAT-DRY', available: true, cost: 45000),
-            line('IF-SPI-PWD', available: true, cost: 45000),
+            line('IF-OAT-DRY', available: true, cost: 5000),
+            line('IF-SPI-PWD', available: true, cost: 5000),
             line('IF-DATE-DRIED', available: false),
           ],
         ),
       ]);
-      expect(result.supermarketId, 'm');
+      // Dates+oats sorts before oats+spirulina. Shwapno is more expensive, so
+      // a cost comparison would have picked Meena Bazar.
+      expect(result.supermarketId, 's');
       expect(result.label, contains('price comparison incomplete'));
     });
 
-    test('equal complete costs and equal partial ranks use supermarket name', () {
-      final complete = recommender.recommend([
-        quote(
-          id: 'm',
-          name: 'Meena Bazar',
-          kind: BasketKind.complete,
-          available: 2,
-          required: 2,
-          completeCost: 10000,
-          subtotal: 10000,
-        ),
-        quote(
-          id: 'a',
-          name: 'Agora',
-          kind: BasketKind.complete,
-          available: 2,
-          required: 2,
-          completeCost: 10000,
-          subtotal: 10000,
-        ),
-      ]);
-      expect(complete.supermarketId, 'a');
-      expect(complete.tiedSupermarketIds, containsAll(['a', 'm']));
+    test(
+      'equal complete costs and equal partial ranks use supermarket name',
+      () {
+        final complete = recommender.recommend([
+          quote(
+            id: 'm',
+            name: 'Meena Bazar',
+            kind: BasketKind.complete,
+            available: 2,
+            required: 2,
+            completeCost: 10000,
+            subtotal: 10000,
+          ),
+          quote(
+            id: 'a',
+            name: 'Agora',
+            kind: BasketKind.complete,
+            available: 2,
+            required: 2,
+            completeCost: 10000,
+            subtotal: 10000,
+          ),
+        ]);
+        expect(complete.supermarketId, 'a');
+        expect(complete.tiedSupermarketIds, containsAll(['a', 'm']));
 
-      final partial = recommender.recommend([
-        quote(
-          id: 's',
-          name: 'Shwapno',
-          kind: BasketKind.partial,
-          available: 2,
-          required: 3,
-          subtotal: 20000,
-        ),
-        quote(
-          id: 'a',
-          name: 'Agora',
-          kind: BasketKind.partial,
-          available: 2,
-          required: 3,
-          subtotal: 20000,
-        ),
-      ]);
-      expect(partial.supermarketId, 'a');
-    });
+        final partial = recommender.recommend([
+          quote(
+            id: 's',
+            name: 'Shwapno',
+            kind: BasketKind.partial,
+            available: 2,
+            required: 3,
+            subtotal: 20000,
+          ),
+          quote(
+            id: 'a',
+            name: 'Agora',
+            kind: BasketKind.partial,
+            available: 2,
+            required: 3,
+            subtotal: 20000,
+          ),
+        ]);
+        expect(partial.supermarketId, 'a');
+      },
+    );
 
     test('zero-price products remain known prices', () {
       final json = cloneCatalogue();
@@ -368,9 +381,15 @@ void main() {
         ]),
         parseCatalogue(catalogueJson()),
       );
-      expect(comparison.quotes.every((item) => item.availableCount == 0), isTrue);
+      expect(
+        comparison.quotes.every((item) => item.availableCount == 0),
+        isTrue,
+      );
       expect(comparison.recommendation.supermarketId, isNull);
-      expect(comparison.missingEverywhere.single.ingredientId, 'IF-ORANGE-PEEL');
+      expect(
+        comparison.missingEverywhere.single.ingredientId,
+        'IF-ORANGE-PEEL',
+      );
       expect(comparison.marketSuggestions, hasLength(3));
     });
   });
@@ -388,16 +407,19 @@ void main() {
       [0, 0],
     ];
 
-    test('catalogue parsing preserves poisha and does not round to whole taka', () {
-      for (final entry in cases) {
-        final json = cloneCatalogue();
-        (json['products'] as List).first['package_price_bdt'] = entry[0];
-        final parsed = parseCatalogue(json).products.first;
-        expect(parsed.packagePricePoisha, entry[1], reason: '${entry[0]}');
-        expect(offerPricePoisha(parsed), entry[1]);
-        expect(bdtToPoisha(entry[0]), entry[1]);
-      }
-    });
+    test(
+      'catalogue parsing preserves poisha and does not round to whole taka',
+      () {
+        for (final entry in cases) {
+          final json = cloneCatalogue();
+          (json['products'] as List).first['package_price_bdt'] = entry[0];
+          final parsed = parseCatalogue(json).products.first;
+          expect(parsed.packagePricePoisha, entry[1], reason: '${entry[0]}');
+          expect(offerPricePoisha(parsed), entry[1]);
+          expect(bdtToPoisha(entry[0]), entry[1]);
+        }
+      },
+    );
 
     test('null, negative and non-finite prices stay rejected or unknown', () {
       expect(bdtToPoisha(null), isNull);
@@ -414,15 +436,19 @@ void main() {
       expect(() => parseCatalogue(negative), throwsA(isA<SourcingException>()));
 
       final infinite = cloneCatalogue();
-      (infinite['products'] as List).first['package_price_bdt'] = double.infinity;
+      (infinite['products'] as List).first['package_price_bdt'] =
+          double.infinity;
       expect(() => parseCatalogue(infinite), throwsA(isA<SourcingException>()));
     });
 
-    test('more than two decimal places round half away from zero to poisha', () {
-      expect(decimalBdtToPoisha('1.254'), 125);
-      expect(decimalBdtToPoisha('1.255'), 126);
-      expect(decimalBdtToPoisha('1.256'), 126);
-    });
+    test(
+      'more than two decimal places round half away from zero to poisha',
+      () {
+        expect(decimalBdtToPoisha('1.254'), 125);
+        expect(decimalBdtToPoisha('1.255'), 126);
+        expect(decimalBdtToPoisha('1.256'), 126);
+      },
+    );
 
     test('decimal package prices flow through purchase, usage and ranking', () {
       final json = cloneCatalogue();
@@ -489,7 +515,10 @@ void main() {
       expect(() => parseBdtToPoisha(2000000000), throwsArgumentError);
       final oversized = cloneCatalogue();
       (oversized['products'] as List).first['package_price_bdt'] = 2000000000;
-      expect(() => parseCatalogue(oversized), throwsA(isA<SourcingException>()));
+      expect(
+        () => parseCatalogue(oversized),
+        throwsA(isA<SourcingException>()),
+      );
 
       final text = cloneCatalogue();
       (text['products'] as List).first['package_price_bdt'] = '320.75';
@@ -552,53 +581,67 @@ void main() {
       );
     });
 
-    test('spirulina, chlorella, whey, plant protein and extract stay distinct', () {
-      final mapper = IngredientMapper(parseCatalogue(catalogueJson()).mappings);
-      expect(mapper.map('IF-SPI-PWD')!.form, 'powder');
-      expect(mapper.map('IF-CHL-PWD')!.form, 'powder');
-      expect(mapper.map('IF-VAN-EXT')!.form, 'extract');
-      expect(mapper.map('IF-WHEY-PWD')!.form, 'isolate');
-      expect(mapper.map('IF-MP-WHEY-AU')!.productFamily, 'whey_unflavoured');
-      expect(
-        mapper.map('IF-MP-PEAFAVA-UK')!.productFamily,
-        'plant_protein_unflavoured',
-      );
-      expect(
-        mapper.wouldBeIncompatibleSubstitution('IF-SPI-PWD', 'IF-CHL-PWD'),
-        isTrue,
-      );
-      expect(
-        mapper.wouldBeIncompatibleSubstitution('IF-WHEY-PWD', 'IF-MP-PEAFAVA-UK'),
-        isTrue,
-      );
-      expect(
-        mapper.wouldBeIncompatibleSubstitution('IF-WHEY-PWD', 'IF-MP-WHEY-AU'),
-        isTrue,
-      );
-      expect(
-        mapper.wouldBeIncompatibleSubstitution('IF-VAN-EXT', 'IF-COCOA-PWD'),
-        isTrue,
-      );
-      expect(mapper.map('IF-UNMAPPED'), isNull);
-    });
+    test(
+      'spirulina, chlorella, whey, plant protein and extract stay distinct',
+      () {
+        final mapper = IngredientMapper(
+          parseCatalogue(catalogueJson()).mappings,
+        );
+        expect(mapper.map('IF-SPI-PWD')!.form, 'powder');
+        expect(mapper.map('IF-CHL-PWD')!.form, 'powder');
+        expect(mapper.map('IF-VAN-EXT')!.form, 'extract');
+        expect(mapper.map('IF-WHEY-PWD')!.form, 'isolate');
+        expect(mapper.map('IF-MP-WHEY-AU')!.productFamily, 'whey_unflavoured');
+        expect(
+          mapper.map('IF-MP-PEAFAVA-UK')!.productFamily,
+          'plant_protein_unflavoured',
+        );
+        expect(
+          mapper.wouldBeIncompatibleSubstitution('IF-SPI-PWD', 'IF-CHL-PWD'),
+          isTrue,
+        );
+        expect(
+          mapper.wouldBeIncompatibleSubstitution(
+            'IF-WHEY-PWD',
+            'IF-MP-PEAFAVA-UK',
+          ),
+          isTrue,
+        );
+        expect(
+          mapper.wouldBeIncompatibleSubstitution(
+            'IF-WHEY-PWD',
+            'IF-MP-WHEY-AU',
+          ),
+          isTrue,
+        );
+        expect(
+          mapper.wouldBeIncompatibleSubstitution('IF-VAN-EXT', 'IF-COCOA-PWD'),
+          isTrue,
+        );
+        expect(mapper.map('IF-UNMAPPED'), isNull);
+      },
+    );
 
-    test('incompatible units and unmapped IDs cannot produce a successful basket', () {
-      final json = cloneCatalogue();
-      (json['products'] as List).first['package_unit'] = 'ml';
-      expect(() => parseCatalogue(json), throwsA(isA<SourcingException>()));
+    test(
+      'incompatible units and unmapped IDs cannot produce a successful basket',
+      () {
+        final json = cloneCatalogue();
+        (json['products'] as List).first['package_unit'] = 'ml';
+        expect(() => parseCatalogue(json), throwsA(isA<SourcingException>()));
 
-      final comparison = engine.compareWithCatalogue(
-        recipeOf([
-          ['IF-UNKNOWN-FORM', 2],
-        ]),
-        parseCatalogue(catalogueJson()),
-      );
-      expect(
-        comparison.quotes.first.lines.first.status,
-        AvailabilityStatus.unmatched,
-      );
-      expect(comparison.recommendation.supermarketId, isNull);
-    });
+        final comparison = engine.compareWithCatalogue(
+          recipeOf([
+            ['IF-UNKNOWN-FORM', 2],
+          ]),
+          parseCatalogue(catalogueJson()),
+        );
+        expect(
+          comparison.quotes.first.lines.first.status,
+          AvailabilityStatus.unmatched,
+        );
+        expect(comparison.recommendation.supermarketId, isNull);
+      },
+    );
   });
 
   group('edge cases', () {
@@ -617,7 +660,10 @@ void main() {
         ]),
         parseCatalogue(empty),
       );
-      expect(comparison.quotes.every((item) => item.availableCount == 0), isTrue);
+      expect(
+        comparison.quotes.every((item) => item.availableCount == 0),
+        isTrue,
+      );
       expect(comparison.recommendation.supermarketId, isNull);
     });
 
@@ -629,9 +675,7 @@ void main() {
       expect(() => parseCatalogue(shops), throwsA(isA<SourcingException>()));
 
       final products = cloneCatalogue();
-      (products['products'] as List).add(
-        (products['products'] as List).first,
-      );
+      (products['products'] as List).add((products['products'] as List).first);
       expect(() => parseCatalogue(products), throwsA(isA<SourcingException>()));
     });
 
@@ -665,58 +709,58 @@ void main() {
       );
     });
 
-    test('failed, insufficient-data and control formulations cannot open sourcing', () {
-      expect(
-        canOfferSourcing(
-          result: {'status': 'failed', 'formulations': []},
-          formulation: {
-            'id': 'S1',
-            'ingredients': [
-              {'ingredient_id': 'IF-OAT-DRY', 'grams': 20},
-            ],
-          },
-        ),
-        isFalse,
-      );
-      expect(
-        canOfferSourcing(
-          result: {
-            'status': 'insufficient_data',
-            'formulations': [
-              {
-                'id': 'S1',
-                'ingredients': [
-                  {'ingredient_id': 'IF-OAT-DRY', 'grams': 20},
-                ],
-              },
-            ],
-          },
-          formulation: {
-            'id': 'S1',
-            'ingredients': [
-              {'ingredient_id': 'IF-OAT-DRY', 'grams': 20},
-            ],
-          },
-        ),
-        isFalse,
-      );
-      expect(
-        canOfferSourcing(
-          result: {
-            'status': 'report_ready',
-            'formulations': [],
-          },
-          formulation: {
-            'id': 'B0',
-            'ingredients': [
-              {'ingredient_id': 'IF-OAT-DRY', 'grams': 44},
-            ],
-          },
-          isControl: true,
-        ),
-        isFalse,
-      );
-    });
+    test(
+      'failed, insufficient-data and control formulations cannot open sourcing',
+      () {
+        expect(
+          canOfferSourcing(
+            result: {'status': 'failed', 'formulations': []},
+            formulation: {
+              'id': 'S1',
+              'ingredients': [
+                {'ingredient_id': 'IF-OAT-DRY', 'grams': 20},
+              ],
+            },
+          ),
+          isFalse,
+        );
+        expect(
+          canOfferSourcing(
+            result: {
+              'status': 'insufficient_data',
+              'formulations': [
+                {
+                  'id': 'S1',
+                  'ingredients': [
+                    {'ingredient_id': 'IF-OAT-DRY', 'grams': 20},
+                  ],
+                },
+              ],
+            },
+            formulation: {
+              'id': 'S1',
+              'ingredients': [
+                {'ingredient_id': 'IF-OAT-DRY', 'grams': 20},
+              ],
+            },
+          ),
+          isFalse,
+        );
+        expect(
+          canOfferSourcing(
+            result: {'status': 'report_ready', 'formulations': []},
+            formulation: {
+              'id': 'B0',
+              'ingredients': [
+                {'ingredient_id': 'IF-OAT-DRY', 'grams': 44},
+              ],
+            },
+            isControl: true,
+          ),
+          isFalse,
+        );
+      },
+    );
 
     test('duplicate recipe ingredient IDs cannot produce a successful recommendation', () {
       expect(
@@ -809,14 +853,11 @@ void main() {
         ],
         missingIngredients: missing,
       );
-      expect(
-        ranked.map((item) => item.market.name).toList(),
-        [
-          'Alpha Ingredient Shop',
-          'Bravo Ingredient Shop',
-          'Zulu Ingredient Shop',
-        ],
-      );
+      expect(ranked.map((item) => item.market.name).toList(), [
+        'Alpha Ingredient Shop',
+        'Bravo Ingredient Shop',
+        'Zulu Ingredient Shop',
+      ]);
       expect(
         ranked.every((item) => item.market.illustrativeDistanceKm == 2.0),
         isTrue,
