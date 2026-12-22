@@ -230,13 +230,17 @@ ProductOffer _parseProduct(
     throw SourcingException('Product $productId has an invalid measurement unit.');
   }
   final rawPrice = row['package_price_bdt'];
-  int? price;
+  int? pricePoisha;
   if (rawPrice == null) {
-    price = null;
-  } else if (rawPrice is! num || !rawPrice.isFinite || rawPrice < 0) {
+    pricePoisha = null;
+  } else if (rawPrice is! num) {
     throw SourcingException('Product $productId has an invalid price.');
   } else {
-    price = rawPrice.round();
+    try {
+      pricePoisha = parseBdtToPoisha(rawPrice);
+    } on ArgumentError {
+      throw SourcingException('Product $productId has an invalid price.');
+    }
   }
   return ProductOffer(
     productId: productId,
@@ -245,9 +249,12 @@ ProductOffer _parseProduct(
     productName: '${row['product_name'] ?? productId}',
     packageSize: size.toDouble(),
     packageUnit: unit,
-    packagePriceBdt: price,
+    packagePricePoisha: pricePoisha,
     availability: parseAvailability(row['availability']),
     isSimulated: row['is_simulated'] == true,
+    form: row['form']?.toString(),
+    productFamily: row['compatible_product_family']?.toString() ??
+        row['product_family']?.toString(),
   );
 }
 
@@ -264,4 +271,4 @@ AvailabilityStatus parseAvailability(dynamic value) {
   }
 }
 
-int? offerPricePoisha(ProductOffer offer) => bdtToPoisha(offer.packagePriceBdt);
+int? offerPricePoisha(ProductOffer offer) => offer.packagePricePoisha;

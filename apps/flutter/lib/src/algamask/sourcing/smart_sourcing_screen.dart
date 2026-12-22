@@ -185,6 +185,13 @@ class _SmartSourcingScreenState extends State<SmartSourcingScreen> {
         data.recommendation.label,
         style: algaType(15, weight: 600, color: AlgaColors.green),
       ),
+      if (data.recommendation.explanation != null) ...[
+        const SizedBox(height: 6),
+        Text(
+          data.recommendation.explanation!,
+          style: algaType(13, color: AlgaColors.muted, height: 1.4),
+        ),
+      ],
       if (data.recommendation.differences.isNotEmpty) ...[
         const SizedBox(height: 6),
         for (final difference in data.recommendation.differences)

@@ -42,8 +42,8 @@ flowchart TD
 | Mapping | `ingredient_mapper.dart` | Exact `IF-*` to canonical sourcing ingredient |
 | Catalogue | `sample_sourcing_repository.dart`, `assets/sourcing/catalogue.json` | Local simulated supermarkets, products and markets |
 | Abstraction | `sourcing_repository.dart` | Replaceable data source for a future authorized API |
-| Calculation | `sourcing_calculator.dart` | Package counts, poisha totals, unit prices |
-| Recommendation | `supermarket_recommender.dart` | Complete-basket first ranking |
+| Calculation | `sourcing_calculator.dart` | One-time BDT-to-poisha conversion, package counts, unit prices |
+| Recommendation | `supermarket_recommender.dart` | Complete-basket first ranking that does not reward unknown prices |
 | Markets | `market_suggestions.dart` | Distinct markets sorted by illustrative distance |
 
 `report_view.dart` only adds the **Find ingredients** action and navigation.

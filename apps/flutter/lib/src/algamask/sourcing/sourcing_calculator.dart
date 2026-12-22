@@ -12,10 +12,100 @@ int gramsToMicrograms(double grams) {
 
 double microgramsToGrams(int micrograms) => micrograms / gramsScale;
 
+/// Maximum supported package price: 1,000,000,000 BDT, stored as poisha.
+const maxPackagePricePoisha = 100000000000;
+
+/// Convert a BDT amount to integer poisha exactly once.
+///
+/// Policy:
+/// - `null` stays unknown.
+/// - Negative and non-finite values are rejected by returning `null` here;
+///   catalogue parsing rejects them before storage.
+/// - Whole taka become `taka * 100`.
+/// - Values with more than two decimal places round half away from zero to the
+///   nearest poisha.
+/// - Conversion uses the decimal digit string so Dart VM and Flutter web agree.
 int? bdtToPoisha(num? bdt) {
   if (bdt == null) return null;
-  if (!bdt.isFinite) return null;
-  return (bdt * 100).round();
+  if (!bdt.isFinite || bdt < 0) return null;
+  try {
+    return parseBdtToPoisha(bdt);
+  } on ArgumentError {
+    return null;
+  }
+}
+
+int parseBdtToPoisha(num bdt) {
+  if (!bdt.isFinite) {
+    throw ArgumentError('Price must be a finite number.');
+  }
+  if (bdt < 0) {
+    throw ArgumentError('Price cannot be negative.');
+  }
+  if (bdt is int) {
+    return _checkedPoisha(bdt * 100);
+  }
+  return decimalBdtToPoisha(bdt.toString());
+}
+
+int decimalBdtToPoisha(String raw) {
+  var text = raw.trim();
+  if (text.isEmpty) {
+    throw ArgumentError('Price is empty.');
+  }
+  if (text.startsWith('+')) text = text.substring(1);
+  if (text.startsWith('-')) {
+    throw ArgumentError('Price cannot be negative.');
+  }
+  if (text.contains('e') || text.contains('E')) {
+    final parsed = num.tryParse(text);
+    if (parsed == null || !parsed.isFinite || parsed < 0) {
+      throw ArgumentError('Price is not a supported decimal value.');
+    }
+    if (parsed > maxPackagePricePoisha / 100) {
+      throw ArgumentError('Price is too large.');
+    }
+    text = parsed.toStringAsFixed(8);
+    text = text.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
+  }
+  final parts = text.split('.');
+  if (parts.length > 2 || parts[0].isEmpty && (parts.length == 1 || parts[1].isEmpty)) {
+    throw ArgumentError('Price is not a supported decimal value.');
+  }
+  final wholeText = parts[0].isEmpty ? '0' : parts[0];
+  if (!RegExp(r'^\d+$').hasMatch(wholeText)) {
+    throw ArgumentError('Price is not a supported decimal value.');
+  }
+  final whole = int.parse(wholeText);
+  var fraction = parts.length == 2 ? parts[1] : '';
+  if (fraction.isNotEmpty && !RegExp(r'^\d+$').hasMatch(fraction)) {
+    throw ArgumentError('Price is not a supported decimal value.');
+  }
+  var poishaFraction = 0;
+  if (fraction.isNotEmpty) {
+    final padded = fraction.padRight(2, '0');
+    poishaFraction = int.parse(padded.substring(0, 2));
+    if (padded.length > 2) {
+      final remainder = padded.substring(2);
+      final roundUp = remainder[0].compareTo('5') >= 0;
+      if (roundUp) poishaFraction += 1;
+    }
+  }
+  var poisha = whole * 100 + poishaFraction;
+  if (poishaFraction >= 100) {
+    poisha = (whole + 1) * 100 + (poishaFraction - 100);
+  }
+  return _checkedPoisha(poisha);
+}
+
+int _checkedPoisha(int poisha) {
+  if (poisha < 0) {
+    throw ArgumentError('Price cannot be negative.');
+  }
+  if (poisha > maxPackagePricePoisha) {
+    throw ArgumentError('Price is too large.');
+  }
+  return poisha;
 }
 
 int ceilDiv(int numerator, int denominator) {

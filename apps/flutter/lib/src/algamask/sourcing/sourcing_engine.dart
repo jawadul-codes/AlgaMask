@@ -150,11 +150,7 @@ class SourcingEngine {
     ProductOffer? offer;
     for (final product in products) {
       if (product.supermarketId != supermarket.id) continue;
-      if (product.ingredientId != ingredient.ingredientId) continue;
-      if (mapper.wouldBeIncompatibleSubstitution(
-        ingredient.ingredientId,
-        product.ingredientId,
-      )) {
+      if (!mapper.isCompatibleProduct(ingredient.ingredientId, product)) {
         continue;
       }
       offer = product;

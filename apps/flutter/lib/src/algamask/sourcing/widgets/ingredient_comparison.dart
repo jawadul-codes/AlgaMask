@@ -125,9 +125,7 @@ class IngredientComparison extends StatelessWidget {
     }
     if (!line.isAvailable || line.offer == null) return 'Unavailable';
     final offer = line.offer!;
-    final price = formatBdtFromPoisha(
-      offer.packagePriceBdt == null ? null : offer.packagePriceBdt! * 100,
-    );
+    final price = formatBdtFromPoisha(offer.packagePricePoisha);
     final unit = line.pricePer100gPoisha == null
         ? ''
         : ' · ${formatBdtFromPoisha(line.pricePer100gPoisha)} / 100 g';

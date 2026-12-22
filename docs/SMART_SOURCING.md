@@ -66,6 +66,9 @@ identifiers stay unmatched.
 Mapping uses exact `IF-*` identifiers. Substring matching is not used.
 Spirulina is not replaced with chlorella. Whey is not replaced with plant
 protein. Unsweetened cocoa is not replaced with a sweetened chocolate product.
+`IF-ORANGE-PEEL` is raw orange peel. Dried peel, citrus oil, extract, juice
+and other citrus ingredients are not accepted as substitutes. When a product
+declares a form or product family, both must match the reviewed mapping.
 
 If no compatible simulated product exists, the ingredient is marked unmatched
 or unavailable and the original recipe identity is preserved.
@@ -86,8 +89,11 @@ These names do not indicate a partnership, endorsement or live inventory.
 
 ## Calculations
 
-All purchasing arithmetic is deterministic. Money is stored in poisha
-(1 BDT = 100 poisha).
+All purchasing arithmetic is deterministic. Catalogue BDT prices are converted
+to integer poisha exactly once (1 BDT = 100 poisha). Whole-taka rounding is
+not applied before package, usage or basket calculations. Values with more
+than two decimal places round half away from zero to the nearest poisha.
+Null prices stay unknown. Negative and non-finite prices are rejected.
 
 - Required packages = ceil(required grams / package grams)
 - Purchase cost = packages × package price
@@ -108,13 +114,20 @@ are labelled **Available items subtotal**.
 A supermarket is classified as a complete basket, partial basket or no
 compatible products.
 
-- If any complete basket exists, recommend the lowest complete-basket purchase
-  cost. A cheaper incomplete basket cannot win.
-- If no complete basket exists, prefer the highest ingredient coverage, then
-  the lower available-item subtotal. Label this **Best partial match**.
-- Equal complete-basket costs use supermarket name as a deterministic tie-break.
+- Fully available and fully priced baskets are preferred to incomplete baskets.
+- Among fully priced complete baskets, recommend the lowest purchase cost.
+- If no complete basket exists, prefer the highest ingredient coverage.
+- For equal coverage, prefer greater price completeness. A basket with an
+  unknown price is not treated as cheaper merely because the unknown amount
+  is omitted from the known subtotal.
+- Compare partial-basket costs only when the available ingredient sets match
+  and every available item has a known price.
+- When price comparison is uncertain, the label says so and does not claim
+  the cheapest price.
+- Equal ranks use supermarket name as a deterministic tie-break.
 - Price differences are calculated only between complete baskets and are
   described as estimated differences using illustrative prices.
+- A partial basket is never described as a complete recipe purchase.
 
 ## Availability and missing ingredients
 

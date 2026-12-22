@@ -212,9 +212,12 @@ void main() {
 
   for (final size in [
     const Size(320, 720),
+    const Size(360, 740),
     const Size(390, 844),
     const Size(768, 1024),
+    const Size(1024, 900),
     const Size(1280, 900),
+    const Size(1366, 900),
     const Size(1920, 1080),
   ]) {
     testWidgets('G12-G16 layout at ${size.width}px has no overflow', (
