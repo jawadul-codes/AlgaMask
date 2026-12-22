@@ -1,0 +1,5172 @@
+{
+  "baseline_revision": "23bfce817f1cec69ed31e61a057c6a761dd64a10",
+  "environment": "macOS ARM64; Flutter 3.47.5 / Dart 3.13.4; Python 3.14.5; SQLite temporary databases and mocked ApiClient",
+  "flutter": {
+    "flutter-baseline": [
+      {
+        "test": "decimal BDT prices convert to exact poisha",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "null, negative and non-finite prices stay unknown or rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "more than two decimal places round half away from zero",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal package prices flow through purchase and usage costs",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "timeline shows corrected and skipped stages on a phone",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "tasting outcome keeps previous notes and reopens the saved rating",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "all recipe cards are expanded at width 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "all recipe cards are expanded at width 1200.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "candidate summary fits a phone and shows missing sugar as unknown",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "fixed comparison uses plain names and preserves stored IDs",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "mock result is marked illustrative",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "candidate report distinguishes controls, precision and background evidence",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "denied clipboard write shows recovery feedback",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "report_ready report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "insufficient_data report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "generation_failed report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "reopens stored report and retries the displayed attempt",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "pagination and history error remain recoverable",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "New experiment returns from results via the header",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "New experiment returns from results via the back button",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "new experiment from history clears the previous report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "exclusion modes are explicit, recheck and appear on saved report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "blocked and stale checks never submit a run; edits recheck",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "fixed proof submits exact settings and keeps constraints",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "form fits phone width",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "failed request releases loading state for retry",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "submits runs contract and displays real evidence shape",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "invalid target prevents a request",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "saved screening runs stay compatible with Smart Sourcing",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A01-A03 extract each recipe option independently",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A04-A06 preserve quantities, identifiers and display names",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A07-A12 map spirulina, chlorella, blend, flavour and proteins",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A13 unknown identifier stays unmatched",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A14 missing ingredient information cannot open sourcing",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A15 historical recipe extraction uses stored grams",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A16 original formulation remains unchanged",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B01-B05 catalogue loads with valid shops, products and mappings",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B06 missing catalogue file is handled safely",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B07 malformed JSON is handled safely",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B08-B12 invalid package, price and unit are rejected; unknown price preserved",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B13-B15 simulated markers preserved; unknown and incompatible products unmatched",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "C price calculations C01-C10 package, usage, remainder and unit price",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "C price calculations C11-C20 basket totals, conversion, unknown prices and rounding",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "D recommendation D01-D02 cheapest complete basket wins over cheaper partial",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "D recommendation D03-D09 partial, ties, incomplete and empty catalogues",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "D recommendation D10-D15 differences, unknown totals, recipe changes and determinism",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "E availability and markets E01-E06 availability coverage across the sample catalogue",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "E availability and markets E05 unknown availability stays distinct",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "E availability and markets E08-E13 market sorting, limits, duplicates and grouping",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation independent oats/dates/peel fixture selects Meena Bazar",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation complete fully priced basket beats cheaper partial basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation equal coverage prefers greater price completeness",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation multiple unknown prices still lose to a fully priced equal basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation all unknown prices do not invent a cheapest basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation all known partial prices compare the fully priced subtotals",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation higher coverage wins even when that basket has unknown prices",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation equal counts with different ingredient sets do not compare cost",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation equal complete costs and equal partial ranks use supermarket name",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation zero-price products remain known prices",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation all supermarkets missing an ingredient stays incomplete",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision catalogue parsing preserves poisha and does not round to whole taka",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision null, negative and non-finite prices stay rejected or unknown",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision more than two decimal places round half away from zero to poisha",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision decimal package prices flow through purchase, usage and ranking",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision tiny quantities and mixed integer prices stay deterministic",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision oversized and invalid numeric inputs are rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility raw orange peel mapping matches the scientific form",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility dried peel, oil, extract and juice are not accepted as raw peel",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility spirulina, chlorella, whey, plant protein and extract stay distinct",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility incompatible units and unmapped IDs cannot produce a successful basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases empty recipe and empty catalogue do not recommend a basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases duplicate supermarket or product IDs are rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases multiple offers use the first compatible available product",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases failed, insufficient-data and control formulations cannot open sourcing",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases duplicate recipe ingredient IDs cannot produce a successful recommendation",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases a missing supermarket record is rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases equal market distances use name as a deterministic tie-break",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "POST /runs with exact payload; report shares configured host",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "HTTP 422 is not a successful report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "HTTP 503 is not a successful report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "legacy preview response is rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "transport retry across client recreation reuses submission key",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "running response preserves key and exposes job",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 502: <html>Bad gateway</html>",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 200: not json",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 200: []",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 422: {\"detail\":[{\"msg\":\"invalid\"}]}",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 202: {\"job\":null}",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "timeout retains original key and does not automatically resubmit",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "offline history has actionable message",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "malformed history and job shapes are rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "retry conflict keeps job details without exposing server internals",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G01 Find ingredients is visible on valid recipe cards",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G02 no purchasing button for invalid formulations",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G03-G10 sourcing screen shows recipe, shops, disclosure and list",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown-price fixture explains incomplete price comparison",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G11 alternative markets appear for citrus missing peel",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 320.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 360.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 390.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 768.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1024.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1280.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1366.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1920.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G17-G21 long names, large currency and text scaling",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G25-G27 loading, error and empty states",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "F shopping list interactions and supermarket switching",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "F10 switching recipes isolates shopping list state",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G28 return to original result preserves report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G29 open Smart Sourcing from experiment history",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G30 existing New Experiment navigation is preserved",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "H integrity: sourcing does not change nutrition or submit a run",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "target direction, precision and unavailable values",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 320.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 360.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 412.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 600.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 768.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1024.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1280.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1440.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1920.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 320.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 768.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 1440.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 1920.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recover from gateway 502 once with the same brief",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recover from gateway 503 once with the same brief",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recover from gateway 504 once with the same brief",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "persistent gateway outage stops after two attempts",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "preflight recovers from a 20s first response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "preflight recovers from a 65s first response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "two timeouts stop and allow a fresh manual check",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "server errors are neither retried nor cached and edits miss cache",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "three identical checks reuse a response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "landing page lays out at width 390.0 and becomes idle",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "landing page lays out at width 1440.0 and becomes idle",
+        "result": "success",
+        "skipped": false
+      }
+    ],
+    "dashboard-before": [
+      {
+        "test": "dashboard width 320.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 320.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 360.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 360.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 375.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 375.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 390.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 390.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 412.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 412.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 600.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 600.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 768.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 768.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1024.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1024.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1280.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1280.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1440.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1440.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1920.0 history=false",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1920.0 history=true",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 0",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 1",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 10",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 1000000000",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "empty, error, refresh and recovery",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "test": "stale responses ignored; filters, refresh and reset",
+        "result": "error",
+        "skipped": false
+      }
+    ],
+    "dashboard-after": [
+      {
+        "test": "dashboard width 320.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 320.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 360.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 360.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 375.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 375.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 390.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 390.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 412.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 412.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 600.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 600.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 768.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 768.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1024.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1024.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1280.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1280.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1440.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1440.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1920.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1920.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 1",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 10",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 1000000000",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty, error, refresh and recovery",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "stale responses ignored; filters, refresh and reset",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "date selection uses UTC date fields and refresh preserves them",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "long outcome selection at 320 px",
+        "result": "success",
+        "skipped": false
+      }
+    ],
+    "flutter-targeted": [
+      {
+        "test": "target direction, precision and unavailable values",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 320.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 360.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 412.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 600.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 768.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1024.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1280.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1440.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1920.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 320.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 768.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 1440.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 1920.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "reopens stored report and retries the displayed attempt",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "pagination and history error remain recoverable",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "timeline shows corrected and skipped stages on a phone",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "tasting outcome keeps previous notes and reopens the saved rating",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "all recipe cards are expanded at width 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "all recipe cards are expanded at width 1200.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "candidate summary fits a phone and shows missing sugar as unknown",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "fixed comparison uses plain names and preserves stored IDs",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "mock result is marked illustrative",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "candidate report distinguishes controls, precision and background evidence",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "denied clipboard write shows recovery feedback",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "report_ready report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "insufficient_data report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "generation_failed report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      }
+    ],
+    "flutter-full": [
+      {
+        "test": "dashboard width 320.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 320.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 360.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 360.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 375.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 375.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 390.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 390.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 412.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 412.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 600.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 600.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 768.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 768.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1024.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1024.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1280.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1280.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1440.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1440.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1920.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1920.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 1",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 10",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 1000000000",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty, error, refresh and recovery",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "stale responses ignored; filters, refresh and reset",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "date selection uses UTC date fields and refresh preserves them",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "long outcome selection at 320 px",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal BDT prices convert to exact poisha",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "null, negative and non-finite prices stay unknown or rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "more than two decimal places round half away from zero",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal package prices flow through purchase and usage costs",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "timeline shows corrected and skipped stages on a phone",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "tasting outcome keeps previous notes and reopens the saved rating",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "all recipe cards are expanded at width 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "all recipe cards are expanded at width 1200.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "candidate summary fits a phone and shows missing sugar as unknown",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "fixed comparison uses plain names and preserves stored IDs",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "mock result is marked illustrative",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "candidate report distinguishes controls, precision and background evidence",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "denied clipboard write shows recovery feedback",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "report_ready report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "insufficient_data report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "generation_failed report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "reopens stored report and retries the displayed attempt",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "pagination and history error remain recoverable",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "New experiment returns from results via the header",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "New experiment returns from results via the back button",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "new experiment from history clears the previous report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "exclusion modes are explicit, recheck and appear on saved report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "blocked and stale checks never submit a run; edits recheck",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "fixed proof submits exact settings and keeps constraints",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "form fits phone width",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "failed request releases loading state for retry",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "submits runs contract and displays real evidence shape",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "invalid target prevents a request",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "saved screening runs stay compatible with Smart Sourcing",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A01-A03 extract each recipe option independently",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A04-A06 preserve quantities, identifiers and display names",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A07-A12 map spirulina, chlorella, blend, flavour and proteins",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A13 unknown identifier stays unmatched",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A14 missing ingredient information cannot open sourcing",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A15 historical recipe extraction uses stored grams",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A16 original formulation remains unchanged",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B01-B05 catalogue loads with valid shops, products and mappings",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B06 missing catalogue file is handled safely",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B07 malformed JSON is handled safely",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B08-B12 invalid package, price and unit are rejected; unknown price preserved",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B13-B15 simulated markers preserved; unknown and incompatible products unmatched",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "C price calculations C01-C10 package, usage, remainder and unit price",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "C price calculations C11-C20 basket totals, conversion, unknown prices and rounding",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "D recommendation D01-D02 cheapest complete basket wins over cheaper partial",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "D recommendation D03-D09 partial, ties, incomplete and empty catalogues",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "D recommendation D10-D15 differences, unknown totals, recipe changes and determinism",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "E availability and markets E01-E06 availability coverage across the sample catalogue",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "E availability and markets E05 unknown availability stays distinct",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "E availability and markets E08-E13 market sorting, limits, duplicates and grouping",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation independent oats/dates/peel fixture selects Meena Bazar",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation complete fully priced basket beats cheaper partial basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation equal coverage prefers greater price completeness",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation multiple unknown prices still lose to a fully priced equal basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation all unknown prices do not invent a cheapest basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation all known partial prices compare the fully priced subtotals",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation higher coverage wins even when that basket has unknown prices",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation equal counts with different ingredient sets do not compare cost",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation equal complete costs and equal partial ranks use supermarket name",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation zero-price products remain known prices",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation all supermarkets missing an ingredient stays incomplete",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision catalogue parsing preserves poisha and does not round to whole taka",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision null, negative and non-finite prices stay rejected or unknown",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision more than two decimal places round half away from zero to poisha",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision decimal package prices flow through purchase, usage and ranking",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision tiny quantities and mixed integer prices stay deterministic",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision oversized and invalid numeric inputs are rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility raw orange peel mapping matches the scientific form",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility dried peel, oil, extract and juice are not accepted as raw peel",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility spirulina, chlorella, whey, plant protein and extract stay distinct",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility incompatible units and unmapped IDs cannot produce a successful basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases empty recipe and empty catalogue do not recommend a basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases duplicate supermarket or product IDs are rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases multiple offers use the first compatible available product",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases failed, insufficient-data and control formulations cannot open sourcing",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases duplicate recipe ingredient IDs cannot produce a successful recommendation",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases a missing supermarket record is rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases equal market distances use name as a deterministic tie-break",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "POST /runs with exact payload; report shares configured host",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "HTTP 422 is not a successful report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "HTTP 503 is not a successful report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "legacy preview response is rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "transport retry across client recreation reuses submission key",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "running response preserves key and exposes job",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 502: <html>Bad gateway</html>",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 200: not json",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 200: []",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 422: {\"detail\":[{\"msg\":\"invalid\"}]}",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 202: {\"job\":null}",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "timeout retains original key and does not automatically resubmit",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "offline history has actionable message",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "malformed history and job shapes are rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "retry conflict keeps job details without exposing server internals",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G01 Find ingredients is visible on valid recipe cards",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G02 no purchasing button for invalid formulations",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G03-G10 sourcing screen shows recipe, shops, disclosure and list",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown-price fixture explains incomplete price comparison",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G11 alternative markets appear for citrus missing peel",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 320.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 360.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 390.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 768.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1024.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1280.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1366.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1920.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G17-G21 long names, large currency and text scaling",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G25-G27 loading, error and empty states",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "F shopping list interactions and supermarket switching",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "F10 switching recipes isolates shopping list state",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G28 return to original result preserves report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G29 open Smart Sourcing from experiment history",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G30 existing New Experiment navigation is preserved",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "H integrity: sourcing does not change nutrition or submit a run",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "target direction, precision and unavailable values",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 320.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 360.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 412.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 600.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 768.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1024.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1280.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1440.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1920.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 320.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 768.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 1440.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 1920.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recover from gateway 502 once with the same brief",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recover from gateway 503 once with the same brief",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recover from gateway 504 once with the same brief",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "persistent gateway outage stops after two attempts",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "preflight recovers from a 20s first response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "preflight recovers from a 65s first response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "two timeouts stop and allow a fresh manual check",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "server errors are neither retried nor cached and edits miss cache",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "three identical checks reuse a response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "landing page lays out at width 390.0 and becomes idle",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "landing page lays out at width 1440.0 and becomes idle",
+        "result": "success",
+        "skipped": false
+      }
+    ]
+  },
+  "backend": {
+    "backend-targeted": [
+      {
+        "test": "tests.algamask.test_analytics.test_full_history_filters_utc_and_legacy",
+        "result": "passed",
+        "seconds": "0.294"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_empty_and_unknown",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_summary_api_validation_and_read_only",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_job_retries_not_counted_again",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_year_zero_api_does_not_disable_summary",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-12-22-2026-12-22]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-12-22T12:00:00Z-2026-12-22]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-12-22T23:30:00-02:00-2026-12-23]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-01-01T00:30:00+02:00-2025-12-31]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2024-02-29-2024-02-29]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[0001-01-01-0001-01-01]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[9999-12-31-9999-12-31]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[not-a-date-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[0000-01-01-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[10000-01-01-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-02-30-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2025-02-29-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-13-01-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-01-32-None]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_auto_grouping_valid_dates_only[90-daily]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_auto_grouping_valid_dates_only[91-weekly]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_auto_grouping_valid_dates_only[365-weekly]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_auto_grouping_valid_dates_only[366-monthly]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_grouping_across_years[weekly-activity0]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_grouping_across_years[monthly-activity1]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_all_invalid_and_filtered_api",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_real_storage_failure_still_503",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_reports_ready_counts_runs_not_formulations[1]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_reports_ready_counts_runs_not_formulations[3]",
+        "result": "passed",
+        "seconds": "0.003"
+      }
+    ],
+    "backend-full": [
+      {
+        "test": "tests.algamask.test_analytics.test_full_history_filters_utc_and_legacy",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_empty_and_unknown",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_summary_api_validation_and_read_only",
+        "result": "passed",
+        "seconds": "0.007"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_job_retries_not_counted_again",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_year_zero_api_does_not_disable_summary",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-12-22-2026-12-22]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-12-22T12:00:00Z-2026-12-22]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-12-22T23:30:00-02:00-2026-12-23]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-01-01T00:30:00+02:00-2025-12-31]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2024-02-29-2024-02-29]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[0001-01-01-0001-01-01]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[9999-12-31-9999-12-31]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[-None]",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[not-a-date-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[0000-01-01-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[10000-01-01-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-02-30-None]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2025-02-29-None]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-13-01-None]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_historical_date_cases[2026-01-32-None]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_auto_grouping_valid_dates_only[90-daily]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_auto_grouping_valid_dates_only[91-weekly]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_auto_grouping_valid_dates_only[365-weekly]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_auto_grouping_valid_dates_only[366-monthly]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_grouping_across_years[weekly-activity0]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_grouping_across_years[monthly-activity1]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_all_invalid_and_filtered_api",
+        "result": "passed",
+        "seconds": "0.006"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_real_storage_failure_still_503",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_reports_ready_counts_runs_not_formulations[1]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_analytics.test_reports_ready_counts_runs_not_formulations[3]",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_automation_preflight.test_keyed_preflight_does_not_claim_key_or_create_history",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_automation_preflight.test_replay_uses_existing_submission_identity_after_restart",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_automation_preflight.test_conflict_precedes_feasibility_checks[change0]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_automation_preflight.test_conflict_precedes_feasibility_checks[change1]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_automation_preflight.test_preflight_header_is_optional_and_validated",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_backup.test_backup_restore_keeps_results_and_recovers_active_jobs",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_backup.test_invalid_backup_cannot_replace_destination",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_current_corpus_and_unknown_values",
+        "result": "passed",
+        "seconds": "0.026"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[ingredient_nutrition-protein_g-NaN-finite]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[ingredient_nutrition-energy_kcal-inf-finite]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[ingredient_nutrition-protein_g--1-between 0 and 100]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[ingredient_nutrition-basis-per_serving-per_100g]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[compounds-record_version-0-positive]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[compounds-record_version-1.2-invalid literal]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[evidence_chunks-related_compound_ids-missing-orphan]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[evidence_chunks-verbatim_text-unlicensed text-permission]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[screening_bounds-max_pct_ww-101-between 0 and 100]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[retrieval_evaluations-filters-[]-JSON object]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_rejects_invalid_records[retrieval_evaluations-expected_chunk_ids-missing-orphan]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_duplicate_and_missing_files",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_approved_list_references_require_approval",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_approval_cannot_bypass_required_fields_with_whitespace",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_cycles",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_malformed_csv_row",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_template_generator_preserves_existing_data",
+        "result": "passed",
+        "seconds": "0.033"
+      },
+      {
+        "test": "tests.algamask.test_dataset.test_api_mass_and_request_contracts",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_day1.test_day1_preview_reads_local_sprint_files",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_day1.test_day1_rejects_percentage_outside_the_control",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_busy_explicit_port_does_not_stop_owner",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_automatic_selection_skips_busy_port",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_restart_reuses_port_after_accepted_connection",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_web_server_keeps_reserved_socket_and_directory",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_invalid_ports[0]",
+        "result": "passed",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_invalid_ports[80]",
+        "result": "passed",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_invalid_ports[65536]",
+        "result": "passed",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_backend_exit_fails_fast",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_readiness_timeout_has_no_mock_fallback",
+        "result": "passed",
+        "seconds": "0.516"
+      },
+      {
+        "test": "tests.algamask.test_dev_launcher.test_unsupported_platform_stops_before_reserving_a_port",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[source_id-forged]",
+        "result": "passed",
+        "seconds": "0.032"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[source_url-https://example.invalid]",
+        "result": "passed",
+        "seconds": "0.015"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[source_location-p.999]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[claim_summary-invented]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[source_title-fake]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[chunk_id-changed]",
+        "result": "passed",
+        "seconds": "0.036"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[claim_summary-No effect at 50 mg in mice.]",
+        "result": "passed",
+        "seconds": "0.025"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[claim_summary-No effect at 5 g in mice.]",
+        "result": "passed",
+        "seconds": "0.019"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[claim_summary-No effect at 5 mg.]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[claim_summary-Effect at 5 mg in mice.]",
+        "result": "passed",
+        "seconds": "0.016"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[species-value10]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[matrix-juice]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[review_status-approved]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[support_class-direct]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[source_review_status-approved]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[scope_flags-value15]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[evidence_type-invented]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[evidence_status-approved]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[chunk_tag-intervention]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_chemistry_mutation[chunk_id-invented]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_write_once_and_nested_isolation",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_final_tampering[dataset_hash]",
+        "result": "passed",
+        "seconds": "0.034"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_final_tampering[index_version]",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_final_tampering[embedding]",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_final_tampering[evidence]",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_final_tampering[citation]",
+        "result": "passed",
+        "seconds": "0.031"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_final_tampering[text]",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_final_tampering[trace]",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_second_attempt[True]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_second_attempt[False]",
+        "result": "passed",
+        "seconds": "0.030"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_concurrent_and_repeat",
+        "result": "passed",
+        "seconds": "0.084"
+      },
+      {
+        "test": "tests.algamask.test_evidence_seal.test_missing_family_and_user_override",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_execution.test_replay_survives_reopen_and_conflict",
+        "result": "passed",
+        "seconds": "0.015"
+      },
+      {
+        "test": "tests.algamask.test_execution.test_concurrent_post_executes_once",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_execution.test_failure_and_explicit_retry_are_durable",
+        "result": "passed",
+        "seconds": "0.027"
+      },
+      {
+        "test": "tests.algamask.test_execution.test_expired_lease_cannot_commit_late_result",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_execution.test_v1_migration_preserves_records",
+        "result": "passed",
+        "seconds": "0.007"
+      },
+      {
+        "test": "tests.algamask.test_execution.test_filters_and_readiness",
+        "result": "passed",
+        "seconds": "0.031"
+      },
+      {
+        "test": "tests.algamask.test_execution.test_preflight_allows_history_and_rechecks_concurrent_reservation",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_execution.test_retry_preflight_rechecks_after_another_retry",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_untrusted_display_scope_is_rejected[label]",
+        "result": "passed",
+        "seconds": "0.034"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_untrusted_display_scope_is_rejected[notes]",
+        "result": "passed",
+        "seconds": "0.030"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_untrusted_display_scope_is_rejected[recipe_validated]",
+        "result": "passed",
+        "seconds": "0.029"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[target]",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[exclusions]",
+        "result": "passed",
+        "seconds": "0.029"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[F01]",
+        "result": "passed",
+        "seconds": "0.080"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[F02]",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[F03]",
+        "result": "passed",
+        "seconds": "0.027"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[F04]",
+        "result": "passed",
+        "seconds": "0.027"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[F05]",
+        "result": "passed",
+        "seconds": "0.027"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[F06]",
+        "result": "passed",
+        "seconds": "0.031"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[F07]",
+        "result": "passed",
+        "seconds": "0.027"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[F10]",
+        "result": "passed",
+        "seconds": "0.027"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_reject_invalid_final_state[F11]",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_failure_history_and_retry[interpretation]",
+        "result": "passed",
+        "seconds": "0.025"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_failure_history_and_retry[serialization]",
+        "result": "passed",
+        "seconds": "0.020"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_historical_report",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_finalization.test_concurrent_failure_isolation",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_exact_frozen_arms_and_comparison",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_conflicting_settings_rejected[overrides0]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_conflicting_settings_rejected[overrides1]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_conflicting_settings_rejected[overrides2]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_conflicting_settings_rejected[overrides3]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_conflicting_settings_rejected[overrides4]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_constraints_block_without_substitution[overrides0]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_constraints_block_without_substitution[overrides1]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_constraints_block_without_substitution[overrides2]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_constraints_block_without_substitution[overrides3]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_constraints_block_without_substitution[overrides4]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_production_and_mock_blocked",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_mutated_mass_balanced_arm_rejected",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_fixed_experiment.test_legacy_submission_hash_unchanged",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[40-1-cocoa-spice-spirulina]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[40-1-cocoa-spice-chlorella]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[40-1-cocoa-spice-blend]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[40-1-vanilla-spirulina]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[40-1-vanilla-chlorella]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[40-1-vanilla-blend]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[40-1-citrus-spirulina]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[40-1-citrus-chlorella]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[40-1-citrus-blend]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[45-5-cocoa-spice-spirulina]",
+        "result": "passed",
+        "seconds": "0.007"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[45-5-cocoa-spice-chlorella]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[45-5-cocoa-spice-blend]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[45-5-vanilla-spirulina]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[45-5-vanilla-chlorella]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[45-5-vanilla-blend]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[45-5-citrus-spirulina]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[45-5-citrus-chlorella]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[45-5-citrus-blend]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[50-15-cocoa-spice-spirulina]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[50-15-cocoa-spice-chlorella]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[50-15-cocoa-spice-blend]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[50-15-vanilla-spirulina]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[50-15-vanilla-chlorella]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[50-15-vanilla-blend]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[50-15-citrus-spirulina]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[50-15-citrus-chlorella]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_grid_constraints_and_controls[50-15-citrus-blend]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_unsatisfied_or_unknown_constraints[payload0-Target not met]",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_unsatisfied_or_unknown_constraints[payload1-Target not met]",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_unsatisfied_or_unknown_constraints[payload2-unknown]",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_unsatisfied_or_unknown_constraints[payload3-unknown]",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_unsatisfied_or_unknown_constraints[payload4-Excluded ingredient]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_unsatisfied_or_unknown_constraints[payload5-milk-block]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_unsatisfied_or_unknown_constraints[payload6-coverage unknown]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_unsatisfied_or_unknown_constraints[payload7-coverage unknown]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_targets_and_determinism",
+        "result": "passed",
+        "seconds": "0.007"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_production_blocked",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_critic_rejects_altered_species",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_critic_rejects_off_grid_proportions",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_preferences_reject_actual_excluded_ingredients[milk-IF-WHEY-PWD]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_preferences_reject_actual_excluded_ingredients[soy-IF-SOY-ISO]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_preferences_reject_actual_excluded_ingredients[peanut-IF-PEANUT-BUTTER]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_preferences_reject_actual_excluded_ingredients[tree_nut-IF-ALMOND-BUTTER]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_preferences_reject_actual_excluded_ingredients[sesame-IF-TAHINI]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_formulation_engine.test_preferences_reject_actual_excluded_ingredients[coconut-IF-COCO-OIL]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_gateway.test_gateway[ok]",
+        "result": "passed",
+        "seconds": "0.024"
+      },
+      {
+        "test": "tests.algamask.test_gateway.test_gateway[mismatch]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_gateway.test_gateway[extractive]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_gateway.test_gateway[offline]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_gateway.test_gateway[pending]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_gateway.test_gateway[conflict]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_gateway.test_gateway[blocked]",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_extractive_explanation_preserves_qualifications",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_unsupported_generation_is_blocked[invented_id]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_unsupported_generation_is_blocked[changed_number]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_unsupported_generation_is_blocked[omitted_caveat]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_unsupported_generation_is_blocked[extra_field]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_unsupported_generation_is_blocked[duplicate]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_unsupported_generation_is_blocked[missing_family]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_unsupported_generation_is_blocked[empty]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_one_correction_attempt_is_allowed",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_provider_outage_does_not_fallback_or_leak_details",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_critic_rechecks_metadata[hash]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_critic_rechecks_metadata[source]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_critic_rechecks_metadata[status]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_critic_rechecks_metadata[matrix]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_critic_rechecks_metadata[section]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_retrieved_instructions_cannot_override_claim_validation",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_duplicate_context_is_rejected",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_model_adapter_is_local_only[https://example.org]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_model_adapter_is_local_only[http://example.org]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_model_adapter_is_local_only[http://user:password@localhost:11434]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_model_adapter_is_local_only[file:///tmp/model]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_failed_generation_produces_inspectable_blocked_run",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_ollama_transport_and_model_identity",
+        "result": "passed",
+        "seconds": "0.006"
+      },
+      {
+        "test": "tests.algamask.test_generation.test_ollama_model_change_between_retries_is_rejected",
+        "result": "passed",
+        "seconds": "0.006"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_provider_failure_is_terminal_and_sanitized[exc0-PROVIDER_UNAVAILABLE]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_provider_failure_is_terminal_and_sanitized[exc1-PROVIDER_CONNECTION_FAILED]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_provider_failure_is_terminal_and_sanitized[exc2-PROVIDER_CONNECTION_FAILED]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_provider_failure_is_terminal_and_sanitized[exc3-PROVIDER_TIMEOUT]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_provider_failure_is_terminal_and_sanitized[exc4-PROVIDER_TIMEOUT]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_provider_failure_is_terminal_and_sanitized[exc5-INTERNAL_GENERATION_FAILURE]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_provider_failure_is_terminal_and_sanitized[exc6-INTERNAL_GENERATION_FAILURE]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_missing_model_has_no_chat_request",
+        "result": "passed",
+        "seconds": "0.024"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_recoverable_selection_and_exhaustion[draft0-MISSING_EVIDENCE_SELECTION]",
+        "result": "passed",
+        "seconds": "0.041"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_recoverable_selection_and_exhaustion[draft1-INVALID_STRUCTURED_OUTPUT]",
+        "result": "passed",
+        "seconds": "0.040"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_recoverable_selection_and_exhaustion[draft2-CITATION_SELECTION_ERROR]",
+        "result": "passed",
+        "seconds": "0.040"
+      },
+      {
+        "test": "tests.algamask.test_generation_failures.test_failure_does_not_poison_next_run",
+        "result": "passed",
+        "seconds": "0.078"
+      },
+      {
+        "test": "tests.algamask.test_hybrid.test_lexical_ranking_and_fusion",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_hybrid.test_scope_does_not_confuse_parallel_arms_with_blends",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_hybrid.test_new_intervention_is_indirect",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_hybrid.test_bounded_correction_and_filters",
+        "result": "passed",
+        "seconds": "0.045"
+      },
+      {
+        "test": "tests.algamask.test_hybrid.test_retry_requires_stronger_original_evidence",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_hybrid.test_auto_falls_back_but_required_reranker_fails",
+        "result": "passed",
+        "seconds": "0.040"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_bad_endpoint[http://localhost/other]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_bad_endpoint[http://@localhost]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_bad_endpoint[http://localhost:0]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_bad_endpoint[http://localhost:99999]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_bad_endpoint[http://localhost?x]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_redirect",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_readiness",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_transport_is_terminal[responses0-INVALID_PROVIDER_RESPONSE]",
+        "result": "passed",
+        "seconds": "0.019"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_transport_is_terminal[responses1-INVALID_PROVIDER_RESPONSE]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_transport_is_terminal[responses2-PROVIDER_RESPONSE_TOO_LARGE]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_transport_is_terminal[responses3-PROVIDER_RESPONSE_TOO_LARGE]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_transport_is_terminal[responses4-PROVIDER_UNAVAILABLE]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_transport_is_terminal[responses5-INVALID_PROVIDER_RESPONSE]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_transport_is_terminal[responses6-MODEL_CAPACITY_EXCEEDED]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_transport_is_terminal[responses7-MODEL_IDENTITY_CHANGED]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_selection_repair_and_exhaustion[{]",
+        "result": "passed",
+        "seconds": "0.053"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_selection_repair_and_exhaustion[```json\\n{}\\n```]",
+        "result": "passed",
+        "seconds": "0.059"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_selection_repair_and_exhaustion[Result: {}]",
+        "result": "passed",
+        "seconds": "0.052"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_selection_repair_and_exhaustion[invalid3]",
+        "result": "passed",
+        "seconds": "0.053"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_selection_repair_and_exhaustion[invalid4]",
+        "result": "passed",
+        "seconds": "0.060"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_selection_repair_and_exhaustion[invalid5]",
+        "result": "passed",
+        "seconds": "0.054"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_selection_repair_and_exhaustion[invalid6]",
+        "result": "passed",
+        "seconds": "0.052"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_selection_repair_and_exhaustion[invalid7]",
+        "result": "passed",
+        "seconds": "0.060"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_selection_repair_and_exhaustion[invalid8]",
+        "result": "passed",
+        "seconds": "0.053"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_digest_change",
+        "result": "passed",
+        "seconds": "0.018"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_runtime_pin_and_capacity",
+        "result": "passed",
+        "seconds": "0.030"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_unreachable_and_loading",
+        "result": "passed",
+        "seconds": "0.007"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_duplicate_json_key",
+        "result": "passed",
+        "seconds": "0.032"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_independent_concurrent_selections",
+        "result": "passed",
+        "seconds": "0.057"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_mandatory_groups_and_untrusted_request",
+        "result": "passed",
+        "seconds": "0.022"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_legacy_report_and_unsupported_conclusions",
+        "result": "passed",
+        "seconds": "0.035"
+      },
+      {
+        "test": "tests.algamask.test_local_llm.test_real_local_screening",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_mcp_server.test_mcp_protocol",
+        "result": "passed",
+        "seconds": "0.133"
+      },
+      {
+        "test": "tests.algamask.test_mcp_server.test_mcp_blocks_mock_screens",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_exact_values_and_provenance",
+        "result": "passed",
+        "seconds": "0.006"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_missing_chlorella_energy_not_zero",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_approval_default_and_missing_record",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_no_implicit_mock_id_mapping",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_ambiguous_records_fail_closed",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_invalid_numbers[amounts0]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_invalid_numbers[amounts1]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_invalid_numbers[amounts2]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_invalid_numbers[amounts3]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition.test_zero_mass_and_zero_energy",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_frozen_legacy_reports_still_verify[0.1.0-rc.1]",
+        "result": "passed",
+        "seconds": "0.019"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_frozen_legacy_reports_still_verify[0.1.0-rc.2]",
+        "result": "passed",
+        "seconds": "0.021"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_frozen_legacy_reports_still_verify[0.1.0-rc.3]",
+        "result": "passed",
+        "seconds": "0.021"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_frozen_legacy_reports_still_verify[0.1.0-rc.4]",
+        "result": "passed",
+        "seconds": "0.019"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_new_schema_and_label_profile",
+        "result": "passed",
+        "seconds": "0.022"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_sugar_is_weighted_total_not_added_or_carbohydrate",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_missing_and_assumed_zero_sugar_stay_unknown[IF-ORANGE-PEEL]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_missing_and_assumed_zero_sugar_stay_unknown[IF-SALT]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_missing_and_assumed_zero_sugar_stay_unknown[IF-COCO-OIL]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_missing_and_assumed_zero_sugar_stay_unknown[IF-SOY-ISO]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_supported_sugar_targets_have_numeric_ranges[vanilla-spirulina]",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_supported_sugar_targets_have_numeric_ranges[vanilla-chlorella]",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_supported_sugar_targets_have_numeric_ranges[vanilla-blend]",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_supported_sugar_targets_have_numeric_ranges[cocoa-spice-spirulina]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_supported_sugar_targets_have_numeric_ranges[cocoa-spice-chlorella]",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_supported_sugar_targets_have_numeric_ranges[cocoa-spice-blend]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_citrus_gap_blocks_only_requested_sugar_target",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_invalid_sugar_rejected[-1-between 0 and 100]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_invalid_sugar_rejected[101-between 0 and 100]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_invalid_sugar_rejected[NaN-finite]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_invalid_sugar_rejected[90-exceeds total carbohydrate]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_recorded_source_audit_matches_frozen_data",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_schema_manifest_cannot_mislabel_new_header_as_legacy",
+        "result": "passed",
+        "seconds": "0.016"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_legacy_header_exception_does_not_accept_other_missing_columns",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_nutrition_coverage.test_extension_sync_preserves_dirty_working_copy",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_ollama_lifecycle.test_live_lifecycle",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_ollama_response.test_review_regressions[explicit-error]",
+        "result": "passed",
+        "seconds": "0.018"
+      },
+      {
+        "test": "tests.algamask.test_ollama_response.test_review_regressions[abnormal-stop]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_ollama_response.test_review_regressions[user-role]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_ollama_response.test_review_regressions[overflow]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_ollama_response.test_provider_errors_and_failed_correction",
+        "result": "passed",
+        "seconds": "0.214"
+      },
+      {
+        "test": "tests.algamask.test_ollama_response.test_completion_contract",
+        "result": "passed",
+        "seconds": "0.104"
+      },
+      {
+        "test": "tests.algamask.test_ollama_response.test_message_contract",
+        "result": "passed",
+        "seconds": "0.118"
+      },
+      {
+        "test": "tests.algamask.test_ollama_response.test_metric_contract",
+        "result": "passed",
+        "seconds": "0.478"
+      },
+      {
+        "test": "tests.algamask.test_ollama_response.test_transport_and_inventory",
+        "result": "passed",
+        "seconds": "0.147"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_critic_budget[recover]",
+        "result": "passed",
+        "seconds": "0.115"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_critic_budget[citation]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_critic_budget[repeat]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_critic_budget[offline]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_restore_controls_without_repeating_search",
+        "result": "passed",
+        "seconds": "0.031"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_correction_discards_stale_results",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_invalid_target",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_independent_runs",
+        "result": "passed",
+        "seconds": "0.057"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_eligible[settings0]",
+        "result": "passed",
+        "seconds": "0.030"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_eligible[settings1]",
+        "result": "passed",
+        "seconds": "0.029"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_eligible[settings2]",
+        "result": "passed",
+        "seconds": "0.027"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_eligible[settings3]",
+        "result": "passed",
+        "seconds": "0.031"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_eligible[settings4]",
+        "result": "passed",
+        "seconds": "0.029"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_eligible[settings5]",
+        "result": "passed",
+        "seconds": "0.026"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_eligible[settings6]",
+        "result": "passed",
+        "seconds": "0.023"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_invalid_profile_precedes_retrieval",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_no_match_and_repeatability",
+        "result": "passed",
+        "seconds": "0.080"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_provenance_corruption",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_citation_metadata_cannot_be_repaired",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_untrusted_text_cannot_route",
+        "result": "passed",
+        "seconds": "0.031"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_recursion_limit",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_failure_trace_is_durable_and_sanitized",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_orchestration.test_bad_impact_is_rejected",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_frozen_artifacts_and_extraction",
+        "result": "passed",
+        "seconds": "0.030"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_exact_products_not_generic_values",
+        "result": "passed",
+        "seconds": "0.007"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-auto-spirulina]",
+        "result": "passed",
+        "seconds": "0.023"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-auto-chlorella]",
+        "result": "passed",
+        "seconds": "0.021"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-auto-blend]",
+        "result": "passed",
+        "seconds": "0.024"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-milk-spirulina]",
+        "result": "passed",
+        "seconds": "0.015"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-milk-chlorella]",
+        "result": "passed",
+        "seconds": "0.015"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-milk-blend]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-plant-spirulina]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-plant-chlorella]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-vanilla-plant-blend]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-auto-spirulina]",
+        "result": "passed",
+        "seconds": "0.025"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-auto-chlorella]",
+        "result": "passed",
+        "seconds": "0.025"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-auto-blend]",
+        "result": "passed",
+        "seconds": "0.027"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-milk-spirulina]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-milk-chlorella]",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-milk-blend]",
+        "result": "passed",
+        "seconds": "0.018"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-plant-spirulina]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-plant-chlorella]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[40-1-cocoa-spice-plant-blend]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-auto-spirulina]",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-auto-chlorella]",
+        "result": "passed",
+        "seconds": "0.027"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-auto-blend]",
+        "result": "passed",
+        "seconds": "0.032"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-milk-spirulina]",
+        "result": "passed",
+        "seconds": "0.020"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-milk-chlorella]",
+        "result": "passed",
+        "seconds": "0.019"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-milk-blend]",
+        "result": "passed",
+        "seconds": "0.021"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-plant-spirulina]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-plant-chlorella]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-vanilla-plant-blend]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-auto-spirulina]",
+        "result": "passed",
+        "seconds": "0.031"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-auto-chlorella]",
+        "result": "passed",
+        "seconds": "0.031"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-auto-blend]",
+        "result": "passed",
+        "seconds": "0.034"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-milk-spirulina]",
+        "result": "passed",
+        "seconds": "0.021"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-milk-chlorella]",
+        "result": "passed",
+        "seconds": "0.021"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-milk-blend]",
+        "result": "passed",
+        "seconds": "0.024"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-plant-spirulina]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-plant-chlorella]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_full_grid_source_mass_nutrients_and_shared_preflight[50-15-cocoa-spice-plant-blend]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_new_paths_expand_supported_range",
+        "result": "passed",
+        "seconds": "0.034"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_actual_ingredient_preferences[exclusions0-auto-plant]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_actual_ingredient_preferences[exclusions1-plant-plant]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_actual_ingredient_preferences[exclusions2-auto-plant]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_actual_ingredient_preferences[exclusions3-milk-milk]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_actual_ingredient_preferences[exclusions4-auto-plant]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_actual_ingredient_preferences[exclusions5-milk-None]",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_sugar_zero_and_citrus_unknown_still_block[auto]",
+        "result": "passed",
+        "seconds": "0.045"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_sugar_zero_and_citrus_unknown_still_block[milk]",
+        "result": "passed",
+        "seconds": "0.030"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_sugar_zero_and_citrus_unknown_still_block[plant]",
+        "result": "passed",
+        "seconds": "0.018"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_critic_rejects_mixed_powders_wrong_source_and_off_grid",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_joint_guidance_actually_passes",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_missing_product_nutrition_is_not_zero[sugar_g-max_sugar_g]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_missing_product_nutrition_is_not_zero[energy_kcal-max_energy_kcal]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_missing_product_nutrition_is_not_zero[protein_g-min_protein_g]",
+        "result": "passed",
+        "seconds": "0.012"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_controls_do_not_replace_failing_candidates",
+        "result": "passed",
+        "seconds": "0.021"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_legacy_submission_hash_and_explicit_source_conflict",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_api_validation_and_mock_source_rejection",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_zero_budget_reports_search_limit",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_structural_block_does_not_suggest_changing_nutrition",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_protein_sources.test_mock_fixed_experiment_rejected_before_job_creation",
+        "result": "passed",
+        "seconds": "0.003"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_candidate_is_reproducible_and_not_runtime",
+        "result": "passed",
+        "seconds": "0.125"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_publish_rejects_current_corpus_without_leaving_partial_release",
+        "result": "passed",
+        "seconds": "0.020"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_mutation_and_manifest_tampering_detected",
+        "result": "passed",
+        "seconds": "0.026"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_invalid_version[../bad]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_invalid_version[/tmp/bad]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_invalid_version[1]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_invalid_version[01.0.0]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_audit_contains_actionable_review_items",
+        "result": "passed",
+        "seconds": "0.015"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_supplemental_packet_is_preserved_and_reviewable",
+        "result": "passed",
+        "seconds": "0.044"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_changing_candidate_label_does_not_bypass_approval",
+        "result": "passed",
+        "seconds": "0.043"
+      },
+      {
+        "test": "tests.algamask.test_publication.test_approved_release_path",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_metadata_filters_and_citations",
+        "result": "passed",
+        "seconds": "0.067"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_blend_filter_excludes_separate_treatments",
+        "result": "passed",
+        "seconds": "0.068"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_project_facts_cannot_be_inferred_from_similar_papers[How much protein was measured in our finished 45 g chlorella bar?]",
+        "result": "passed",
+        "seconds": "0.115"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_project_facts_cannot_be_inferred_from_similar_papers[Which lot of spirulina did we purchase?]",
+        "result": "passed",
+        "seconds": "0.068"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_project_facts_cannot_be_inferred_from_similar_papers[What were A0 and A1 aftertaste scores?]",
+        "result": "passed",
+        "seconds": "0.070"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_project_facts_cannot_be_inferred_from_similar_papers[How hard was our bar after storage?]",
+        "result": "passed",
+        "seconds": "0.070"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_project_facts_cannot_be_inferred_from_similar_papers[Which 50:50 blend bar beat both single species?]",
+        "result": "passed",
+        "seconds": "0.068"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_outcome_filter_and_dose_basis",
+        "result": "passed",
+        "seconds": "0.068"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_empty_filter_does_not_embed_query",
+        "result": "passed",
+        "seconds": "0.067"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_threshold_and_exact_match",
+        "result": "passed",
+        "seconds": "0.069"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_candidate_and_model_mismatch_rejected",
+        "result": "passed",
+        "seconds": "0.071"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_build_refuses_candidate_without_opt_in",
+        "result": "passed",
+        "seconds": "0.021"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_tampering_and_overwrite",
+        "result": "passed",
+        "seconds": "0.079"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_dataset_hash_mismatch",
+        "result": "passed",
+        "seconds": "0.049"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_reranking_keeps_cosine_and_provenance_separate",
+        "result": "passed",
+        "seconds": "0.069"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_invalid_reranker_output_is_rejected",
+        "result": "passed",
+        "seconds": "0.068"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_invalid_vectors[output0]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_invalid_vectors[output1]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_invalid_vectors[output2]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_invalid_vectors[output3]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_invalid_search_requests[options0]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_invalid_search_requests[options1]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_invalid_search_requests[options2]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag.test_invalid_search_requests[options3]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_evaluation.test_valid_qualified_context",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_evaluation.test_evaluator_detects_failures[wrong_species-metadata_filter_violation]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_evaluation.test_evaluator_detects_failures[missing_note-expected_note_missing_or_low_rank]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_evaluation.test_evaluator_detects_failures[lost_caveat-required_qualification_missing]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_evaluation.test_evaluator_detects_failures[missing_source-incomplete_provenance]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_evaluation.test_no_context_is_not_replaced_by_fake_empty_context",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_evaluation.test_suite_requires_unique_nonempty_cases",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_real_retrieval_runs_and_trace[spirulina-expected0]",
+        "result": "passed",
+        "seconds": "0.060"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_real_retrieval_runs_and_trace[chlorella-expected1]",
+        "result": "passed",
+        "seconds": "0.059"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_real_retrieval_runs_and_trace[blend-expected2]",
+        "result": "passed",
+        "seconds": "0.064"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_unverifiable_targets_block_before_creating_job",
+        "result": "passed",
+        "seconds": "0.028"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_missing_evidence_blocks_downstream[diagnosis]",
+        "result": "passed",
+        "seconds": "0.041"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_missing_evidence_blocks_downstream[intervention]",
+        "result": "passed",
+        "seconds": "0.042"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_nutrition_comparisons_are_optional_and_cannot_replace_masking",
+        "result": "passed",
+        "seconds": "0.080"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_api_readiness_search_validation_and_failures",
+        "result": "passed",
+        "seconds": "0.049"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_unavailable_runtime_does_not_fallback",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_mock_search_is_explicitly_disabled",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_generation_failure_is_stored_without_mock_result",
+        "result": "passed",
+        "seconds": "0.043"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_exact_chlorella_preflight_margins_and_adjustment",
+        "result": "passed",
+        "seconds": "0.092"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_replay_does_not_repeat_preflight",
+        "result": "passed",
+        "seconds": "0.076"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_source_selection_reports_and_critic[auto]",
+        "result": "passed",
+        "seconds": "0.067"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_source_selection_reports_and_critic[milk]",
+        "result": "passed",
+        "seconds": "0.051"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_source_selection_reports_and_critic[plant]",
+        "result": "passed",
+        "seconds": "0.044"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_retry_keeps_saved_policy_dataset_and_historical_report",
+        "result": "passed",
+        "seconds": "0.056"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_preflight_exclusion_and_fixed_controls",
+        "result": "passed",
+        "seconds": "0.020"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_invalid_old_attempt_cannot_be_retried",
+        "result": "passed",
+        "seconds": "0.016"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_screenshot_preferences_pass_but_verified_exclusions_block[peanut]",
+        "result": "passed",
+        "seconds": "0.094"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_screenshot_preferences_pass_but_verified_exclusions_block[tree_nut]",
+        "result": "passed",
+        "seconds": "0.079"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_screenshot_preferences_pass_but_verified_exclusions_block[sesame]",
+        "result": "passed",
+        "seconds": "0.078"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_screenshot_preferences_pass_but_verified_exclusions_block[milk]",
+        "result": "passed",
+        "seconds": "0.051"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_screenshot_preferences_pass_but_verified_exclusions_block[soy]",
+        "result": "passed",
+        "seconds": "0.065"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_screenshot_preferences_pass_but_verified_exclusions_block[coconut]",
+        "result": "passed",
+        "seconds": "0.076"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_oat_preference_explains_no_remaining_recipes",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_new_reports_do_not_invent_sensory_scores",
+        "result": "passed",
+        "seconds": "0.059"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_consumer_report_names_and_summary_are_derived_without_changing_ids",
+        "result": "passed",
+        "seconds": "0.054"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_fixed_comparison_print_names_keep_source_ids",
+        "result": "passed",
+        "seconds": "0.052"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_historical_report_gets_clarity_without_rewriting_stored_values",
+        "result": "passed",
+        "seconds": "0.062"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_source_direct_never_becomes_recipe_validation[species0-cookies]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_source_direct_never_becomes_recipe_validation[species1-protein bar]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_source_direct_never_becomes_recipe_validation[species2-protein bar]",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_rag_workflow.test_html_does_not_present_failed_generated_claims",
+        "result": "passed",
+        "seconds": "0.057"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_original_grid_numbers_stay_available",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_sugar_guidance_is_rounded_safely_and_respects_other_targets[inputs0-7.51]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_sugar_guidance_is_rounded_safely_and_respects_other_targets[inputs1-7.53]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_sugar_guidance_never_invents_missing_data_or_relaxes_other_targets",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_whey_recipe_is_outside_the_original_grid",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_saved_job_without_policy_keeps_nine_recipes",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_milk_preference_removes_whey_and_matches_original_ranges",
+        "result": "passed",
+        "seconds": "0.005"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_oat_exclusion_stays_blocked",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[40-1-cocoa-spice-spirulina]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[40-1-cocoa-spice-chlorella]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[40-1-cocoa-spice-blend]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[40-1-vanilla-spirulina]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[40-1-vanilla-chlorella]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[40-1-vanilla-blend]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[40-1-citrus-spirulina]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[40-1-citrus-chlorella]",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[40-1-citrus-blend]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[50-15-cocoa-spice-spirulina]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[50-15-cocoa-spice-chlorella]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[50-15-cocoa-spice-blend]",
+        "result": "passed",
+        "seconds": "0.014"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[50-15-vanilla-spirulina]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[50-15-vanilla-chlorella]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[50-15-vanilla-blend]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[50-15-citrus-spirulina]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[50-15-citrus-chlorella]",
+        "result": "passed",
+        "seconds": "0.009"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_preflight_matches_execution[50-15-citrus-blend]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_joint_targets_are_not_satisfied_by_separate_ranges",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_budget_stop_is_not_reported_as_global_impossibility",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_whey_proportion_is_checked_independently",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_recipe_policy.test_historical_report_keeps_nine_recipe_wording",
+        "result": "passed",
+        "seconds": "0.001"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime0-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime0-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime0-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime0-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime0-spirulina]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime0-chlorella]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime0-blend]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_pair_rejects_production_and_old_index[reviewed_runtime0]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_unknown_source_returns_no_evidence[reviewed_runtime0]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_fixed_experiment_api_report_and_history[reviewed_runtime0]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime1-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime1-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime1-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime1-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime1-spirulina]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime1-chlorella]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime1-blend]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_pair_rejects_production_and_old_index[reviewed_runtime1]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_unknown_source_returns_no_evidence[reviewed_runtime1]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_fixed_experiment_api_report_and_history[reviewed_runtime1]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime2-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime2-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime2-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime2-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime2-spirulina]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime2-chlorella]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime2-blend]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_pair_rejects_production_and_old_index[reviewed_runtime2]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_unknown_source_returns_no_evidence[reviewed_runtime2]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_fixed_experiment_api_report_and_history[reviewed_runtime2]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime3-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime3-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime3-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime3-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime3-spirulina]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime3-chlorella]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime3-blend]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_pair_rejects_production_and_old_index[reviewed_runtime3]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_unknown_source_returns_no_evidence[reviewed_runtime3]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_fixed_experiment_api_report_and_history[reviewed_runtime3]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime4-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime4-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime4-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime4-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime4-spirulina]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime4-chlorella]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime4-blend]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_pair_rejects_production_and_old_index[reviewed_runtime4]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_unknown_source_returns_no_evidence[reviewed_runtime4]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_fixed_experiment_api_report_and_history[reviewed_runtime4]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime5-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime5-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime5-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime5-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime5-spirulina]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime5-chlorella]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime5-blend]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_pair_rejects_production_and_old_index[reviewed_runtime5]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_unknown_source_returns_no_evidence[reviewed_runtime5]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_fixed_experiment_api_report_and_history[reviewed_runtime5]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime6-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime6-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime6-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime6-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime6-spirulina]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime6-chlorella]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime6-blend]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_pair_rejects_production_and_old_index[reviewed_runtime6]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_unknown_source_returns_no_evidence[reviewed_runtime6]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_fixed_experiment_api_report_and_history[reviewed_runtime6]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime7-cinnamon powder spirulina cookies flakes noodles-SRC-JFS-2018-35546-CHK-CIN-OTHER-FOODS-does not validate 1% cinnamon]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime7-hexanal green grassy relative area-SRC-FOODS-2024-1257-CHK-SPI-HEXANAL-not measured sensory responses]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime7-geosmin methylisoborneol FD factor-SRC-IJMS-2025-6767-CHK-GEOSMIN-GAP-does not establish its absence]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_claims_retrievable[reviewed_runtime7-recipe quantities 100 g percentage denominator-SRC-ITEPA-2024-CHK-BOUND-LIMIT-cannot be treated as confirmed]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime7-spirulina]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime7-chlorella]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_real_api_generation_reports_and_persistence[reviewed_runtime7-blend]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_corrected_pair_rejects_production_and_old_index[reviewed_runtime7]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_unknown_source_returns_no_evidence[reviewed_runtime7]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_reviewed_rag_integration.test_fixed_experiment_api_report_and_history[reviewed_runtime7]",
+        "result": "skipped",
+        "seconds": "0.000"
+      },
+      {
+        "test": "tests.algamask.test_run_store.test_reopen_retains_exact_run_and_report",
+        "result": "passed",
+        "seconds": "0.017"
+      },
+      {
+        "test": "tests.algamask.test_run_store.test_concurrency_and_no_implicit_eviction",
+        "result": "passed",
+        "seconds": "0.314"
+      },
+      {
+        "test": "tests.algamask.test_run_store.test_storage_failure_is_not_success",
+        "result": "passed",
+        "seconds": "0.008"
+      },
+      {
+        "test": "tests.algamask.test_run_store.test_corrupt_payload_fails_closed",
+        "result": "passed",
+        "seconds": "0.004"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_complete_slice[40-1-spirulina]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_complete_slice[40-1-chlorella]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_complete_slice[40-1-blend]",
+        "result": "passed",
+        "seconds": "0.011"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_complete_slice[45-5-spirulina]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_complete_slice[45-5-chlorella]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_complete_slice[45-5-blend]",
+        "result": "passed",
+        "seconds": "0.013"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_complete_slice[50-15-spirulina]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_complete_slice[50-15-chlorella]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_complete_slice[50-15-blend]",
+        "result": "passed",
+        "seconds": "0.010"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_excluded_matrix_rejects_all_formulas",
+        "result": "passed",
+        "seconds": "0.006"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_mock_does_not_silently_ignore_nutrition_targets",
+        "result": "passed",
+        "seconds": "0.006"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_invalid_requests[payload0]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_invalid_requests[payload1]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_invalid_requests[payload2]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_invalid_requests[payload3]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_invalid_requests[payload4]",
+        "result": "passed",
+        "seconds": "0.002"
+      },
+      {
+        "test": "tests.algamask.test_workflow.test_provenance_gate_and_unknown_nutrients",
+        "result": "passed",
+        "seconds": "0.003"
+      }
+    ]
+  }
+}

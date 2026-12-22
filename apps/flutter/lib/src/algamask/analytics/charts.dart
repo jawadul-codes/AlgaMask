@@ -22,15 +22,22 @@ class ValueBars extends StatelessWidget {
     return Column(
       children: [
         for (var i = 0; i < entries.length; i++) ...[
-          ListTile(
-            dense: true,
-            leading: Icon(
-              Icons.circle,
-              size: 12,
-              color: chartColors[i % chartColors.length],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Icon(
+                  Icons.circle,
+                  size: 12,
+                  color: chartColors[i % chartColors.length],
+                ),
+                Text(entries[i].key),
+                Text(measured(entries[i].value, unit)),
+              ],
             ),
-            title: Text(entries[i].key),
-            trailing: Text(measured(entries[i].value, unit)),
           ),
           if (finiteNumber(entries[i].value) != null)
             Semantics(

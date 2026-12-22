@@ -31,7 +31,7 @@ Implemented on main from baseline `9b456e6`, using Flutter-native components and
 | Selected claims | Recorded generation claim count | Does not imply proven recipe effectiveness |
 | Evidence distribution | Counts by recorded category or trusted interpretation label | Missing metadata stays unclassified |
 | Experiment count | One job or legacy run per run ID | Retry attempts do not create experiments |
-| Recipe options available | Stored completed report_ready status | Historical malformed records are not independently re-screened |
+| Reports ready | Stored completed report_ready status | Historical malformed records are not independently re-screened |
 | Insufficient data | Stored insufficient_data status | Scientific outcome, not technical failure |
 | Technical failures | Failed or interrupted jobs | Separate from generation_failed |
 | Processing | Queued or running jobs | Not classified as failed |
@@ -89,3 +89,43 @@ Hackathon claims supported: interactive data visualization, deterministic nutrit
 Deployment settings verified in the signed-in dashboards on 2026-12-22: Vercel's algamask-beta project explicitly reports no connected Git repository and no deploy hooks. Render's algamask-api service builds codex/hosted-beta, with live commit 6ab7717. Pushing main therefore does not update either live service. Deployment settings were inspected without modification. Before pushing, the three newer upstream main commits through 0486e51 were merged to preserve teammate changes.
 
 Post-merge verification before push: 140 Flutter tests passed and the release web build succeeded; static analysis retains only the existing preflight_test.dart informational warning. Backend plus showcase tests: 503 passed, 83 skipped. The teammate saved-run integration test required an ignored local fixture directory; it was populated with the recorded real analytics screening, without changing the test or production history.
+
+
+## Correctness follow-up — 2026-12-22
+
+Starting revision: `23bfce817f1cec69ed31e61a057c6a761dd64a10`, safely synchronized on existing main. The working tree contained only unrelated untracked artifacts, which were preserved. No dependencies, screening logic, scientific records or deployment settings were changed.
+
+Three reproduced defects were corrected:
+
+1. The dashboard's intrinsic-width outcome DropdownButton exceeded its 264 px content area by 35 px at a 320 px viewport with 28 px horizontal padding. History's filter card exposed the same issue in the actual navigation flow (75 px overflow in its narrower inner content area). Both now use available-width constraints, expanded dropdown content and variable-height menu rows. KPI labels use wrapping text containers and chart labels/values wrap independently, including enlarged text and large counts. Font sizes and numeric data remain intact.
+2. **Reports ready** counts stored `report_ready` experiments, not individual formulations. One stored report counts once whether it has one or three recipe options. No full-report queries, multiplication by three or screening changes were introduced.
+3. SQLite accepts dates such as year zero which Python cannot represent, and some SQLite versions normalize invalid calendar days. SQL now groups by both original calendar-date prefix and extracted UTC date. Each pair is validated once; only representable calendar dates contribute to scope and activity. Unfiltered summaries retain invalid-date experiment/outcome/algae counts and disclose them through missing_timestamps. Any date filter excludes unassignable dates. Date filtering follows validation of grouped counts, avoiding normalization into the wrong period. No historical records are rewritten; real SQLite errors still follow the existing 503 storage_unavailable path.
+
+### Before and after evidence
+
+| Scenario | Previous behavior | Current / expected behavior | Result and evidence |
+|---|---|---|---|
+| 320 px dashboard | Reproduced 35 px right overflow | Controls wrap within actual available width | Pass; dashboard width tests and browser capture |
+| 1440 px desktop | Original desktop flow did not overflow; new label assertion failed | Desktop layout retained; correct metric | Pass; widget test and browser capture |
+| All requested widths | New regression suite failed before correction | Standalone and History flow pass at 320/360/375/390/412/600/768/1024/1280/1440/1920 | Pass; 22 permanent width cases |
+| One report, three recipes | Report count labelled Recipe options | Reports ready: 1 | Pass; backend fixture tests and dashboard metric tests |
+| One report, one recipe | Same misleading label | Reports ready: 1 | Pass; fixture reduced only inside isolated test |
+| Multiple / zero ready reports | Same misleading label | Reports ready: 10 / 0 | Pass; mocked summary tests, no report downloads |
+| Year-zero date plus valid date | Reproduced HTTP 503 from ValueError | HTTP 200, total 2, one unavailable date, one activity record | Pass; FastAPI regression |
+| Valid / UTC / midnight-crossing dates | Existing offset regression passed | Original UTC grouping preserved | Pass; timestamp parameter cases |
+| Invalid calendar/leap dates | Not individually measured before | No normalization into fabricated activity; counts preserved | Pass; direct summary cases |
+| All invalid dates / no history | Empty-history baseline passed; invalid-date cases newly tested | Empty activity, honest missing count and scope | Pass; direct/API checks |
+| Date filters | Existing simple UTC test passed | Invalid dates excluded; picker uses inclusive UTC date strings; refresh preserves filters, reset clears | Pass; direct/API/widget tests |
+| Daily / weekly / monthly | Simple daily/weekly baseline passed; boundaries not separately run before fix | 90 days daily; 91/365 weekly; 366 monthly; year transitions correct | Pass; permanent grouping tests |
+| Retry deduplication | Existing regression passed | One experiment across retry attempts | Pass; unchanged retry regression |
+| Report visualizations | Existing report tests passed | Nutrition, composition, evidence and timings preserved | Pass; analytics/history/report and full Flutter suites |
+| Storage failure | Newly tested explicitly | Genuine corrupt SQLite returns HTTP 503 storage_unavailable | Pass; API regression |
+| Release web build | Earlier implementation built successfully | Corrected implementation builds successfully | Pass; local release build |
+
+Tests ran on macOS ARM64, Flutter 3.47.5/Dart 3.13.4 and Python 3.14.5, using isolated SQLite stores, mocked HTTP/service responses and the existing recorded RAG fixture. See [individual test outcomes](analytics/2026-12-22-corrections.json).
+
+Baseline: 4 backend analytics tests, 494 full backend tests passed with 82 skipped; 140 Flutter tests passed. Added: 26 backend cases and 30 dashboard tests. Final: 30 backend analytics tests and 170 full Flutter tests pass; the full backend suite passes 520 tests with 82 skipped. Zero newly introduced failures or infrastructure-blocked checks. Original 16 report analytics tests remain included. Targeted analytics/history/report suites passed (30 tests). The full Flutter suite ran sequentially. Dependencies restored with --enforce-lockfile. Static analysis reports only the existing informational preflight_test.dart:21 warning. Release web build succeeded.
+
+The teammate tmp_actual_runs_test.dart was not edited or deleted. Its ignored local fixture directory was already present from earlier real-screening verification, so it passed here; environments without that directory may still encounter the separately documented external fixture issue.
+
+Browser verification used a fresh local origin to avoid the older cached Flutter bundle. Actual corrected dashboard captures at 320 px and 1440 px are retained in ignored var/analytics-fixes/screenshots/. Both show Reports ready and readable chart values. Browser summary data came from existing local test history; malformed timestamp behavior was independently exercised through FastAPI TestClient, not production history. Full screen-reader certification and physical-device touch testing remain outside this verification. Summary activity remains an aggregation of stored records, not live telemetry or a measure of recipe effectiveness.

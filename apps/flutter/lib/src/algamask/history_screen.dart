@@ -178,11 +178,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 ),
                 const SizedBox(height: 24),
                 AlgaCard(
-                  child: Wrap(
+                  child: LayoutBuilder(builder: (context, constraints) => Wrap(
                     spacing: 12,
                     runSpacing: 12,
                     children: [
-                      DropdownButton<String>(
+                      SizedBox(width: constraints.maxWidth < 260 ? constraints.maxWidth : 260, child: DropdownButton<String>(isExpanded: true, itemHeight: null,
                         value: status ?? 'all',
                         items: [
                           for (final s in [
@@ -210,8 +210,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 setState(() => status = s == 'all' ? null : s);
                                 refresh();
                               },
-                      ),
-                      DropdownButton<String>(
+                      )),
+                      SizedBox(width: constraints.maxWidth < 260 ? constraints.maxWidth : 260, child: DropdownButton<String>(isExpanded: true, itemHeight: null,
                         value: algae ?? 'all',
                         items: [
                           for (final s in [
@@ -231,7 +231,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 setState(() => algae = s == 'all' ? null : s);
                                 refresh();
                               },
-                      ),
+                      )),
                       OutlinedButton(
                         onPressed: loading
                             ? null
@@ -270,7 +270,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         child: const Text('Refresh history'),
                       ),
                     ],
-                  ),
+                  )),
                 ),
                 const SizedBox(height: 16),
                 if (loading) const LinearProgressIndicator(),

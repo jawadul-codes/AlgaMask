@@ -48,71 +48,79 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Wrap(
-        spacing: 12,
-        children: [
-          for (final field in ['algae', 'status'])
-            DropdownButton<String>(
-              value: field == 'algae' ? algae : status,
-              hint: Text('All $field'),
-              items: [
-                DropdownMenuItem(value: null, child: Text('All $field')),
-                for (final v
-                    in field == 'algae'
-                        ? ['spirulina', 'chlorella', 'blend']
-                        : [
-                            'report_ready',
-                            'insufficient_data',
-                            'generation_failed',
-                            'failed',
-                            'interrupted',
-                            'queued',
-                            'running',
-                          ])
-                  DropdownMenuItem(value: v, child: Text(v)),
-              ],
-              onChanged: (v) {
+      LayoutBuilder(
+        builder: (context, constraints) => Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          children: [
+            for (final field in ['algae', 'status'])
+              SizedBox(
+                width: constraints.maxWidth < 260 ? constraints.maxWidth : 260,
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  itemHeight: null,
+                  value: field == 'algae' ? algae : status,
+                  hint: Text('All $field'),
+                  items: [
+                    DropdownMenuItem(value: null, child: Text('All $field')),
+                    for (final v
+                        in field == 'algae'
+                            ? ['spirulina', 'chlorella', 'blend']
+                            : [
+                                'report_ready',
+                                'insufficient_data',
+                                'generation_failed',
+                                'failed',
+                                'interrupted',
+                                'queued',
+                                'running',
+                              ])
+                      DropdownMenuItem(value: v, child: Text(v)),
+                  ],
+                  onChanged: (v) {
+                    setState(() {
+                      if (field == 'algae') {
+                        algae = v;
+                      } else {
+                        status = v;
+                      }
+                    });
+                    refresh();
+                  },
+                ),
+              ),
+            TextButton(
+              onPressed: () async {
+                final d = await showDateRangePicker(
+                  context: context,
+                  firstDate: DateTime(2000),
+                  lastDate: DateTime.now(),
+                  initialDateRange: dates,
+                );
+                if (d != null && mounted) {
+                  setState(() => dates = d);
+                  refresh();
+                }
+              },
+              child: const Text('Date range (UTC)'),
+            ),
+            TextButton(
+              onPressed: () {
                 setState(() {
-                  if (field == 'algae') {
-                    algae = v;
-                  } else {
-                    status = v;
-                  }
+                  algae = null;
+                  status = null;
+                  dates = null;
                 });
                 refresh();
               },
+              child: const Text('Reset'),
             ),
-          TextButton(
-            onPressed: () async {
-              final d = await showDateRangePicker(
-                context: context,
-                firstDate: DateTime(2000),
-                lastDate: DateTime.now(),
-                initialDateRange: dates,
-              );
-              if (d != null) {
-                setState(() => dates = d);
-                refresh();
-              }
-            },
-            child: const Text('Date range (UTC)'),
-          ),
-          TextButton(
-            onPressed: () {
-              setState(() {
-                algae = null;
-                status = null;
-                dates = null;
-              });
-              refresh();
-            },
-            child: const Text('Reset'),
-          ),
-          TextButton(
-            onPressed: refresh,
-            child: const Text('Refresh analytics'),
-          ),
-        ],
+            TextButton(
+              onPressed: refresh,
+              child: const Text('Refresh analytics'),
+            ),
+          ],
+        ),
       ),
       if (loading)
         const LinearProgressIndicator()
@@ -124,13 +132,24 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           children: [
             for (final e in {
               'Total experiments': data!['total'],
-              'Recipe options': object(data!['outcomes'])['report_ready'] ?? 0,
+              'Reports ready': object(data!['outcomes'])['report_ready'] ?? 0,
               'Insufficient data':
                   object(data!['outcomes'])['insufficient_data'] ?? 0,
               'Technical failures':
                   object(data!['outcomes'])['technical_failure'] ?? 0,
             }.entries)
-              Chip(label: Text('${e.key}: ${e.value}')),
+              Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Theme.of(context).dividerColor),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Text('${e.key}: ${e.value}'),
+              ),
           ],
         ),
         Text(
