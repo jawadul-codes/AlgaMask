@@ -2001,6 +2001,948 @@
         "result": "success",
         "skipped": false
       }
+    ],
+    "flutter-after-upstream-merge": [
+      {
+        "test": "dashboard width 320.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 320.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 360.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 360.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 375.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 375.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 390.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 390.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 412.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 412.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 600.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 600.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 768.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 768.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1024.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1024.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1280.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1280.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1440.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1440.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1920.0 history=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "dashboard width 1920.0 history=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 1",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 10",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "Reports ready counts reports: 1000000000",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty, error, refresh and recovery",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "stale responses ignored; filters, refresh and reset",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "date selection uses UTC date fields and refresh preserves them",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "long outcome selection at 320 px",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "six permutations of A, B and C recommend the same supermarket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "C outranks the more expensive equivalent A regardless of quote order",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "input quote list and line order are not mutated by recommendation",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "identical available sets ignore line order when ranking",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "identical supermarket names with different IDs break ties by ID",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "four supermarkets with three ingredient sets stay order-independent",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "pairwise winners are transitive across A, B and C",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "seeded random permutations keep the same winner",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown prices are not treated as cheaper or as available",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "missing ingredients are not treated as cheaper baskets",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "complete baskets outrank cheaper partial baskets",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal BDT prices convert to exact poisha",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "null, negative and non-finite prices stay unknown or rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "more than two decimal places round half away from zero",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal package prices flow through purchase and usage costs",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "timeline shows corrected and skipped stages on a phone",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "tasting outcome keeps previous notes and reopens the saved rating",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "all recipe cards are expanded at width 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "all recipe cards are expanded at width 1200.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "candidate summary fits a phone and shows missing sugar as unknown",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "fixed comparison uses plain names and preserves stored IDs",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "mock result is marked illustrative",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "candidate report distinguishes controls, precision and background evidence",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "denied clipboard write shows recovery feedback",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "report_ready report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "insufficient_data report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "generation_failed report renders on phone with unknown nutrients",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "reopens stored report and retries the displayed attempt",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "pagination and history error remain recoverable",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "New experiment returns from results via the header",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "New experiment returns from results via the back button",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "new experiment from history clears the previous report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "exclusion modes are explicit, recheck and appear on saved report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "blocked and stale checks never submit a run; edits recheck",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "fixed proof submits exact settings and keeps constraints",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "form fits phone width",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "failed request releases loading state for retry",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "submits runs contract and displays real evidence shape",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "invalid target prevents a request",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A01-A03 extract each recipe option independently",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A04-A06 preserve quantities, identifiers and display names",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A07-A12 map spirulina, chlorella, blend, flavour and proteins",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A13 unknown identifier stays unmatched",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A14 missing ingredient information cannot open sourcing",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A15 historical recipe extraction uses stored grams",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "A ingredient extraction A16 original formulation remains unchanged",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B01-B05 catalogue loads with valid shops, products and mappings",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B06 missing catalogue file is handled safely",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B07 malformed JSON is handled safely",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B08-B12 invalid package, price and unit are rejected; unknown price preserved",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "B catalogue B13-B15 simulated markers preserved; unknown and incompatible products unmatched",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "C price calculations C01-C10 package, usage, remainder and unit price",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "C price calculations C11-C20 basket totals, conversion, unknown prices and rounding",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "D recommendation D01-D02 cheapest complete basket wins over cheaper partial",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "D recommendation D03-D09 partial, ties, incomplete and empty catalogues",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "D recommendation D10-D15 differences, unknown totals, recipe changes and determinism",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "E availability and markets E01-E06 availability coverage across the sample catalogue",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "E availability and markets E05 unknown availability stays distinct",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "E availability and markets E08-E13 market sorting, limits, duplicates and grouping",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation independent oats/dates/peel fixture selects Meena Bazar",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation complete fully priced basket beats cheaper partial basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation equal coverage prefers greater price completeness",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation multiple unknown prices still lose to a fully priced equal basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation all unknown prices do not invent a cheapest basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation all known partial prices compare the fully priced subtotals",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation higher coverage wins even when that basket has unknown prices",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation equal counts with different ingredient sets do not compare cost",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation equal complete costs and equal partial ranks use supermarket name",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation zero-price products remain known prices",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown price recommendation all supermarkets missing an ingredient stays incomplete",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision catalogue parsing preserves poisha and does not round to whole taka",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision null, negative and non-finite prices stay rejected or unknown",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision more than two decimal places round half away from zero to poisha",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision decimal package prices flow through purchase, usage and ranking",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision tiny quantities and mixed integer prices stay deterministic",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "decimal price precision oversized and invalid numeric inputs are rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility raw orange peel mapping matches the scientific form",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility dried peel, oil, extract and juice are not accepted as raw peel",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility spirulina, chlorella, whey, plant protein and extract stay distinct",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "ingredient form compatibility incompatible units and unmapped IDs cannot produce a successful basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases empty recipe and empty catalogue do not recommend a basket",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases duplicate supermarket or product IDs are rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases multiple offers use the first compatible available product",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases failed, insufficient-data and control formulations cannot open sourcing",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases duplicate recipe ingredient IDs cannot produce a successful recommendation",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases a missing supermarket record is rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "edge cases equal market distances use name as a deterministic tie-break",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "POST /runs with exact payload; report shares configured host",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "HTTP 422 is not a successful report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "HTTP 503 is not a successful report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "legacy preview response is rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "transport retry across client recreation reuses submission key",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "running response preserves key and exposes job",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 502: <html>Bad gateway</html>",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 200: not json",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 200: []",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 422: {\"detail\":[{\"msg\":\"invalid\"}]}",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "safe failure for 202: {\"job\":null}",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "timeout retains original key and does not automatically resubmit",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "offline history has actionable message",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "malformed history and job shapes are rejected",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "retry conflict keeps job details without exposing server internals",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "committed citrus fixture keeps raw orange peel missing",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "committed cocoa fixture produces supermarket quotes",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "committed chlorella fixture preserves chlorella identity",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "committed plant-protein fixture keeps pea-fava identity",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "committed unmatched ingredient stays unmatched",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "committed duplicate ingredient fixture cannot be sourced",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "committed empty formulation cannot be sourced",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G01 Find ingredients is visible on valid recipe cards",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G02 no purchasing button for invalid formulations",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G03-G10 sourcing screen shows recipe, shops, disclosure and list",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "unknown-price fixture explains incomplete price comparison",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G11 alternative markets appear for citrus missing peel",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 320.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 360.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 390.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 768.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1024.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1280.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1366.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G12-G16 layout at 1920.0px has no overflow",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G17-G21 long names, large currency and text scaling",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G25-G27 loading, error and empty states",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "F shopping list interactions and supermarket switching",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "F10 switching recipes isolates shopping list state",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G28 return to original result preserves report",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G29 open Smart Sourcing from experiment history",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "G30 existing New Experiment navigation is preserved",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "H integrity: sourcing does not change nutrition or submit a run",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "target direction, precision and unavailable values",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 320.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 360.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 412.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 600.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 768.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1024.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1280.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1440.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "empty historical analytics at 1920.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 320.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 390.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 768.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 1440.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recorded RAG report at 1920.0",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recover from gateway 502 once with the same brief",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recover from gateway 503 once with the same brief",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "recover from gateway 504 once with the same brief",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "persistent gateway outage stops after two attempts",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "preflight recovers from a 20s first response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "preflight recovers from a 65s first response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "two timeouts stop and allow a fresh manual check",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "server errors are neither retried nor cached and edits miss cache",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "three identical checks reuse a response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "landing page lays out at width 390.0 and becomes idle",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "landing page lays out at width 1440.0 and becomes idle",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "test": "optional saved screening runs stay compatible with Smart Sourcing",
+        "result": "success",
+        "skipped": true
+      }
     ]
   },
   "backend": {
@@ -5168,5 +6110,10 @@
         "seconds": "0.003"
       }
     ]
+  },
+  "upstream_merge": {
+    "upstream": "01e2815",
+    "merge": "59d8a89",
+    "notes": "No analytics overlap; preserved teammate Smart Sourcing changes and tests."
   }
 }
