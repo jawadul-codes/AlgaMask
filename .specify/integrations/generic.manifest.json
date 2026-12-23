@@ -1,0 +1,16 @@
+{
+  "integration": "generic",
+  "version": "1.5.1",
+  "installed_at": "2026-12-23T18:23:30.401490+00:00",
+  "files": {
+    ".specify/commands/speckit.analyze.md": "c149bbd155a77e73b6111d6d2d5d03441038c99441b24578c9ae568c8cf55def",
+    ".specify/commands/speckit.clarify.md": "de0ae3165fabbb4cace643208ffd687af5715f381a12948e746ea008e3862746",
+    ".specify/commands/speckit.constitution.md": "842e0912353879bf1abca8e15e01cf2df31a267b7aa36c6f768ed0af598a3ec4",
+    ".specify/commands/speckit.implement.md": "840f4022e882b0ed7e386d5b252db1240f83cdf3eb7d58a4d2b3c894d26f2d49",
+    ".specify/commands/speckit.converge.md": "0a4cb8c67288ec341e89ab9e09e9a6282a04895b0733f00877a56630ce96ae1c",
+    ".specify/commands/speckit.plan.md": "a16de79c52c9fd79bf588ecb98bdba7b4257e85a093674106da78bb1ab2e3aed",
+    ".specify/commands/speckit.checklist.md": "bc9e437fb3040dbe9563dba903b330b888108f02acbe37b875185e5b2e5fc554",
+    ".specify/commands/speckit.specify.md": "119a5bb97a1af7457fc59028e69458886ef8a7fd40d4be07720c34b429fb5302",
+    ".specify/commands/speckit.tasks.md": "e1fa4108237386fe00b72fa46a32f0c506af2670b17db62272a73d9015517393"
+  }
+}

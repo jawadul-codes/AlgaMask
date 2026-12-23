@@ -1,5 +1,13 @@
 # AlgaMask
 
+## Development lifecycle
+
+Agents start with [AGENTS.md](AGENTS.md). Feature work follows GitHub Spec-Kit:
+see [specs/README.md](specs/README.md) and the
+[constitution](.specify/memory/constitution.md). Reusable development prompts
+are in [prompts/README.md](prompts/README.md). Scientific and coding rules are
+in [scientific validation and coding guidelines](docs/SCIENTIFIC_VALIDATION_AND_CODING_GUIDELINES.md).
+
 ## Local n8n automation
 
 See the [workflow setup and webhook contract](automation/n8n/README.md), [acceptance matrix](docs/N8N_ACCEPTANCE.md) and [live verification notes](docs/N8N_LIVE.md).
