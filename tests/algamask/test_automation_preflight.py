@@ -56,3 +56,34 @@ def test_preflight_header_is_optional_and_validated():
     assert client.post("/runs/preflight", json={}).status_code == 200
     invalid = {"Idempotency-Key": "short"}
     assert client.post("/runs/preflight", json={}, headers=invalid).status_code == 422
+
+
+@pytest.mark.parametrize("field", ["serving_g", "inclusion_pct", "min_protein_g", "max_sugar_g", "max_energy_kcal"])
+@pytest.mark.parametrize("value", [True, False, "4_5", "0x2d", "1e999"])
+def test_invalid_numbers_never_reserve_jobs(field, value):
+    client = TestClient(app)
+    for path in ("/runs/preflight", "/runs"):
+        assert client.post(path, json={field: value}, headers=KEY).status_code == 422
+    with app.state.run_store.connection() as db:
+        assert db.execute("SELECT count(*) FROM jobs").fetchone() == (0,)
+
+
+def test_uuid_aliases_replay_legacy_jobs_and_conflict():
+    client = TestClient(app)
+    key = "05ca924f-d7c4-4d7b-ab6f-1f116872b314"
+
+    def submit(k, payload=None):
+        return client.post("/runs", json=payload or {}, headers={"Idempotency-Key": k})
+
+    first = submit(key.upper(), {"serving_g": "4.5e1"})
+    assert first.status_code == 200
+    with app.state.run_store.connection() as db:
+        assert db.execute("SELECT submission_key FROM jobs").fetchone() == (key,)
+        db.execute("UPDATE jobs SET submission_key=?", (key.upper(),))
+    assert submit(key).json()["run_id"] == first.json()["run_id"]
+    assert submit(key, {"algae": "spirulina"}).status_code == 409
+    other = submit("opaque-submission-case")
+    assert submit("OPAQUE-SUBMISSION-CASE").json()["run_id"] != other.json()["run_id"]
+    with app.state.run_store.connection() as db:
+        db.execute("UPDATE jobs SET submission_key=? WHERE job_id=?", (key, other.json()["run_id"]))
+    assert submit(key).status_code == 409

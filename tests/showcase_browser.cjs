@@ -228,7 +228,18 @@ async function check() {
     await page.reload();
     await page.waitForSelector('#ai');
     assert.ok(Math.abs((await page.locator('#ai').boundingBox()).y - 98) < 3);
+    assert.equal(await page.locator('#architecture .route-map ol').count(), 2);
+    assert.ok(await page.locator('#api details ul li').count() > 0);
+    const artifacts = process.env.ALGAMASK_GUIDE_ARTIFACTS;
+    if (artifacts) require('node:fs').mkdirSync(artifacts, {recursive:true});
     for (const width of widths) {
+      if (artifacts && [390,1440].includes(width)) {
+        await page.setViewportSize({width, height:960});
+        for (const selector of ['.hero', '.route-map', '#analytics']) {
+          await page.locator(selector).evaluate(el=>el.scrollIntoView({block:'start'}));
+          await page.screenshot({path:artifacts+'/'+selector.slice(1)+'-'+width+'.png'});
+        }
+      }
       await page.setViewportSize({width, height: 840});
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     }

@@ -42,7 +42,8 @@ function validScience(data) {
     return t?.agent === agent && t.run_id === data.run_id && t.sequence === i+1
       && t.attempt === attempts.get(agent) && t.next_agent === (agents[path[i+1]]??null)
       && Number.isFinite(t.duration_ms) && t.duration_ms >= 0 && strings(t.reason_codes)
-      && Number.isFinite(Date.parse(t.started_at)) && Number.isFinite(Date.parse(t.finished_at))
+      && typeof t.started_at === 'string' && typeof t.finished_at === 'string'
+      && Date.parse(t.started_at) <= Date.parse(t.finished_at)
       && fields(t,['decision','input_summary','output_summary'])
       && (t.decision === 'CORRECTION_REQUESTED') === (repair === i);
   })) return false;
@@ -100,10 +101,11 @@ function validScience(data) {
   const nutrients=['protein_g','energy_kcal','carbohydrate_g','fat_g','fibre_g','iron_mg','sugar_g','total_omega3_g'];
   return all.every(f=>{
     const n = impact.nutrition[f.id], items = f.ingredients;
-    if (!fields(f,['name','status']) || !strings(f.warnings) || !text(interpretation.display_names[f.id])
+    if (f.status !== 'computational_screening' || !fields(f,['name','status']) || !strings(f.warnings) || !text(interpretation.display_names[f.id])
         || !positive(f.total_g) || Math.abs(f.total_g-request.serving_g)>0.001
         || !Array.isArray(items) || !items.length || !unique(items.map(i=>i?.ingredient_id))
-        || !items.every(i=>positive(i.grams) && text(i.role) && strings(i.chunk_ids))
+        || !items.every(i=>positive(i.grams) && text(i.role) && unique(i.chunk_ids)
+          && i.chunk_ids.every(id=>evidence.some(hit=>hit.chunk_id===id)))
         || Math.abs(items.reduce((sum,i)=>sum+i.grams,0)-f.total_g)>0.001
         || !object(n) || n.formulation_id!==f.id || n.serving_g!==f.total_g || !text(n.status)
         || !optional(n.protein_g_per_100_kcal) || !strings(n.warnings)
@@ -114,7 +116,9 @@ function validScience(data) {
         const absent=n.missing?.[key], serving=n.per_serving?.[key], standard=n.per_100g?.[key];
         return unique(absent) && absent.every(id=>ids.has(id))
           && items.every(i=>absent.includes(i.ingredient_id)||n.records.some(r=>r.ingredient_form_id===i.ingredient_id))
-          && optional(serving) && optional(standard) && (serving===null)===(absent.length>0)
+          && optional(serving) && optional(standard)
+          && (serving === null || (Math.abs(standard - serving * 100 / f.total_g) <= 1e-6
+            && (key === 'energy_kcal' || standard <= (key === 'iron_mg' ? 100000 : 100) + 1e-6))) && (serving===null)===(absent.length>0)
           && (standard===null)===(absent.length>0);
       });
   });

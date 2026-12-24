@@ -25,7 +25,7 @@ module.exports = function sample(kind='ok') {
     started_at:created_at,finished_at:created_at,duration_ms:1,input_summary:'input',output_summary:'output',
     reason_codes:[],decision:decisions[i],status:trace[i].status==='blocked'?'blocked':'completed',
     next_agent:agents[order[j+1]]??null,correction_attempt:0,evidence_count:evidence.length,candidate_count:0}));
-  const formulas = ready ? ['f','B0','A0'].map(id=>({id,name:'Test',status:'experimental',warnings:[],
+  const formulas = ready ? ['f','B0','A0'].map(id=>({id,name:'Test',status:'computational_screening',warnings:[],
     ingredients:[{ingredient_id:'test',grams:45,role:'base',chunk_ids:[]}],total_g:45})) : [];
   const per_serving = {energy_kcal:90,protein_g:9,carbohydrate_g:9,sugar_g:null,fat_g:2,
     iron_mg:null,fibre_g:null,total_omega3_g:null};

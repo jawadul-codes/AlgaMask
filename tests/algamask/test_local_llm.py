@@ -90,7 +90,8 @@ def test_selection_repair_and_exhaustion(invalid):
         provider, calls = wire(TAGS, chat(invalid), TAGS, chat(second), TAGS)
         result = run(provider)
         assert result.status == expected and result.generation.attempts == 2
-        assert len(calls) == (5 if second == VALID else 4) and calls[3][1] == 45
+        assert len(calls) == (5 if second == VALID else 4)
+        assert (calls[1][1], calls[3][1]) == (95, 45)
         assert "secret" not in result.model_dump_json()
         body = json.loads(calls[3][0].data)
         assert body["format"]["additionalProperties"] is False

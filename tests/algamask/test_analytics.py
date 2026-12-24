@@ -1,5 +1,6 @@
 from datetime import date
 import json
+import os
 from algamask.analytics import summarize
 from algamask.run_store import RunStore
 
@@ -185,7 +186,7 @@ def test_summary_reads_committed_snapshot_during_write(tmp_path):
 @pytest.mark.parametrize('version', [0, 1])
 def test_summary_reads_legacy_store_without_migration(tmp_path, version):
     import sqlite3
-    path = tmp_path / 'legacy #?.sqlite3'
+    path = tmp_path / ('legacy #%25.sqlite3' if os.name == 'nt' else 'legacy #?.sqlite3')
     with sqlite3.connect(path) as db:
         db.execute('CREATE TABLE runs(run_id TEXT, created_at TEXT, status TEXT, payload TEXT)')
         db.execute("INSERT INTO runs VALUES ('legacy', '2026-12-22', 'report_ready', '{}')")

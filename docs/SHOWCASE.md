@@ -106,3 +106,11 @@ node tests/showcase_redirect.cjs
 ```
 
 This checks the local release using the exact rewrite paths in `vercel.json` and a browser-only destination. Repeat the [production checks](SHOWCASE_VERIFICATION.md#production-rollout) on the deployed domain.
+
+## Maintaining the technical walkthrough
+
+Begin at [the screening demo](http://127.0.0.1:8000/docs#demo). Follow the brief through [the architecture](http://127.0.0.1:8000/docs#architecture), check [live availability](http://127.0.0.1:8000/docs#analytics), then inspect [the API](http://127.0.0.1:8000/docs#api). The optional gateway diagram explains the integration even when that stack is offline.
+
+The two route diagrams live in the trusted renderer in `services/algamask/showcase/app.js`. Update them when worker or storage boundaries change. Edit explanatory steps through the draft editor. Request fields and required flags come from FastAPI's public OpenAPI definitions. Swagger at `/api/docs` supplies nested constraints. Keep examples, credentials and stored requests out of the contract summary.
+
+For a reproducible visual review, set `$env:ALGAMASK_GUIDE_ARTIFACTS = "$PWD/var/guide-review"` before the Chrome regression checks. The test saves reader screenshots at 390 and 1440 pixels using a disposable edition. See the [local review](SHOWCASE_LOCAL_REVIEW.md).

@@ -42,8 +42,8 @@ if (!http || [429,502,504].includes(http)) {
     result:'RESULT_RETRIEVAL_FAILED'})[stage] || 'BACKEND_UNAVAILABLE',503,true);
 }
 if (stage === 'report') {
-  if (http !== 200 || !/^text\/html\b/i.test(headers['content-type']) ||
-      typeof body !== 'string' || !body.includes('Run '+s.run_id) ||
+  if (http !== 200 || !/^text\/html(?:\s*;|$)/i.test(headers['content-type']) ||
+      typeof body !== 'string' || !uuid(s.run_id) || !new RegExp('\\bRun '+s.run_id+'(?=[\\s<]|$)').test(body) ||
       !body.includes('<h2>Limitations</h2>') || !body.includes('Experimental screening only')) {
     return fail('REPORT_RETRIEVAL_FAILED');
   }

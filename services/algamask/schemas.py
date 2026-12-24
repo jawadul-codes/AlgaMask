@@ -1,7 +1,8 @@
+import re
 from enum import StrEnum
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from .generation import GenerationResult
 
 
@@ -26,6 +27,16 @@ class RunRequest(BaseModel):
     min_protein_g: float | None = Field(default=None, ge=0, le=50)
     max_energy_kcal: float | None = Field(default=None, gt=0, le=1000)
     max_sugar_g: float | None = Field(default=None, ge=0, le=50)
+
+    @field_validator("inclusion_pct", "serving_g", "min_protein_g", "max_energy_kcal", "max_sugar_g", mode="before")
+    @classmethod
+    def decimal_input(cls, value):
+        # Match the webhook grammar before Pydantic can coerce True or "4_5".
+        if isinstance(value, bool) or (isinstance(value, str) and not re.fullmatch(
+            r"[+-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?", value.strip()
+        )):
+            raise ValueError("Expected a decimal number")
+        return value.strip() if isinstance(value, str) else value
 
     @model_validator(mode="after")
     def fixed_experiment_settings(self):

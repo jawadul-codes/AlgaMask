@@ -1,4 +1,5 @@
 """Local durable run records. Each operation owns its connection and transaction."""
+import re
 import sqlite3
 import json
 import hashlib
@@ -9,6 +10,16 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 
 from .schemas import RunRequest, RunResult
+
+
+_UUID_KEY = re.compile(r"[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}")
+
+
+def submission_key(key: str) -> str:
+    """Only hyphenated UUIDs have case-insensitive identity."""
+    if _UUID_KEY.fullmatch(key):
+        return key.lower()
+    return key
 
 
 class SubmissionConflict(Exception):
@@ -129,7 +140,14 @@ class RunStore:
 
     @staticmethod
     def _check_key(db, key, digest):
-        row = db.execute("SELECT job_id, request_hash FROM jobs WHERE submission_key=?", (key,)).fetchone()
+        # Include historical mixed-case UUIDs. Never guess between older duplicates.
+        query = "SELECT job_id, request_hash FROM jobs WHERE submission_key=?"
+        if _UUID_KEY.fullmatch(key):
+            query += " COLLATE NOCASE"
+        rows = db.execute(query + " LIMIT 2", (key,)).fetchall()
+        if len(rows) > 1:
+            raise SubmissionConflict("Multiple historical jobs share this UUID. Review saved runs.")
+        row = rows[0] if rows else None
         if row is None:
             return None
         if row[1] != digest:
@@ -143,6 +161,7 @@ class RunStore:
             self._check_key(db, key, digest)
 
     def reserve(self, key: str, request: RunRequest, context: dict, validate_new=None):
+        key = submission_key(key)
         payload, digest = self._submission_payload(request)
 
         def existing(db):

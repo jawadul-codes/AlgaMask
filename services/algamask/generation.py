@@ -330,7 +330,8 @@ class OllamaProvider:
         if not _chat_slot.acquire(timeout=45):
             raise GenerationError(Failure.TIMEOUT, "Local generation queue is busy")
         try:
-            result = self._read(request, 45, 256_000)
+            # The first selection may need to load the model. Repairs use the warm budget.
+            result = self._read(request, 45 if "correction" in payload else 95, 256_000)
         finally:
             _chat_slot.release()
         if result.get("done_reason") == "length":

@@ -13,7 +13,7 @@ from algamask.schemas import RunRequest
 @pytest.mark.parametrize("case", ["ok", "mismatch", "extractive", "offline", "pending", "conflict", "blocked"])
 def test_gateway(monkeypatch, case):
     monkeypatch.setenv("ALGAMASK_WEBHOOK_SECRET", "test")
-    key = "a" * 48
+    key = "05ca924f-d7c4-4d7b-ab6f-1f116872b314" if case == "ok" else "a" * 48
     ids = []
     run_id = str(uuid4())
     result = dict(run_id=run_id, status="report_ready", generation=dict(
@@ -38,7 +38,8 @@ def test_gateway(monkeypatch, case):
     if case == "ok":
         for _ in range(2):
             assert asyncio.run(gateway.integrated_run(RunRequest(), key)) == result
-        assert ids[0] == ids[1]
+        assert asyncio.run(gateway.integrated_run(RunRequest(), key.upper())) == result
+        assert ids[0] == ids[1] == ids[2]
     elif case == "pending":
         assert asyncio.run(gateway.integrated_run(RunRequest(), key)).status_code == 202
     else:

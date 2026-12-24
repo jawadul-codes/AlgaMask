@@ -12,6 +12,7 @@ import socket
 import subprocess
 import tempfile
 import urllib.request
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".local"
@@ -75,11 +76,40 @@ def install():
                         f"n8n@{VERSION}"], check=True)
 
 
+def warm_workflow(settings, port):
+    """Exercise the runner, storage and preflight without submitting a screening."""
+    probe = {"request_id": str(uuid4()), "include_report": False,
+             "formulation": {"serving_g": 44, "min_protein_g": 50}}
+    request = urllib.request.Request(
+        f"http://127.0.0.1:{port}/webhook/algamask/screen",
+        data=json.dumps(probe).encode(),
+        headers={"Content-Type": "application/json", "X-AlgaMask-Key": settings["ALGAMASK_WEBHOOK_SECRET"]},
+    )
+    # No proxy or redirects for the local authenticated probe.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    with opener.open(request, timeout=120) as response:
+        result = json.load(response)
+    if (result.get("request_id") != probe["request_id"]
+            or result.get("automation_status") != "blocked"
+            or result.get("error_code") != "PREFLIGHT_BLOCKED"
+            or result.get("screening_submitted") is not False
+            or result.get("history_recorded") is not True):
+        raise SystemExit("Workflow not ready. Check backend readiness and metadata recording.")
+    print("Workflow ready. Authenticated preflight recorded, no screening submitted.")
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["start", "status", "install", "provision", "serve"])
+    parser.add_argument("action", choices=["start", "status", "warm", "install", "provision", "serve"])
     action = parser.parse_args().action
     settings, env, port, base = configure()
+    if action == "warm":
+        return warm_workflow(settings, port)
     if action == "status":
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/healthz/readiness", timeout=4) as response:
             print(response.status, response.read().decode())

@@ -240,6 +240,8 @@ class ShowcaseTests(unittest.TestCase):
 
     @unittest.skipUnless(os.getenv("ALGAMASK_TEST_DOCS_BROWSER") == "1", "requires Chrome and playwright-core")
     def test_reader_and_editor_in_chrome(self):
+        # Render the real public contract without exposing screening handlers.
+        self.app.openapi = source.openapi
         env = dict(os.environ, GUIDE_URL=self.url, GUIDE_KEY=self.key)
         subprocess.run(["node", str(Path(__file__).with_name("showcase_browser.cjs"))],
                        env=env, check=True, timeout=100)

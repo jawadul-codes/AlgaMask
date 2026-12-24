@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
+from .run_store import submission_key
 from .schemas import RunRequest
 
 
@@ -31,7 +32,7 @@ async def integrated_run(
     secret = os.environ.get("ALGAMASK_WEBHOOK_SECRET")
     if not secret:
         raise HTTPException(503, "Screening automation is not configured.")
-    key = str(uuid5(NAMESPACE_URL, "algamask/web/" + idempotency_key) if idempotency_key else uuid4())
+    key = str(uuid5(NAMESPACE_URL, "algamask/web/" + submission_key(idempotency_key)) if idempotency_key else uuid4())
     envelope = dict(request_id=key, formulation=payload.model_dump(mode="json"), include_report=True)
     try:
         async with asyncio.timeout(110):

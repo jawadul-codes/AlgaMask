@@ -116,8 +116,15 @@ function analytics(l){
     line('Last job event',stats.latest?new Date(stats.latest).toLocaleString():'No jobs'):'<p>Run storage unavailable or uninitialized.</p>')+
     line('Unique users','Not tracked',true);
 }
+function requestFields(route){
+  return (route.fields||[]).map(f=>f.name+' ('+f.kind+', '+(f.required?'required':'optional')+')');
+}
 function endpoints(l){
-  return l.routes.map(r=>'<details><summary><b>'+esc(r.method)+'</b> '+esc(r.path)+'</summary><p>'+esc(r.summary)+'<br>Inputs · '+esc([r.body,...r.inputs].filter(Boolean).join(', ')||'None')+'<br>Response · '+esc(r.result||'See schema')+'<br>Declared HTTP responses · '+esc(r.responses.join(', '))+'</p></details>').join('')+'<a href="/api/docs" target="_blank" rel="noopener">Open interactive API schemas ↗</a>';
+  return l.routes.map(r=>{
+    const fields=requestFields(r);
+    const list=fields.length?'<h4>Request body</h4><ul>'+fields.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>':'';
+    return '<details><summary><b>'+esc(r.method)+'</b> '+esc(r.path)+'</summary><p>'+esc(r.summary)+'<br>Inputs · '+esc([r.body,...r.inputs].filter(Boolean).join(', ')||'None')+'<br>Response · '+esc(r.result||'See schema')+'<br>Declared HTTP responses · '+esc(r.responses.join(', '))+'</p>'+list+'</details>';
+  }).join('')+'<a href="/api/docs" target="_blank" rel="noopener">Open interactive API schemas ↗</a>';
 }
 // Extensions render trusted templates. Text from the editor must always be escaped.
 const results=[
@@ -127,7 +134,18 @@ const results=[
   ['Hybrid + reranking','56/56','1','195.46']
 ];
 const trace=[['Profile',0.096],['Retrieval',157.472],['Chemistry',0.973],['Recipe',27.569],['Critic',1.696],['Impact',1.502]];
+const paths=[
+  ['Direct screening', ['Flutter web','FastAPI','LangGraph','SQLite'], 'The service validates the brief before screening. The saved result supplies the report and history.'],
+  ['Optional local gateway', ['POST /runs','n8n','Private worker','MCP get_run'], 'The worker saves the result in shared storage. The gateway reads it back through MCP.']
+];
+function architecture(){
+  return '<div class="route-map"><h3>Two paths for one brief</h3>'+
+    paths.map(([name,steps,description])=>'<h4>'+name+'</h4><ol>'+
+      steps.map(step=>'<li>'+step+'</li>').join('')+'</ol><p>'+description+'</p>').join('')+
+    '<a href="#gateway">Gateway setup</a> &middot; <a href="#analytics">Check live status</a></div>';
+}
 const plugins={
+  architecture,
   scale:()=>'<table><caption>dev.11 retrieval · 56 development queries</caption>'+results.map((row,i)=>{
     const tag=i?'td':'th';
     return '<tr>'+row.map(cell=>'<'+tag+'>'+cell+'</'+tag+'>').join('')+'</tr>';
@@ -282,10 +300,11 @@ function markdown(){
   const parts=['# '+p.headline,p.intro,$('#sync').textContent];
   for(const s of p.sections){
     parts.push('## '+s.title,s.body,s.nodes.join(' → '));
+    if(s.id==='architecture')for(const [name,steps,description] of paths)parts.push('### '+name,steps.join(' -> '),description);
     if(s.id==='visualization')parts.push(document.querySelector('#visualization .plugin a').href);
     if(s.id==='scale')parts.push([results[0],results[0].map(()=>'---'),...results.slice(1)].map(row=>'| '+row.join(' | ')+' |').join('\n'),'Cold stage times · benchmarks/orchestration/integrity_after.json');
     if(s.id==='team')parts.push(p.team,...p.people.map(m=>'- '+m.name+' · '+m.role+' · '+m.email+' · '+(m.contribution||'')));
-    else if(s.id==='api')parts.push(...model.live.routes.map(r=>'- '+r.method+' '+r.path+' — '+r.summary+' ('+[r.body,...r.inputs].filter(Boolean).join(', ')+') → '+r.result));
+    else if(s.id==='api')parts.push(...model.live.routes.map(r=>'- '+r.method+' '+r.path+' — '+r.summary+' ('+[r.body,...r.inputs].filter(Boolean).join(', ')+') → '+r.result+' (HTTP '+r.responses.join(', ')+')'+requestFields(r).map(f=>'\n  - '+f).join('')));
     else parts.push(...all('#'+s.id+' .bar').map(el=>'- '+el.firstChild.textContent+' · '+el.lastChild.textContent));
   }
   const link=document.createElement('a');
@@ -479,7 +498,10 @@ if(admin){
   login();window.onbeforeunload=e=>{if(dirty||accessDirty){e.preventDefault();e.returnValue=true}};
 }else{
   refresh();window.onscroll=highlight;
-  matchMedia('(max-width:760px)').onchange=()=>{if($('aside'))drawer(false)};
+  matchMedia('(max-width:760px)').onchange=e=>{
+    // A queued viewport change must not steal focus after the search shortcut.
+    if($('aside')&&(!e.matches||document.activeElement!==$('input[type=search]')))drawer(false);
+  };
   document.onvisibilitychange=()=>{
     if(!document.hidden)return refresh();
     // Invalidate any response started before suspension. Recheck before showing cached content.

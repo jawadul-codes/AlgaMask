@@ -1,5 +1,7 @@
 # Local screening automation
 
+See the [architecture, live demo and recovery guide](../../docs/N8N_DEMO.md) for a timed walkthrough, replay and blocked-request examples, and combined-stack checks.
+
 The n8n workflow runs separately from Flutter and the MCP server. An authenticated POST checks the local development backend and storage, preflights a formulation, submits it once per request ID and reads the saved result. For a queued job it polls the original job ID. The workflow verifies the HTML report only for eligible results. FastAPI remains responsible for scientific screening and nutrition calculations.
 
 ## Setup
@@ -25,9 +27,13 @@ var/reviewpull/Scripts/python.exe automation/n8n/scripts/runtime.py start
 
 The first launch generates independent local secrets in automation/n8n/.env. You can instead use .env.example as a template with two independent random secrets of at least 24 characters. Protect the encryption key across restarts. The start command imports the header credential and generated workflow, publishes the fixed workflow ID and serves the editor on loopback port 5678. Use provision while stopped to import changes, serve to restart without importing, and status from another terminal to check readiness. Avoid using this launcher against a shared instance. Credentials and databases stay outside the export.
 
+### Check the runner before a live demonstration
+
+After FastAPI and n8n start, run `var/reviewpull/Scripts/python.exe automation/n8n/scripts/runtime.py warm`. This optional authenticated check waits up to 120 seconds for a deliberately infeasible preflight, verifies its receipt and creates no experiment. It adds one local execution receipt. The ordinary `status` command only checks n8n readiness. For Ollama, also warm the model as shown in the demo guide.
+
 ## Authenticated request
 
-Replace the placeholder locally. Keep the same request ID for transport retries. Use a fresh UUID for a new experiment.
+Replace the placeholder locally. Keep the same request ID for transport retries. Hyphenated UUIDs are case insensitive. If old records contain multiple spellings of the same UUID, review those records before retrying. Other idempotency keys retain their original case. For older browser gateway requests the original spelling was hashed before forwarding. Check history before replaying a pre-upgrade uppercase gateway key. Use JSON numbers or decimal strings for numeric inputs. Booleans and strings with digit separators are rejected before submission. Use a fresh UUID for a new experiment.
 
 ```powershell
 $headers = @{ 'X-AlgaMask-Key' = '<local webhook secret>' }

@@ -119,6 +119,8 @@ test('F04–F07 and F11 report errors preserve the already completed experiment'
   const h={'content-type':'text/html; charset=utf-8'};
   assert.equal(inspect(state,html,200,h).report.path,'/runs/'+id+'/report');
   for (const response of [inspect(state,html,404,h),inspect(state,html,200,{}),
+    inspect(state,html.replace(id,id+'X'),200,h),
+    inspect(state,html,200,{'content-type':'text/html-extra'}),
     inspect(state,html.replace(id,'other'),200,h),inspect({...state,attempt:2},null,0)]) {
     assert.equal(response.status,'partial');
     assert.equal(response.result.run_id,id);
@@ -128,6 +130,12 @@ test('Scientific contracts reject malformed results both on submission and on re
   const submitted = inspect(at('screening'), sample());
   for (const mutate of [
     r=>Object.assign(r,{formulations:[],evidence:[],timeline:[],interpretation:{},impact:{}}),
+    r=>r.formulations[0].status='rejected',
+    r=>r.formulations[0].ingredients[0].chunk_ids=['missing'],
+    r=>r.timeline[0].finished_at='2000-01-01T00:00:00Z',
+    r=>r.impact.nutrition.f.per_serving.protein_g=999,
+    r=>r.impact.nutrition.f.per_100g.protein_g=19,
+    r=>{r.impact.nutrition.f.per_serving.protein_g=46;r.impact.nutrition.f.per_100g.protein_g=46*100/45;},
     r=>r.formulations[0].ingredients=[],
     r=>r.impact.nutrition.f={},
     r=>r.formulations.push(r.formulations[0]),
@@ -172,4 +180,65 @@ test('Failed scientific workflows cannot leak recipes or advance to report',()=>
     data.impact.nutrition={f:{}};
     assert.equal(inspect(submitted,data).code,'INVALID_BACKEND_RESPONSE');
   }
+});
+
+test('UUID case and decimal input are resolved before screening',()=>{
+  for(const field of ['inclusion_pct','serving_g','min_protein_g','max_sugar_g','max_energy_kcal']){
+    for(const value of [true,false,'4_5','0x2d','',[],{},'Infinity','1e500']){
+      assert.equal(validate({request_id:id,formulation:{[field]:value}}).http,422);
+    }
+  }
+  const state=validate({request_id:id.toUpperCase(),formulation:{serving_g:'4.5e1',max_sugar_g:null}});
+  assert.equal(state.request_id,id.toLowerCase());
+  assert.equal(state.stage,'health');
+});
+
+test('envelope combinations reject wrong types without leaking inputs',()=>{
+  for(const request_id of [undefined,0,{},null,[],id,id.toUpperCase(),'123',id+' ']){
+    for(const form of [undefined,null,0,'',[],{},formulation]){
+      for(const flag of [undefined,null,true,false,'true',0,1]){
+        for(const type of ['application/json','application/json; charset=utf-8','text/plain',undefined]){
+          const body={request_id,formulation:form,include_report:flag};
+          const expected=[id,id.toUpperCase()].includes(request_id)
+            && !!form && typeof form==='object' && !Array.isArray(form)
+            && [true,false,undefined].includes(flag) && !!type?.startsWith('application/json');
+          const result=validate(body,{'content-type':type});
+          assert.equal(result.stage==='health',expected);
+          if(!expected) assert.equal(result.formulation,undefined);
+        }
+      }
+    }
+  }
+});
+
+test('malformed transport responses cannot complete or advance the workflow',()=>{
+  for(const stage of ['health','storage','preflight','screening','poll','report','result']){
+    const state={...at(stage),job_id:id,run_id:id,deadline:Date.now()+120000};
+    for(const status of [0,200,201,202,204,400,404,409,422,429,500,502,503,504]){
+      for(const data of [null,[],{},1,'bad','',true,{detail:null},{detail:[null]},
+                         {detail:[{loc:{}}]},{claims:[]},{status:'report_ready'}]){
+        const result=inspect(state,data,status);
+        assert.notEqual(result.status,'completed');
+        assert.equal(result.stage,stage);
+      }
+    }
+  }
+});
+
+test('single-field mutations produce structured decisions without exceptions',()=>{
+  const baseline=sample();
+  const state=inspect(at('screening'),baseline);
+  function visit(value,path){
+    if(!value || typeof value!=='object') return;
+    for(const [key,child] of Object.entries(value)){
+      for(const replacement of [null,{},[],false,0,'']){
+        const copy=structuredClone(baseline);
+        path.reduce((obj,part)=>obj[part],copy)[key]=replacement;
+        const decision=inspect(state,copy);
+        assert.ok(decision.code==='INVALID_BACKEND_RESPONSE' || decision.stage==='report');
+      }
+      visit(child,[...path,key]);
+    }
+  }
+  visit(baseline,[]);
 });

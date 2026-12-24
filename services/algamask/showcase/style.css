@@ -139,3 +139,15 @@ nav summary,.bar>*,.card,.person{min-width:0;overflow-wrap:anywhere}
   .copy,.extra{max-width:none}
   .plugin>a{display:none}
 }
+
+.route-map{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,32px)}
+.route-map h3{margin-top:0}
+.route-map ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:0;list-style:none}
+.route-map li{display:grid;place-items:center;position:relative;padding:12px 4px;background:white;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:600;text-align:center}
+.route-map li+li:before{content:"\2192";position:absolute;left:-23px;width:22px;color:var(--sea)}
+.route-map li:last-child{background:var(--lime);color:var(--ink)}
+@media(max-width:960px){
+  .route-map ol{grid-template-columns:1fr}
+  .route-map li+li:before{left:calc(50% - 11px);top:-23px;transform:rotate(90deg)}
+}
+@media print{.route-map ol{grid-template-columns:repeat(4,1fr)}.route-map li+li:before{left:-23px;top:auto;transform:none}}

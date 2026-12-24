@@ -260,15 +260,26 @@ def live(app):
         except sqlite3.Error:
             pass
     routes = []
-    for url, methods in app.openapi()["paths"].items():
+    spec = app.openapi()
+    definitions = spec.get("components", {}).get("schemas", {})
+    for url, methods in spec["paths"].items():
         for method, op in methods.items():
             schema = op.get("requestBody", {}).get("content", {}).get("application/json", {}).get("schema", {})
             response = op["responses"].get("200", {}).get("content", {})
             output = response.get("application/json", {}).get("schema", {})
+            body = schema.get("$ref", "").split("/")[-1]
+            definition = definitions.get(body, schema)
+            fields = []
+            for name, prop in definition.get("properties", {}).items():
+                variants = prop.get("anyOf", [prop])
+                types = [v.get("type") or v.get("$ref", "").split("/")[-1] or "value"
+                         for v in variants]
+                fields.append(dict(name=name, kind=" | ".join(types),
+                                   required=name in definition.get("required", [])))
             routes.append(dict(path=url, method=method.upper(), summary=op["summary"],
                                inputs=[p["name"] for p in op.get("parameters", [])],
                                responses=list(op["responses"]),
-                               body=schema.get("$ref", "").split("/")[-1],
+                               body=body, fields=fields,
                                result=output.get("$ref", "").split("/")[-1] or ", ".join(response)))
     gateway = any(getattr(getattr(r, "endpoint", None), "__name__", "") == "integrated_run"
                   for r in app.routes)

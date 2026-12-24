@@ -11,8 +11,17 @@ function utf8Size(text) {
 const { body, headers } = $input.first().json;
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const id = typeof body?.request_id === 'string' && uuid.test(body.request_id) ? body.request_id : null;
-const valid = object(body) && id && object(body.formulation)
+const id = typeof body?.request_id === 'string' && uuid.test(body.request_id) ? body.request_id.toLowerCase() : null;
+const decimal = /^[+-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?$/;
+function numericInputs(form) {
+  return ['inclusion_pct','serving_g','min_protein_g','max_energy_kcal','max_sugar_g'].every(key=>{
+    const v = form[key];
+    if (v === undefined) return true;
+    if (v === null) return !['inclusion_pct','serving_g'].includes(key);
+    return Number.isFinite(v) || (typeof v === 'string' && decimal.test(v.trim()) && Number.isFinite(Number(v)));
+  });
+}
+const valid = object(body) && id && object(body.formulation) && numericInputs(body.formulation)
   && Object.keys(body).every(k => ['request_id', 'include_report', 'formulation'].includes(k))
   && (body.include_report === undefined || typeof body.include_report === 'boolean');
 const jsonType = /^application\/json(\s*;|$)/i.test(headers['content-type'] || '');
