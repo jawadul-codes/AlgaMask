@@ -2,7 +2,7 @@
   {
     "id": "overview",
     "title": "From brief to bench trial",
-    "body": "Formulators choose algae, inclusion, serving mass, flavour, protein source and exclusions. Preflight checks whether the grid can satisfy the requested targets. A completed report includes estimates, controls and evidence. Tasting notes stay in the browser.\n\n**Evidence boundary**\nA paper reports observations in its own food matrix. Applying them to a bar is a hypothesis. Calculated nutrition and shortlisted recipes need lab measurements and controlled tasting. This tool cannot certify allergen absence, safety, clinical benefit or production readiness.",
+    "body": "AlgaMask helps food R&D teams screen spirulina and chlorella protein-bar concepts. Set the algae, input mass, flavour, protein source, exclusions and nutrition targets. Preflight checks feasibility, and screening produces a shortlist with matched controls, nutrition estimates and cited research. Reopen saved experiments and record tasting notes in the browser.\n\n**Research scope**\nThe shortlist supports the design of physical trials. Sensory performance, allergen absence and production readiness require independent validation.",
     "group": "Overview",
     "nodes": []
   },
@@ -16,14 +16,14 @@
   {
     "id": "solution",
     "title": "Our solution",
-    "body": "AlgaMask screens ingredient combinations against nutrition targets and exclusions. It shortlists up to three passing recipes and shows which studies inform the masking hypothesis. The shortlist ranks nutritional fit, not predicted taste.",
+    "body": "AlgaMask screens a versioned grid of ingredient combinations against the formulation brief. The active development policy checks 90 combinations and returns up to three passing candidates. Automatic selection can include a different protein source. Each report brings together ingredient quantities, matched controls, estimated nutrition and cited evidence.",
     "group": "Pitch deck",
     "nodes": []
   },
   {
     "id": "why",
     "title": "Why now",
-    "body": "Teams exploring alternative proteins for sustainability goals can test a narrower question first. Which combinations merit a physical trial? Local retrieval can surface a study and its limitations while a formulator adjusts the brief. Optional local inference selects passages without sending the brief to a hosted model. Environmental impact remains unmeasured.",
+    "body": "Food developers exploring alternative proteins can use AlgaMask to narrow the combinations worth investigating. Local research retrieval brings source context into the same workspace as recipe calculations and nutrition checks. Teams can adjust a brief, compare candidates and retain the reasoning behind each screen.",
     "group": "Pitch deck",
     "nodes": []
   },
@@ -51,7 +51,7 @@
   {
     "id": "traction",
     "title": "Engineering traction",
-    "body": "The prototype supports screening, saved reports and tasting notes. The activity below includes development runs. We have no verified customer, revenue or adoption figures. See the paired screening checks and retrieval results under Evaluation.",
+    "body": "The working prototype connects screening, saved reports, browser-local tasting notes and optional MCP and n8n workflows. Development runs and automated checks provide a record of engineering progress. See Evaluation for dated measurements and methods. Customer adoption and revenue have yet to be measured.",
     "group": "Pitch deck",
     "nodes": []
   },
@@ -86,7 +86,7 @@
   {
     "id": "features",
     "title": "Feature matrix",
-    "body": "Implementation describes repository support. Runtime observations apply only to this API process. A registered route cannot establish public access or a healthy downstream service.",
+    "body": "The Feature matrix summarizes implemented capabilities in this build. It covers formulation screening, local evidence retrieval, Ollama, MCP, n8n, Smart Sourcing and analytics. The configured screening policy, dataset and evidence index appear below the matrix. Integration availability depends on local setup.",
     "group": "Product",
     "nodes": []
   },
@@ -107,12 +107,12 @@
   {
     "id": "architecture",
     "title": "System architecture",
-    "body": "Follow a direct screening request. Open a step to see its boundary. Public denotes a hosting option. Private components belong behind the API. The optional local gateway takes a separate path described under Integrations.\n\nPublic option · Vercel serves the Flutter web build. Dart sends HTTPS requests to a separately hosted API.\n\nAPI boundary · FastAPI validates Pydantic requests and owns job identity, preflight and retry decisions.\n\nPrivate compute · LangGraph coordinates six roles. Local MiniLM and FAISS support search with optional reranking. Chemistry can call local Ollama. Python screens recipes deterministically.\n\nPrivate storage · SQLite holds jobs and results. A sibling publication database isolates drafts. History and scientific reports read saved experiments.",
+    "body": "Follow a direct screening request. The current local build uses Flutter web and FastAPI. A hosted web client would need a separately hosted, secured API. The optional gateway follows the integration path described under Integrations.\n\nAPI boundary · FastAPI validates requests, checks feasibility and manages job identity and retries.\n\nCompute · LangGraph coordinates Profile, Retrieval, Chemistry, Recipe, Critic and Impact. Local MiniLM and FAISS support search. Chemistry can use Ollama. Python calculates recipe quantities and nutrition estimates.\n\nStorage · SQLite holds jobs, attempts and results. A separate publication database holds guide drafts and editions. History and reports read saved experiments.",
     "group": "Architecture",
     "nodes": [
-      "Flutter / Dart",
+      "Flutter",
       "FastAPI",
-      "Six roles",
+      "Six roles agent",
       "SQLite"
     ]
   },
@@ -134,7 +134,7 @@
   {
     "id": "stack",
     "title": "Technology stack",
-    "body": "Flutter and Dart power the client. Python, Uvicorn, FastAPI and Pydantic handle requests. Sentence Transformers and FAISS run local search. SQLite stores experiments. A static web deployment still requires a separately hosted backend.",
+    "body": "Flutter and Dart power the local web client. Python, FastAPI, Pydantic and Uvicorn handle requests. LangGraph coordinates six roles. MiniLM embeddings and FAISS support local retrieval, with optional hybrid ranking and a cross-encoder. Chemistry can use local Ollama or extractive selection. SQLite stores jobs and results. MCP and n8n are optional local integrations. Hosting the web client still requires a separately secured and hosted API.",
     "group": "Architecture",
     "nodes": []
   },
@@ -157,14 +157,14 @@
     "nodes": [],
     "group": "Scientific intelligence",
     "title": "Retrieval and ranking",
-    "body": "**What enters the index**\nCurated notes link to source locations, species, food matrices and limitations. The local Torch or ONNX encoder uses sentence-transformers/all-MiniLM-L6-v2. Unit-normalized 384-dimensional vectors make FAISS IndexFlatIP inner products cosine scores. Startup checks snapshot and index hashes, dimensions and counts.\n\n**How a query ranks**\nSeparate diagnosis and intervention queries apply hard metadata filters and cosine floors. Index preparation deduplicates by source ID, location and claim. Keep the strongest cosine across query variants. Dense uses cosine. Hybrid adds BM25 (k1 1.5, b 0.75) with reciprocal rank fusion, summing 1/(60 + rank). Auto uses a cached MS MARCO MiniLM cross-encoder when available. Rerank requires it. When leaders disagree, score up to five candidates. Prefer fewer target species and matrix mismatches. An indirect leader or cosine below 0.35 may trigger one domain expansion. Empty filters stay empty.\n\n**Development example**\n“Which loaf used both algae together in equal amounts?” targets CHK-NUTR-BLEND-WHEAT, SRC-BLEND-WHEAT §2.2 and Tables 4, 6 and 7. The 1:1 blend replaced flour. The reported levels cannot establish a bar dose or superiority over single species. Indirect evidence, pending human review. See tests/fixtures/rag_transfer.json and docs/HYBRID_RETRIEVAL.md."
+    "body": "**Current development retrieval**\nVersioned evidence notes record source locations, species, food context and limitations. The default development pair is dataset rc.12 and index dev.11. Startup checks their identities. The local MiniLM encoder produces normalized 384-dimensional vectors for FAISS cosine search.\n\n**Ranking and selection**\nQueries use metadata filters and a minimum cosine score. Hybrid search combines semantic and BM25 keyword ranks using reciprocal rank fusion. A cached cross-encoder can rerank a small shortlist when the leaders disagree. Scope flags help prioritize closer species and food matches. The workflow selects up to eight distinct notes and requires coverage of diagnosis and masking limitations. Missing required evidence stops the run.\n\nRetrieved context can suggest a research direction. It cannot establish that a proposed flavour masks an off-note in this recipe. See docs/HYBRID_RETRIEVAL.md and docs/REVIEWED_RAG_VERIFICATION.md."
   },
   {
     "id": "llm",
     "nodes": [],
     "group": "Scientific intelligence",
     "title": "Local evidence selection",
-    "body": "Extractive mode reproduces retrieved material. Optional loopback Ollama runs Llama 3.2 (default llama3.2:latest, supported 1b and 3b tags). Chemistry requests JSON selections constrained to evidence IDs by group. The backend reconstructs exact claims and validates citations, qualifications and model identity. Notes are untrusted data. The project uses existing weights without LoRA or QLoRA training.\n\nTemperature 0, seed 42, context 5,120 tokens, output cap 256. A CPU slot waits up to 45 seconds per worker. Chat reads allow 45 seconds and 256,000 bytes. Invalid output can consume the graph repair budget. An outage has no silent fallback.\n\n/generation/ready separates discovery and residency from a prior successful inference with matching digest. A resident model may restart. Inspect recorded model, token counters, timings and attempts where supplied. This guide never wakes a runner."
+    "body": "Extractive mode selects stored notes directly. Optional local Ollama runs Llama 3.2 to select evidence IDs by group. Chemistry reconstructs the stored summaries and validates IDs, qualifications and model identity. The model does not calculate recipe quantities or establish sensory performance. Notes are treated as untrusted data. Existing model weights are used without project-specific fine-tuning.\n\nThe local provider uses temperature 0, seed 42, a 5,120-token context and a 256-token output cap. A first call can have a longer timeout than a correction. A repairable selection may receive one correction across the workflow. Service outages block generation without silent fallback.\n\nGET /generation/ready checks discovery and available model state. A previous successful inference with the same digest provides separate evidence of generation readiness. Check saved inference metrics for actual calls."
   },
   {
     "id": "data",
@@ -204,7 +204,7 @@
   {
     "id": "analytics",
     "title": "System status",
-    "body": "This API instance reports its configuration and recent checks. Saved runs can include tests. Job counts use the latest state per job. Unique users cannot be measured without an account registry.\n\nLocal discovery checks model inventory, MCP tool metadata and n8n runtime health when configured. They never execute a screening. An operator verification date describes a past test. Current workflow execution remains unknown until an actual run.",
+    "body": "System status shows the current API response, configured screening resources and recently confirmed local services. Green badges indicate the information was confirmed by this instance. Service discovery does not establish that a full screening or model inference has completed.",
     "group": "Live system status",
     "nodes": []
   },
@@ -225,7 +225,7 @@
   {
     "id": "roadmap",
     "title": "Proposed next steps",
-    "body": "Short term · Test deployment recovery, refine the interface and evaluate unseen questions.\n\nMedium term · Review more studies, expand ingredient coverage, design blinded tasting workflows and explore supermarket partnerships.\n\nLong term · Validate additional foods with regional composition data and commercial research partners.",
+    "body": "**Current stage**\nThe local prototype supports preflight, versioned recipe screening, cited explanations, matched controls, reports, history and optional integrations.\n\n**Next research milestones**\nExtend independent review of source and ingredient-form records. Design blinded tasting studies and measure finished yield, composition and texture.\n\n**Next product milestones**\nEvaluate unseen research questions, test deployment security and recovery, and validate sourcing assumptions with potential partners.",
     "group": "Business and roadmap",
     "nodes": []
   },

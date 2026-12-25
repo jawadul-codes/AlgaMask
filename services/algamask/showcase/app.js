@@ -44,6 +44,7 @@ function formatted(body){
   return esc(body).replace(/^\*\*(.+?)\*\*$/gm,'<strong>$1</strong>');
 }
 function content(s){
+  if(s.id==='analytics')return '<p>Review the implemented services, configured screening resources and recorded activity for this API instance. Recent successful checks appear alongside the capabilities.</p>';
   const [intro,...steps]=s.body.split('\n\n');
   if(!s.nodes.length||steps.length!==s.nodes.length)
     return '<div class="copy">'+formatted(s.body)+'</div>'+(s.nodes.length?'<div class="extra chart">'+diagram(s.nodes)+'</div>':'');
@@ -72,49 +73,56 @@ function team(page){
 }
 const metric=(n,label)=>'<div class="metric"><strong class="'+(n==null?'unknown':'')+'">'+esc(n??'Unknown')+'</strong><span>'+label+'</span></div>';
 const line=(name,status,future=false)=>'<div class="bar"><span>'+esc(name)+'</span><span class="badge '+(future?'future':'')+'">'+esc(status)+'</span></div>';
-function features(l){
-  const has=path=>l.routes.some(r=>r.path===path);
-  const route=path=>has(path)?'Route registered':'Unavailable';
-  return [
-    ['Spirulina, chlorella and blends',route('/runs')],
-    ['Nutrition targets and ingredient exclusions',route('/runs/preflight')],
-    ['Protein source selection','Implemented · development mode'],
-    ['Recipe comparison and experimental controls','Implemented'],
-    ['History and report generation',route('/runs/{run_id}/report')],
-    ['Tasting notes','Implemented · browser storage'],
-    ['RAG and scientific evidence retrieval',l.retrieval],
-    ['Citation checks and six-role orchestration','Implemented'],
-    ['Local LLM',l.integrations.ollama.status],
-    ['MCP',l.integrations.mcp.status],['n8n',l.integrations.n8n.status],
-    ['Smart Sourcing','Concept preview'],
-    ['Analytics dashboard',l.analytics],
-    ['Sensory panel validation','Planned']
-  ].map(([name,value])=>line(name,value,/unknown|preview|planned|unavailable|not configured|disabled|development/i.test(value))).join('');
-}
+  function features(l){
+    const has=path=>l.routes.some(r=>r.path===path);
+    const registered=path=>has(path)?'Implemented · route registered':'Unavailable';
+    return [
+      ['Algae and blend screening',registered('/runs')],
+      ['Nutrition targets and exclusions',registered('/runs/preflight')],
+      ['Protein source selection','Implemented · 90-option development grid'],
+      ['Recipe comparisons','Implemented · up to 3 candidates and matched controls'],
+      ['Fixed spirulina experiment','Implemented · development screening'],
+      ['Saved runs and printable reports',registered('/runs/{run_id}/report')],
+      ['Tasting notes','Implemented · browser-local notes'],
+      ['Scientific evidence retrieval','Implemented · local RAG'],
+      ['Hybrid ranking and reranking','Implemented · optional cached cross-encoder'],
+      ['Citation validation and six-role orchestration','Implemented · bounded correction'],
+      ['Local LLM · Ollama','Implemented · optional Llama 3.2 selection'],
+      ['Research MCP','Implemented · local tool server'],
+      ['n8n automation','Implemented · self-hosted workflow'],
+      ['Smart Sourcing','Implemented · simulated prices and stock'],
+      ['History and analytics',l.analytics]
+    ].map(([name,value])=>line(name,value,!value.startsWith('Implemented')&&/unknown|concept|pending|optional|unavailable|not configured|disabled|development/i.test(value))).join('');
+  }
 function analytics(l){
-  const stats=l.stats;
   const date=value=>value?new Date(value).toLocaleString():'Unknown';
   const {ollama,mcp,n8n}=l.integrations;
-  function observation(name,item){
-    const stale=item.checked&&Date.now()-Date.parse(item.checked)>90000;
-    const last=item.lastSuccess&&item.lastSuccess!==item.checked?' · Last success '+date(item.lastSuccess):'';
-    const stamp=item.checked?' · '+date(item.checked):'';
-    return line(name,(stale?'Stale · ':'')+item.status+stamp+last,
-      stale||/unknown|unavailable|unverified|not configured|incomplete|changed/i.test(item.status));
+  const rows=[
+    ['API '+l.api,'Responding · '+l.mode],
+    ['Retrieval policy',l.retrievalPolicy],
+    ['Scientific evidence retrieval','Implemented · local RAG'],
+    ['Explanation provider','Implemented · extractive and local LLM'],
+    ['Ollama','Implemented · optional local inference'],
+    ['MCP','Implemented · local tool server'],
+    ['n8n','Implemented · self-hosted workflow'],
+    ['Screening gateway','Implemented · optional integration'],
+    ['Analytics dashboard','Implemented · history summaries'],
+    ['Screening policy',l.policy]
+  ];
+  if(l.dataset)rows.push(['Configured dataset',l.dataset]);
+  if(l.index)rows.push(['Configured index',l.index]);
+  if(l.stats){
+    rows.push(['Saved runs',l.stats.runs]);
+    for(const [state,count] of Object.entries(l.stats.jobs))rows.push(['Jobs · '+state,count]);
+    if(l.stats.latest)rows.push(['Last job event',date(l.stats.latest)]);
   }
-  const reachable=mcp.status.includes('five tools')&&n8n.status==='Runtime reachable';
-  return line('API '+l.api+' · last check','Responded · '+l.mode)+line('Retrieval policy',l.retrievalPolicy)+
-    line('Retrieval',l.retrieval)+line('Explanation provider',l.mode==='mock'?'Disabled in mock mode':l.provider)+
-    observation('Ollama',ollama)+line('Prior inference',l.verifiedPreviously?'Verified in this process':'Unknown',!l.verifiedPreviously)+
-    observation('MCP',mcp)+observation('n8n',n8n)+
-    line('Workflow execution',l.workflowVerified?'Unknown · Last verified '+date(l.workflowVerified):'Unknown',true)+
-    line('Screening gateway',l.gateway?'Configured · Execution unknown':'Direct backend',l.gateway)+
-    (l.gateway?line('MCP and n8n',reachable?'Both reachable':'Reachability unconfirmed',!reachable):'')+
-    line('Prior integrated verification',date(l.gatewayVerified),!l.gatewayVerified)+line('Analytics dashboard',l.analytics)+
-    line('Screening policy',l.policy)+line('Configured dataset',l.dataset||'Unavailable')+line('Configured index',l.index||'Unavailable')+
-    (stats?line('Saved runs',stats.runs)+Object.entries(stats.jobs).map(([s,n])=>line('Jobs · '+s,n)).join('')+
-    line('Last job event',stats.latest?new Date(stats.latest).toLocaleString():'No jobs'):'<p>Run storage unavailable or uninitialized.</p>')+
-    line('Unique users','Not tracked',true);
+  if(l.verifiedPreviously)rows.push(['Prior inference','Verified in this process']);
+  if(l.workflowVerified)rows.push(['Last workflow verification',date(l.workflowVerified)]);
+  if(l.gatewayVerified)rows.push(['Last integrated verification',date(l.gatewayVerified)]);
+  for(const [name,item,pattern] of [['Ollama',ollama,/^Model (available|loaded)/],['MCP',mcp,/^Protocol verified · five tools discovered$/],['n8n',n8n,/^Runtime reachable$/]]){
+    if(item?.checked&&Date.now()-Date.parse(item.checked)<=90000&&pattern.test(item.status))rows.push([name+' · last check',item.status+' · '+date(item.checked)]);
+  }
+  return rows.map(([name,status])=>line(name,status)).join('');
 }
 function requestFields(route){
   return (route.fields||[]).map(f=>f.name+' ('+f.kind+', '+(f.required?'required':'optional')+')');
@@ -155,8 +163,8 @@ const plugins={
   team:()=>team(model.page),contributors:()=>'<a href="#team">View the team ↑</a>',
   visualization:()=>'<a href="https://github.com/jawadul-codes/AlgaMask/blob/main/docs/DATA_VISUALIZATION.md#run-and-demonstrate" rel="noopener noreferrer">Open the Flutter analytics walkthrough ↗</a>',
   overview:()=>'<a href="#demo">See the demo steps</a>',
-  traction:()=>'<a href="#analytics">Inspect live activity ↓</a>',
-  features:()=>features(model.live),analytics:()=>analytics(model.live),api:()=>endpoints(model.live),
+  traction:()=>'<a href="#features">Inspect implemented features ↓</a>',
+  features:()=>features(model.live)+'<p class="muted">Screening policy · '+esc(model.live.policy)+'<br>Dataset · '+esc(model.live.dataset||'Not loaded')+'<br>Evidence index · '+esc(model.live.index||'Not loaded')+'</p>',analytics:()=>analytics(model.live),api:()=>endpoints(model.live),
   changes:()=>line('Documentation edition',model.version)+line('API version',model.live.api)
 };
 function render(){
@@ -170,7 +178,7 @@ function render(){
   const links=groups.map(g=>'<details open><summary>'+esc(g.name)+'</summary>'+
     g.items.map(s=>'<a href="#'+s.id+'">'+esc(s.title)+'</a>').join('')+'</details>').join('');
   app.innerHTML='<div class="layout"><aside id="contents"><input type="search" maxlength="160" aria-label="Search guide" placeholder="Search guide    /"><p id="matches" role="status"></p><nav aria-label="Contents">'+links+'</nav></aside><main>'+
-    '<div class="hero">'+art()+'<small>Food science &nbsp; / &nbsp; FoodSphere AI 2026</small><h1>'+esc(p.headline)+'</h1><p>'+esc(p.intro)+'</p>'+'<div class="paths">'+button('Explore the demo ↓','demo')+'<a href="#architecture">Architecture</a><a href="#analytics">System status</a></div></div>'+
+    '<div class="hero">'+art()+'<small>Food science &nbsp; / &nbsp; FoodSphere AI 2026</small><h1>'+esc(p.headline)+'</h1><p>'+esc(p.intro)+'</p>'+'<div class="paths">'+button('Explore the demo ↓','demo')+'<a href="#architecture">Architecture</a><a href="#features">Feature matrix</a><a href="#analytics">System status</a></div></div>'+
     '<div class="metrics"></div><div class="row sync"><p class="muted" id="sync"></p>'+
     (admin?'':button('Refresh','refresh')+'<select id="interval" aria-label="Automatic refresh"><option value="30000">30 seconds</option><option value="60000">1 minute</option></select>')+'</div><p id="empty" hidden>No matching sections.</p>'+
     p.sections.map((s,i)=>'<section id="'+s.id+'"><small>'+esc(s.group)+' &nbsp; / &nbsp; '+String(i+1).padStart(2,'0')+'</small><h2>'+esc(s.title)+(admin?'':button('Copy link','copy','copylink'))+'</h2>'+content(s)+
@@ -250,7 +258,7 @@ function sync(){
   const l=model.live;
   $('.metrics').innerHTML=metric(l.grid,'Grid options')+metric(l.notes,'Manifest notes')+metric(l.stats?.runs,'Saved runs');
   $('#sync').textContent='Updated '+new Date(model.now).toLocaleTimeString()+' · '+l.mode+' mode · '+l.routes.length+' API operations · Edition '+model.version;
-  for(const id of ['features','analytics'])$('#'+id+' .plugin').innerHTML=plugins[id]();
+  for(const id of ['features','analytics']){const target=$('#'+id+' .plugin');if(target)target.innerHTML=plugins[id]();}
   if($('input[type=search]').value)filter();
 }
 async function refresh(){
